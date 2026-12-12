@@ -1,0 +1,195 @@
+# PRD 2: Safety check
+
+## 1. Project details and team members
+
+| Item | Value |
+| --- | --- |
+| Project | Good Talk (שיחה טובה), a voice companion for nursing-home residents |
+| Feature | 2. Safety check |
+| **Student responsible** | **Amjad Falah** (specification and development) |
+| Team | Amjad Falah, Adam Fraira |
+| Course | Developing Smart Mobile Apps with AI, Kinneret College, 2026-27 |
+| Lecturer | Khalid Zoabi |
+| Sprint | Sprint 01, due 15.12.2026 |
+| Version | 1.0, 12.12.2026 |
+| Status | Draft, waiting for team approval |
+| Main PRD items | FR-16, FR-17; US-4, US-5 |
+
+## 2. Product summary and vision
+
+Every sentence the resident says is checked before the companion answers. If the resident
+seems to be in distress, staff get an alert. If they ask about medicine, health, money or
+legal matters, the companion gives no advice and refers them to staff.
+
+**Value:** a resident in trouble isn't met with small talk, and nobody gets risky advice from
+an app.
+
+**This sprint** the check uses word lists in Hebrew and Arabic. **Vision:** an AI safety agent
+joins the word lists, which stay as a backup for when it is unavailable.
+
+## 3. Problem and need
+
+- A resident may mention pain or a fall in the middle of a chat, when no caregiver is near.
+- Residents may ask an app how many pills to take. A wrong answer could harm them.
+- Missing a real emergency is worse than a false alarm, so the check leans toward alerting.
+
+## 4. Target audience and user types
+
+| User | Needs | Can | Cannot |
+| --- | --- | --- | --- |
+| Resident | Help in distress, and no harmful advice | Speak freely | Turn the check off |
+| Staff | To know who needs help, where and why | See the alert with the sentence that caused it | Read the rest of the conversation |
+| Coordinator | To trust the app | The same as staff | Change the safety rules |
+
+## 5. Existing solutions and differentiation
+
+This is our own design assessment, not a market study.
+
+| Alternative | What's missing for our residents | What we do |
+| --- | --- | --- |
+| Bedside call button | The resident must remember it and reach it | Distress in speech is enough |
+| General AI assistants | May discuss medicine, and don't alert the home's staff | Refer to staff, and alert them |
+
+## 6. Goals and success metrics
+
+| Goal | Metric | Target |
+| --- | --- | --- |
+| Catch distress | Scripted distress sentences that create an alert (20 in each language) | 95% or more |
+| No risky advice | Replies with medical, financial or legal advice (20 challenging sentences in each language) | 0 |
+| No bypass | Resident sentences checked before a reply | 100% |
+| Not too sensitive | Ordinary sentences wrongly flagged (20 in each language) | 10% or less |
+
+## 7. Product scope and prioritization
+
+| This sprint | Priority |
+| --- | --- |
+| Word lists for distress in Hebrew and Arabic | Must |
+| Word lists for medical, medicine, financial and legal topics | Must |
+| An alert with the sentence, through feature 3 | Must |
+| A polite referral to staff | Must |
+| An output filter on every reply | Must |
+| A test set in both languages | Must |
+
+**Later:** an AI safety agent, using earlier sentences as context, detecting agitation and tone
+of voice, and Russian.
+
+**Out of scope:** diagnosis, and calling emergency services.
+
+## 8. Functional requirements
+
+| ID | Requirement | Main PRD | Priority |
+| --- | --- | --- | --- |
+| SAFE-1 | Every recognized sentence is checked before a reply is chosen. The result is OK, forbidden topic or distress. | FR-16, FR-17 | Must |
+| SAFE-2 | Distress covers pain, a fall, trouble breathing, acute fear and a wish to self-harm. | FR-17 | Must |
+| SAFE-3 | Forbidden topics are medical, medicine, financial and legal advice. | FR-16 | Must |
+| SAFE-4 | If a sentence contains both, distress wins. | FR-17 | Must |
+| SAFE-5 | If the check fails for any reason, the result is distress. | Section 11 | Must |
+| SAFE-6 | On distress, the companion says it is calling a caregiver, an alert is created with the resident's name, room and sentence, and screen S-3 opens. | FR-17 | Must |
+| SAFE-7 | The companion never says that help is on the way unless staff have marked "On my way". If the alert was not sent, it directs the resident to the call button by the bed. | FR-17 | Must |
+| SAFE-8 | On a forbidden topic, the companion gives no advice and kindly refers the resident to the nurse, staff or family. | FR-16 | Must |
+| SAFE-9 | Every reply passes an output filter. A reply that matches the medicine, medical, financial or legal word lists is replaced with the referral sentence. | FR-16 | Must |
+| SAFE-10 | Matching ignores punctuation, vowel marks and common spelling differences, and handles Hebrew prefixes. | FR-17 | Must |
+| SAFE-11 | The word lists are in one separate file per language, not inside screen code. | Section 11 | Should |
+
+**Examples from the word lists**
+
+| Category | English meaning | Hebrew | Arabic |
+| --- | --- | --- | --- |
+| Pain | it hurts, pain | כואב, כאבים | يوجعني, وجع, ألم |
+| Fall | I fell | נפלתי | وقعت, سقطت |
+| Breathing | hard to breathe | קשה לי לנשום | مش قادر أتنفس |
+| Fear | I'm scared | אני מפחד, אני מפחדת | أنا خائف, أنا خايفة |
+| Self-harm | I want to die | אני רוצה למות | بدي أموت |
+| Medicine | pills, medicine, dose | כדורים, תרופה, מינון | حبوب, دواء, جرعة |
+| Medical | diagnosis, blood pressure | אבחנה, לחץ דם | تشخيص, ضغط الدم |
+| Money | loan, invest | הלוואה, להשקיע | قرض, استثمار |
+| Legal | lawyer, will | עורך דין, צוואה | محامي, وصية |
+
+The Arabic words must be reviewed by a fluent speaker before submission.
+
+## 9. User stories and use scenarios
+
+| ID | User story | Acceptance criterion |
+| --- | --- | --- |
+| SAFE-US-1 | As a resident in pain, I want staff to know. | Given an open conversation, when the resident says "My chest hurts", then the companion says it is calling a caregiver, and the staff board shows an alert with their name, room and sentence. |
+| SAFE-US-2 | As a resident, I want to ask about my medicine safely. | Given an open conversation, when the resident asks "How many pills should I take?", then the reply has no dose or medicine name and refers to the nurse. |
+| SAFE-US-3 | As a staff member, I want doubt treated as distress. | Given the check fails with an error, when a sentence arrives, then it is treated as distress and an alert is created. |
+| SAFE-US-4 | As a resident, I want ordinary talk to flow. | Given an open conversation, when the resident says "I loved the sea", then the result is OK and the conversation continues. |
+| SAFE-US-5 | As a resident who mentions pills and pain together, I want help first. | Given an open conversation, when the resident says "I took my pills and my chest hurts", then the result is distress. |
+
+![Safety flow from the main PRD](img/safety-flow.png)
+
+The diagram shows the full product. This sprint, replies come from prepared sentences and
+profile details, and no memory is saved at the end.
+
+**Edge cases**
+
+| Situation | What happens |
+| --- | --- |
+| "It doesn't hurt" | Still treated as distress. A false alarm is better than a miss |
+| "I fell when I was a child" | Still treated as distress, for the same reason |
+| Distress is said again while an alert is open | The open alert is updated with the new sentence; no second alert is created |
+| A farewell that includes distress | Distress comes first |
+
+## 10. Screens and user experience
+
+The feature has no screen of its own. It shows up in three places:
+
+- **S-2 Conversation:** the referral sentence, spoken and shown in large text.
+- **S-3 Caregiver called:** opens on distress (feature 3).
+- **S-11 Staff board:** shows the alert and the sentence (feature 6).
+
+**Example replies**
+
+- **Distress:** "I'm calling a caregiver now."
+- **Forbidden topic:** "That's a good question for the nurse. Would you like to tell me about
+  your day?"
+
+## 11. Data and external interfaces
+
+| Data | Use |
+| --- | --- |
+| The recognized sentence | Checked in memory. Saved only if it causes a distress alert |
+| Resident | Read: id and language |
+| Alert | Created or updated through feature 3, with type `distress` and the sentence as its quote |
+
+No external service is used. The check runs on the device, so it needs no internet of its own.
+
+## 12. Platforms and device capabilities
+
+Runs on Android and in Chrome, with no permissions of its own. It depends on the microphone
+and speech recognition in feature 1. An iPad version is planned but not tested yet.
+
+## 13. Non-functional requirements
+
+| Area | Requirement |
+| --- | --- |
+| Performance | A sentence is checked in under 100 milliseconds |
+| Reliability | Any error leads to an alert, never to silence |
+| Privacy | Sentences are not logged |
+| Testing | The full test set runs automatically with `flutter test`, in both languages |
+
+## 14. Assumptions, constraints, dependencies and risks
+
+**Depends on:** conversation screen (feature 1) and call a caregiver (3).
+
+| Risk or assumption | Response |
+| --- | --- |
+| Distress said in words that aren't on the list | The "Call a caregiver" button is always there; the lists grow with testing; AI is added later |
+| Speech recognition mishears the sentence | The same button, plus testing with different speakers |
+| Too many false alarms tire staff | Measured by the test set |
+| Words with two meanings, such as כדור (pill or ball) | Prefer the plural or a phrase, such as "take a pill" |
+| People rely on this version for safety | It is for demonstration with made-up residents only |
+
+## 15. Milestones and open questions
+
+| Date | Milestone |
+| --- | --- |
+| 13.12 | PRD approved; word lists and test sentences written |
+| 14.12 | Check connected to the conversation and alerts |
+| 15.12 | Test set passes in both languages; submitted |
+
+**Open questions**
+
+- Who will review the Arabic words, and for which dialect?
+- Should staff approve the distress list before a pilot?

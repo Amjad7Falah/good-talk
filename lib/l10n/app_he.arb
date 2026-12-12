@@ -1,0 +1,7 @@
+{
+  "@@locale": "he",
+  "appTitle": "שיחה טובה",
+  "@appTitle": {
+    "description": "Name of the app"
+  }
+}
