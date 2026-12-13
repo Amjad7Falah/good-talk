@@ -1,14 +1,47 @@
 # Good Talk (שיחה טובה)
 
-An AI voice companion for nursing-home residents, built with Flutter. Course project,
+A voice companion for nursing-home residents, built with Flutter and Dart. A resident has a
+large, simple screen; staff have a board with calls for help and a list of residents.
+
+Course project by Amjad Falah and Adam Fraira. Developing Smart Mobile Apps with AI,
 Kinneret College, 2026-27.
+
+> **Demo version.** Use made-up details only. Everything is saved on one device, so a call for
+> help does **not** reach any other device yet.
+
+## Run it
+
+You need [Flutter](https://docs.flutter.dev/get-started/install) 3.47 or newer, and Google
+Chrome or an Android device.
 
 ```bash
 flutter pub get
-flutter run -d chrome
+flutter run -d chrome --web-port=5000
 ```
 
-- [CLAUDE.md](CLAUDE.md): project rules, conventions and commands
-- [HANDOFF.md](HANDOFF.md): current state, open questions and how things work
-- [CHANGELOG.md](CHANGELOG.md): what changed
-- [docs/](docs/): the PRD
+Keep the same port each time, because the browser saves data separately for each address. For
+Android, run `flutter devices`, then `flutter run -d <device-id>`.
+
+Run the tests with `flutter test`.
+
+## Try it
+
+1. Choose **המכשיר של הדייר** (Resident's device), then **מרים לוי**.
+2. Tap **קריאה למטפל** (Call a caregiver). The screen shows the real status of the call.
+3. Tap **הדגמה** (Demo), choose **צוות** (Staff), and answer the call with **בדרך** (On my way).
+4. Choose **רכז** (Coordinator) to add a resident or edit a profile and consent.
+
+## Features in Sprint 01
+
+| Feature | State |
+| --- | --- |
+| Resident profile and consent | Working |
+| Resident home screen | Working; topics open once the conversation screen is ready |
+| Call a caregiver | Working |
+| Staff board | Working |
+| Conversation screen | In progress |
+| Safety check | In progress |
+
+Each feature has its own PRD in [docs/prd/](docs/prd/README.md).
+
+More: [CHANGELOG.md](CHANGELOG.md), [HANDOFF.md](HANDOFF.md) and [CLAUDE.md](CLAUDE.md).
