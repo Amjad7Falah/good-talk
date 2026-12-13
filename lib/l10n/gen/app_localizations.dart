@@ -105,6 +105,624 @@ abstract class AppLocalizations {
   /// In he, this message translates to:
   /// **'שיחה טובה'**
   String get appTitle;
+
+  /// No description provided for @demo.
+  ///
+  /// In he, this message translates to:
+  /// **'הדגמה'**
+  String get demo;
+
+  /// No description provided for @demoNotice.
+  ///
+  /// In he, this message translates to:
+  /// **'גרסת הדגמה. יש להזין פרטים בדויים בלבד.'**
+  String get demoNotice;
+
+  /// No description provided for @startResident.
+  ///
+  /// In he, this message translates to:
+  /// **'המכשיר של הדייר'**
+  String get startResident;
+
+  /// No description provided for @startStaff.
+  ///
+  /// In he, this message translates to:
+  /// **'צוות'**
+  String get startStaff;
+
+  /// No description provided for @startCoordinator.
+  ///
+  /// In he, this message translates to:
+  /// **'רכז'**
+  String get startCoordinator;
+
+  /// No description provided for @resetData.
+  ///
+  /// In he, this message translates to:
+  /// **'איפוס נתוני ההדגמה'**
+  String get resetData;
+
+  /// No description provided for @resetQuestion.
+  ///
+  /// In he, this message translates to:
+  /// **'לאפס את הנתונים? כל השינויים יימחקו.'**
+  String get resetQuestion;
+
+  /// No description provided for @resetDone.
+  ///
+  /// In he, this message translates to:
+  /// **'הנתונים אופסו'**
+  String get resetDone;
+
+  /// No description provided for @cancel.
+  ///
+  /// In he, this message translates to:
+  /// **'ביטול'**
+  String get cancel;
+
+  /// No description provided for @chooseResident.
+  ///
+  /// In he, this message translates to:
+  /// **'בחירת דייר'**
+  String get chooseResident;
+
+  /// No description provided for @roomNumber.
+  ///
+  /// In he, this message translates to:
+  /// **'חדר {room}'**
+  String roomNumber(String room);
+
+  /// No description provided for @greetingMorning.
+  ///
+  /// In he, this message translates to:
+  /// **'בוקר טוב, {name}'**
+  String greetingMorning(String name);
+
+  /// No description provided for @greetingAfternoon.
+  ///
+  /// In he, this message translates to:
+  /// **'צהריים טובים, {name}'**
+  String greetingAfternoon(String name);
+
+  /// No description provided for @greetingEvening.
+  ///
+  /// In he, this message translates to:
+  /// **'ערב טוב, {name}'**
+  String greetingEvening(String name);
+
+  /// No description provided for @greetingNight.
+  ///
+  /// In he, this message translates to:
+  /// **'שלום, {name}'**
+  String greetingNight(String name);
+
+  /// No description provided for @topicPast.
+  ///
+  /// In he, this message translates to:
+  /// **'מסע אל העבר'**
+  String get topicPast;
+
+  /// No description provided for @topicInterests.
+  ///
+  /// In he, this message translates to:
+  /// **'תחומי עניין'**
+  String get topicInterests;
+
+  /// No description provided for @topicListening.
+  ///
+  /// In he, this message translates to:
+  /// **'אוזן קשבת'**
+  String get topicListening;
+
+  /// No description provided for @topicFree.
+  ///
+  /// In he, this message translates to:
+  /// **'שיחה חופשית'**
+  String get topicFree;
+
+  /// No description provided for @callCaregiver.
+  ///
+  /// In he, this message translates to:
+  /// **'קריאה למטפל'**
+  String get callCaregiver;
+
+  /// No description provided for @volumeUp.
+  ///
+  /// In he, this message translates to:
+  /// **'הגברה'**
+  String get volumeUp;
+
+  /// No description provided for @volumeDown.
+  ///
+  /// In he, this message translates to:
+  /// **'הנמכה'**
+  String get volumeDown;
+
+  /// No description provided for @volumeLevel.
+  ///
+  /// In he, this message translates to:
+  /// **'עוצמה {step} מתוך 5'**
+  String volumeLevel(int step);
+
+  /// No description provided for @companionNotReady.
+  ///
+  /// In he, this message translates to:
+  /// **'השיחות עדיין לא מוכנות. אפשר לבקש עזרה ממטפל.'**
+  String get companionNotReady;
+
+  /// No description provided for @alertPendingResident.
+  ///
+  /// In he, this message translates to:
+  /// **'{form, select, feminine{הקריאה עדיין לא נשלחה. לחצי בבקשה על כפתור הקריאה שליד המיטה.} other{הקריאה עדיין לא נשלחה. לחץ בבקשה על כפתור הקריאה שליד המיטה.}}'**
+  String alertPendingResident(String form);
+
+  /// No description provided for @alertSentResident.
+  ///
+  /// In he, this message translates to:
+  /// **'הקריאה שלך נמצאת ברשימה של הצוות.'**
+  String get alertSentResident;
+
+  /// No description provided for @alertAcknowledgedResident.
+  ///
+  /// In he, this message translates to:
+  /// **'{form, select, feminine{מטפל בדרך אלייך.} other{מטפל בדרך אליך.}}'**
+  String alertAcknowledgedResident(String form);
+
+  /// No description provided for @alertHandledResident.
+  ///
+  /// In he, this message translates to:
+  /// **'הקריאה טופלה.'**
+  String get alertHandledResident;
+
+  /// No description provided for @back.
+  ///
+  /// In he, this message translates to:
+  /// **'חזרה'**
+  String get back;
+
+  /// No description provided for @staffBoard.
+  ///
+  /// In he, this message translates to:
+  /// **'לוח הצוות'**
+  String get staffBoard;
+
+  /// No description provided for @openAlerts.
+  ///
+  /// In he, this message translates to:
+  /// **'קריאות פתוחות'**
+  String get openAlerts;
+
+  /// No description provided for @noOpenAlerts.
+  ///
+  /// In he, this message translates to:
+  /// **'אין קריאות פתוחות'**
+  String get noOpenAlerts;
+
+  /// No description provided for @alertDistress.
+  ///
+  /// In he, this message translates to:
+  /// **'מצוקה'**
+  String get alertDistress;
+
+  /// No description provided for @alertButton.
+  ///
+  /// In he, this message translates to:
+  /// **'קריאה בכפתור'**
+  String get alertButton;
+
+  /// No description provided for @alertSetup.
+  ///
+  /// In he, this message translates to:
+  /// **'המיקרופון לא פועל'**
+  String get alertSetup;
+
+  /// No description provided for @statusSent.
+  ///
+  /// In he, this message translates to:
+  /// **'ממתינה למענה'**
+  String get statusSent;
+
+  /// No description provided for @statusAcknowledged.
+  ///
+  /// In he, this message translates to:
+  /// **'מטפל בדרך'**
+  String get statusAcknowledged;
+
+  /// No description provided for @statusHandled.
+  ///
+  /// In he, this message translates to:
+  /// **'טופלה'**
+  String get statusHandled;
+
+  /// No description provided for @onMyWay.
+  ///
+  /// In he, this message translates to:
+  /// **'בדרך'**
+  String get onMyWay;
+
+  /// No description provided for @handledAction.
+  ///
+  /// In he, this message translates to:
+  /// **'טופל'**
+  String get handledAction;
+
+  /// No description provided for @handledAlerts.
+  ///
+  /// In he, this message translates to:
+  /// **'קריאות שטופלו'**
+  String get handledAlerts;
+
+  /// No description provided for @noHandledAlerts.
+  ///
+  /// In he, this message translates to:
+  /// **'עדיין לא טופלו קריאות'**
+  String get noHandledAlerts;
+
+  /// No description provided for @handledAt.
+  ///
+  /// In he, this message translates to:
+  /// **'טופלה: {time}'**
+  String handledAt(String time);
+
+  /// No description provided for @residents.
+  ///
+  /// In he, this message translates to:
+  /// **'דיירים'**
+  String get residents;
+
+  /// No description provided for @noResidents.
+  ///
+  /// In he, this message translates to:
+  /// **'עדיין אין דיירים'**
+  String get noResidents;
+
+  /// No description provided for @addResident.
+  ///
+  /// In he, this message translates to:
+  /// **'הוספת דייר'**
+  String get addResident;
+
+  /// No description provided for @sortLabel.
+  ///
+  /// In he, this message translates to:
+  /// **'מיון'**
+  String get sortLabel;
+
+  /// No description provided for @sortLastConversation.
+  ///
+  /// In he, this message translates to:
+  /// **'לפי שיחה אחרונה'**
+  String get sortLastConversation;
+
+  /// No description provided for @sortName.
+  ///
+  /// In he, this message translates to:
+  /// **'לפי שם'**
+  String get sortName;
+
+  /// No description provided for @lastConversation.
+  ///
+  /// In he, this message translates to:
+  /// **'שיחה אחרונה: {time}'**
+  String lastConversation(String time);
+
+  /// No description provided for @todayAt.
+  ///
+  /// In he, this message translates to:
+  /// **'היום, {time}'**
+  String todayAt(String time);
+
+  /// No description provided for @neverTalked.
+  ///
+  /// In he, this message translates to:
+  /// **'עדיין לא שוחח'**
+  String get neverTalked;
+
+  /// No description provided for @notToday.
+  ///
+  /// In he, this message translates to:
+  /// **'לא שוחח היום'**
+  String get notToday;
+
+  /// No description provided for @noConsent.
+  ///
+  /// In he, this message translates to:
+  /// **'אין הסכמה'**
+  String get noConsent;
+
+  /// No description provided for @residentProfile.
+  ///
+  /// In he, this message translates to:
+  /// **'פרופיל דייר'**
+  String get residentProfile;
+
+  /// No description provided for @newResident.
+  ///
+  /// In he, this message translates to:
+  /// **'דייר חדש'**
+  String get newResident;
+
+  /// No description provided for @basicDetails.
+  ///
+  /// In he, this message translates to:
+  /// **'פרטים בסיסיים'**
+  String get basicDetails;
+
+  /// No description provided for @firstName.
+  ///
+  /// In he, this message translates to:
+  /// **'שם פרטי'**
+  String get firstName;
+
+  /// No description provided for @lastName.
+  ///
+  /// In he, this message translates to:
+  /// **'שם משפחה'**
+  String get lastName;
+
+  /// No description provided for @preferredName.
+  ///
+  /// In he, this message translates to:
+  /// **'איך לפנות (אם שונה מהשם הפרטי)'**
+  String get preferredName;
+
+  /// No description provided for @room.
+  ///
+  /// In he, this message translates to:
+  /// **'חדר'**
+  String get room;
+
+  /// No description provided for @birthYear.
+  ///
+  /// In he, this message translates to:
+  /// **'שנת לידה'**
+  String get birthYear;
+
+  /// No description provided for @addressForm.
+  ///
+  /// In he, this message translates to:
+  /// **'לשון פנייה'**
+  String get addressForm;
+
+  /// No description provided for @feminine.
+  ///
+  /// In he, this message translates to:
+  /// **'נקבה'**
+  String get feminine;
+
+  /// No description provided for @masculine.
+  ///
+  /// In he, this message translates to:
+  /// **'זכר'**
+  String get masculine;
+
+  /// No description provided for @language.
+  ///
+  /// In he, this message translates to:
+  /// **'שפה'**
+  String get language;
+
+  /// No description provided for @hebrew.
+  ///
+  /// In he, this message translates to:
+  /// **'עברית'**
+  String get hebrew;
+
+  /// No description provided for @arabic.
+  ///
+  /// In he, this message translates to:
+  /// **'ערבית'**
+  String get arabic;
+
+  /// No description provided for @lifeStory.
+  ///
+  /// In he, this message translates to:
+  /// **'סיפור חיים'**
+  String get lifeStory;
+
+  /// No description provided for @placeOfOrigin.
+  ///
+  /// In he, this message translates to:
+  /// **'מקום מוצא'**
+  String get placeOfOrigin;
+
+  /// No description provided for @occupation.
+  ///
+  /// In he, this message translates to:
+  /// **'עיסוק'**
+  String get occupation;
+
+  /// No description provided for @hobbies.
+  ///
+  /// In he, this message translates to:
+  /// **'תחביבים'**
+  String get hobbies;
+
+  /// No description provided for @favoriteTopics.
+  ///
+  /// In he, this message translates to:
+  /// **'נושאים אהובים'**
+  String get favoriteTopics;
+
+  /// No description provided for @topicsToAvoid.
+  ///
+  /// In he, this message translates to:
+  /// **'נושאים שלא לדבר עליהם'**
+  String get topicsToAvoid;
+
+  /// No description provided for @separateWithCommas.
+  ///
+  /// In he, this message translates to:
+  /// **'להפריד בפסיקים, עד 10'**
+  String get separateWithCommas;
+
+  /// No description provided for @family.
+  ///
+  /// In he, this message translates to:
+  /// **'משפחה'**
+  String get family;
+
+  /// No description provided for @addFamilyMember.
+  ///
+  /// In he, this message translates to:
+  /// **'הוספת בן משפחה'**
+  String get addFamilyMember;
+
+  /// No description provided for @familyName.
+  ///
+  /// In he, this message translates to:
+  /// **'שם'**
+  String get familyName;
+
+  /// No description provided for @relationship.
+  ///
+  /// In he, this message translates to:
+  /// **'קרבה'**
+  String get relationship;
+
+  /// No description provided for @isLiving.
+  ///
+  /// In he, this message translates to:
+  /// **'בחיים'**
+  String get isLiving;
+
+  /// No description provided for @notLiving.
+  ///
+  /// In he, this message translates to:
+  /// **'לא בחיים'**
+  String get notLiving;
+
+  /// No description provided for @remove.
+  ///
+  /// In he, this message translates to:
+  /// **'הסרה'**
+  String get remove;
+
+  /// No description provided for @consent.
+  ///
+  /// In he, this message translates to:
+  /// **'הסכמה'**
+  String get consent;
+
+  /// No description provided for @consentValid.
+  ///
+  /// In he, this message translates to:
+  /// **'יש הסכמה מתועדת'**
+  String get consentValid;
+
+  /// No description provided for @consentMissing.
+  ///
+  /// In he, this message translates to:
+  /// **'אין הסכמה. אי אפשר להתחיל שיחה.'**
+  String get consentMissing;
+
+  /// No description provided for @consentWithdrawn.
+  ///
+  /// In he, this message translates to:
+  /// **'ההסכמה בוטלה ב־{date}. אי אפשר להתחיל שיחה.'**
+  String consentWithdrawn(String date);
+
+  /// No description provided for @consentFormOnFile.
+  ///
+  /// In he, this message translates to:
+  /// **'יש טופס הסכמה חתום'**
+  String get consentFormOnFile;
+
+  /// No description provided for @signedBy.
+  ///
+  /// In he, this message translates to:
+  /// **'מי חתם'**
+  String get signedBy;
+
+  /// No description provided for @signerRelationship.
+  ///
+  /// In he, this message translates to:
+  /// **'הקשר לדייר'**
+  String get signerRelationship;
+
+  /// No description provided for @signedOn.
+  ///
+  /// In he, this message translates to:
+  /// **'תאריך חתימה'**
+  String get signedOn;
+
+  /// No description provided for @recordedBy.
+  ///
+  /// In he, this message translates to:
+  /// **'מי תיעד'**
+  String get recordedBy;
+
+  /// No description provided for @withdrawConsent.
+  ///
+  /// In he, this message translates to:
+  /// **'ביטול ההסכמה'**
+  String get withdrawConsent;
+
+  /// No description provided for @withdrawQuestion.
+  ///
+  /// In he, this message translates to:
+  /// **'לבטל את ההסכמה? לא יהיה אפשר להתחיל שיחות חדשות.'**
+  String get withdrawQuestion;
+
+  /// No description provided for @save.
+  ///
+  /// In he, this message translates to:
+  /// **'שמירה'**
+  String get save;
+
+  /// No description provided for @saved.
+  ///
+  /// In he, this message translates to:
+  /// **'נשמר'**
+  String get saved;
+
+  /// No description provided for @saveFailed.
+  ///
+  /// In he, this message translates to:
+  /// **'השמירה נכשלה. הפרטים עדיין כאן, אפשר לנסות שוב.'**
+  String get saveFailed;
+
+  /// No description provided for @fixErrors.
+  ///
+  /// In he, this message translates to:
+  /// **'יש לתקן את השדות המסומנים'**
+  String get fixErrors;
+
+  /// No description provided for @requiredField.
+  ///
+  /// In he, this message translates to:
+  /// **'שדה חובה'**
+  String get requiredField;
+
+  /// No description provided for @invalidYear.
+  ///
+  /// In he, this message translates to:
+  /// **'שנה בין 1900 ל־{year}'**
+  String invalidYear(int year);
+
+  /// No description provided for @tooManyItems.
+  ///
+  /// In he, this message translates to:
+  /// **'עד 10 פריטים'**
+  String get tooManyItems;
+
+  /// No description provided for @unsavedQuestion.
+  ///
+  /// In he, this message translates to:
+  /// **'יש שינויים שלא נשמרו. לצאת בלי לשמור?'**
+  String get unsavedQuestion;
+
+  /// No description provided for @leave.
+  ///
+  /// In he, this message translates to:
+  /// **'יציאה בלי לשמור'**
+  String get leave;
+
+  /// No description provided for @notFilled.
+  ///
+  /// In he, this message translates to:
+  /// **'לא מולא'**
+  String get notFilled;
 }
 
 class _AppLocalizationsDelegate

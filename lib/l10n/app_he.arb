@@ -3,5 +3,199 @@
   "appTitle": "שיחה טובה",
   "@appTitle": {
     "description": "Name of the app"
-  }
+  },
+  "demo": "הדגמה",
+  "demoNotice": "גרסת הדגמה. יש להזין פרטים בדויים בלבד.",
+  "startResident": "המכשיר של הדייר",
+  "startStaff": "צוות",
+  "startCoordinator": "רכז",
+  "resetData": "איפוס נתוני ההדגמה",
+  "resetQuestion": "לאפס את הנתונים? כל השינויים יימחקו.",
+  "resetDone": "הנתונים אופסו",
+  "cancel": "ביטול",
+  "chooseResident": "בחירת דייר",
+  "roomNumber": "חדר {room}",
+  "@roomNumber": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingMorning": "בוקר טוב, {name}",
+  "@greetingMorning": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingAfternoon": "צהריים טובים, {name}",
+  "@greetingAfternoon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingEvening": "ערב טוב, {name}",
+  "@greetingEvening": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingNight": "שלום, {name}",
+  "@greetingNight": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "topicPast": "מסע אל העבר",
+  "topicInterests": "תחומי עניין",
+  "topicListening": "אוזן קשבת",
+  "topicFree": "שיחה חופשית",
+  "callCaregiver": "קריאה למטפל",
+  "volumeUp": "הגברה",
+  "volumeDown": "הנמכה",
+  "volumeLevel": "עוצמה {step} מתוך 5",
+  "@volumeLevel": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "companionNotReady": "השיחות עדיין לא מוכנות. אפשר לבקש עזרה ממטפל.",
+  "alertPendingResident": "{form, select, feminine{הקריאה עדיין לא נשלחה. לחצי בבקשה על כפתור הקריאה שליד המיטה.} other{הקריאה עדיין לא נשלחה. לחץ בבקשה על כפתור הקריאה שליד המיטה.}}",
+  "@alertPendingResident": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "alertSentResident": "הקריאה שלך נמצאת ברשימה של הצוות.",
+  "alertAcknowledgedResident": "{form, select, feminine{מטפל בדרך אלייך.} other{מטפל בדרך אליך.}}",
+  "@alertAcknowledgedResident": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "alertHandledResident": "הקריאה טופלה.",
+  "back": "חזרה",
+  "staffBoard": "לוח הצוות",
+  "openAlerts": "קריאות פתוחות",
+  "noOpenAlerts": "אין קריאות פתוחות",
+  "alertDistress": "מצוקה",
+  "alertButton": "קריאה בכפתור",
+  "alertSetup": "המיקרופון לא פועל",
+  "statusSent": "ממתינה למענה",
+  "statusAcknowledged": "מטפל בדרך",
+  "statusHandled": "טופלה",
+  "onMyWay": "בדרך",
+  "handledAction": "טופל",
+  "handledAlerts": "קריאות שטופלו",
+  "noHandledAlerts": "עדיין לא טופלו קריאות",
+  "handledAt": "טופלה: {time}",
+  "@handledAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "residents": "דיירים",
+  "noResidents": "עדיין אין דיירים",
+  "addResident": "הוספת דייר",
+  "sortLabel": "מיון",
+  "sortLastConversation": "לפי שיחה אחרונה",
+  "sortName": "לפי שם",
+  "lastConversation": "שיחה אחרונה: {time}",
+  "@lastConversation": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "todayAt": "היום, {time}",
+  "@todayAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "neverTalked": "עדיין לא שוחח",
+  "notToday": "לא שוחח היום",
+  "noConsent": "אין הסכמה",
+  "residentProfile": "פרופיל דייר",
+  "newResident": "דייר חדש",
+  "basicDetails": "פרטים בסיסיים",
+  "firstName": "שם פרטי",
+  "lastName": "שם משפחה",
+  "preferredName": "איך לפנות (אם שונה מהשם הפרטי)",
+  "room": "חדר",
+  "birthYear": "שנת לידה",
+  "addressForm": "לשון פנייה",
+  "feminine": "נקבה",
+  "masculine": "זכר",
+  "language": "שפה",
+  "hebrew": "עברית",
+  "arabic": "ערבית",
+  "lifeStory": "סיפור חיים",
+  "placeOfOrigin": "מקום מוצא",
+  "occupation": "עיסוק",
+  "hobbies": "תחביבים",
+  "favoriteTopics": "נושאים אהובים",
+  "topicsToAvoid": "נושאים שלא לדבר עליהם",
+  "separateWithCommas": "להפריד בפסיקים, עד 10",
+  "family": "משפחה",
+  "addFamilyMember": "הוספת בן משפחה",
+  "familyName": "שם",
+  "relationship": "קרבה",
+  "isLiving": "בחיים",
+  "notLiving": "לא בחיים",
+  "remove": "הסרה",
+  "consent": "הסכמה",
+  "consentValid": "יש הסכמה מתועדת",
+  "consentMissing": "אין הסכמה. אי אפשר להתחיל שיחה.",
+  "consentWithdrawn": "ההסכמה בוטלה ב־{date}. אי אפשר להתחיל שיחה.",
+  "@consentWithdrawn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "consentFormOnFile": "יש טופס הסכמה חתום",
+  "signedBy": "מי חתם",
+  "signerRelationship": "הקשר לדייר",
+  "signedOn": "תאריך חתימה",
+  "recordedBy": "מי תיעד",
+  "withdrawConsent": "ביטול ההסכמה",
+  "withdrawQuestion": "לבטל את ההסכמה? לא יהיה אפשר להתחיל שיחות חדשות.",
+  "save": "שמירה",
+  "saved": "נשמר",
+  "saveFailed": "השמירה נכשלה. הפרטים עדיין כאן, אפשר לנסות שוב.",
+  "fixErrors": "יש לתקן את השדות המסומנים",
+  "requiredField": "שדה חובה",
+  "invalidYear": "שנה בין 1900 ל־{year}",
+  "@invalidYear": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "tooManyItems": "עד 10 פריטים",
+  "unsavedQuestion": "יש שינויים שלא נשמרו. לצאת בלי לשמור?",
+  "leave": "יציאה בלי לשמור",
+  "notFilled": "לא מולא"
 }

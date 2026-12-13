@@ -1,0 +1,60 @@
+import 'models.dart';
+
+/// Made-up residents for the demo. Never put real people here.
+List<Resident> sampleResidents() => [
+  Resident(
+    id: 'sample-miriam',
+    firstName: 'מרים',
+    lastName: 'לוי',
+    addressForm: AddressForm.feminine,
+    language: ResidentLanguage.hebrew,
+    room: '12',
+    birthYear: 1941,
+    placeOfOrigin: 'חיפה',
+    occupation: 'מורה',
+    hobbies: const ['גינון', 'בישול'],
+    favoriteTopics: const ['הים'],
+    topicsToAvoid: const ['מלחמה'],
+    family: const [
+      FamilyMember(name: 'נועה', relationship: 'נכדה', isLiving: true),
+    ],
+    consent: Consent(
+      signedBy: 'מרים לוי',
+      relationship: 'הדיירת עצמה',
+      signedOn: DateTime(2026, 12, 1),
+      recordedBy: 'דנה',
+    ),
+  ),
+  Resident(
+    id: 'sample-samira',
+    firstName: 'سميرة',
+    lastName: 'خوري',
+    addressForm: AddressForm.feminine,
+    language: ResidentLanguage.arabic,
+    room: '9',
+    birthYear: 1944,
+    placeOfOrigin: 'الناصرة',
+    occupation: 'خيّاطة',
+    hobbies: const ['التطريز'],
+    favoriteTopics: const ['الموسيقى'],
+    consent: Consent(
+      signedBy: 'سميرة خوري',
+      relationship: 'הדיירת עצמה',
+      signedOn: DateTime(2026, 12, 1),
+      recordedBy: 'דנה',
+    ),
+  ),
+  const Resident(
+    id: 'sample-yosef',
+    firstName: 'יוסף',
+    lastName: 'דהן',
+    addressForm: AddressForm.masculine,
+    language: ResidentLanguage.hebrew,
+    room: '7',
+    birthYear: 1938,
+    placeOfOrigin: 'טבריה',
+    occupation: 'נהג אוטובוס',
+    hobbies: ['שחמט'],
+    favoriteTopics: ['כדורגל'],
+  ),
+];

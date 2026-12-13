@@ -14,6 +14,10 @@
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>המיקרופון נחוץ כדי לשוחח עם האפליקציה.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>זיהוי דיבור נחוץ כדי להבין מה נאמר בשיחה.</string>
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>he</string>
