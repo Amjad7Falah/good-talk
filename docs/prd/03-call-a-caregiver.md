@@ -114,6 +114,18 @@ minutes, and a queue for calls made without a connection to the server.
 This sprint, both sides run on one device, so the demo switches between them from the start
 screen.
 
+**Edge cases**
+
+| Situation | What happens |
+| --- | --- |
+| Many quick taps | One alert, and S-3 opens once |
+| The alert can't be saved | It stays `Pending`, S-3 points to the bedside button, and the app keeps trying |
+| A call while a help alert is open | No new alert. S-3 shows the current status |
+| Distress is said after the button was tapped | The same alert becomes a distress alert with the sentence |
+| The resident has no consent | The button works as usual. Only conversations need consent |
+| The app is closed while an alert is open | A saved alert is still open when the app returns |
+| The device has no sound | The status is still shown in large text |
+
 ## 10. Screens and user experience
 
 ![Resident screens](img/resident-flow.png)

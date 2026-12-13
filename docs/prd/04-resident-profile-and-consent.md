@@ -141,6 +141,8 @@ deleting a resident's data with an audit record, and Russian.
 
 ## 10. Screens and user experience
 
+![S-12 wireframe](img/s12-profile.png)
+
 **S-12 Resident profile**, for the coordinator and staff. One scrolling page in four parts:
 
 | Part | Contents |

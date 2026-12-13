@@ -69,7 +69,7 @@ This is our own design assessment, not a market study.
 | Listening, prepared replies, speaking aloud | Must |
 | Large text of what the companion says | Must |
 | Goodbye by button or by voice | Must |
-| Gentle ending after silence | Must |
+| Gentle ending after silence | Should |
 | A fitting answer to "Are you a person?" and "What's your name?" | Must |
 | A yes/no question after three failed recognitions | Should |
 
@@ -94,7 +94,7 @@ mid-conversation, adjustable speaking pace, summaries, and conversations in Russ
 | CONV-10 | The companion never corrects the resident about time, place or people, and never brings up a relative. | FR-13 | Must |
 | CONV-11 | Asked whether it is a person, the companion says warmly that it is a computer program. | Section 9 | Must |
 | CONV-12 | The Goodbye button or a farewell phrase ends the conversation with a warm goodbye and returns home. | FR-21 | Must |
-| CONV-13 | After 20 seconds of silence the companion prompts gently. After 2 prompts with no answer it says goodbye and returns home. | FR-20 | Must |
+| CONV-13 | After 20 seconds of silence the companion prompts gently. After 2 prompts with no answer it says goodbye and returns home. | FR-20 | Should |
 | CONV-14 | A conversation cannot start without valid consent. The code that starts conversations checks this, not only the screen. | FR-2 | Must |
 | CONV-15 | The topic and start time are saved when the conversation starts, and the end time and reason when it ends. Nothing that was said is saved here. | NFR-5 | Must |
 | CONV-16 | After 3 failed recognitions in a row, the companion asks a simple yes/no question. | Section 9 | Should |
@@ -106,7 +106,7 @@ mid-conversation, adjustable speaking pace, summaries, and conversations in Russ
 | CONV-US-1 | As a resident, I want to start talking with one tap. | Given Miriam's home screen, when "Journey to the past" is tapped, then within 3 seconds the companion says her preferred name and mentions Haifa. |
 | CONV-US-2 | As a resident, I want a patient answer when I ask again. | Given "What's your name?" was asked twice, when it is asked a third time, then the reply gives the name and has no phrase like "you already asked" or "as I said". |
 | CONV-US-3 | As a resident, I want the companion to respond to what I say. | Given a conversation about the past, when the resident says "I loved the sea", then the reply is about the sea. |
-| CONV-US-4 | As a resident who stopped talking, I want the conversation to end gently. | Given an open conversation, when two prompts in a row get no answer, then the companion says goodbye and the home screen appears. |
+| CONV-US-4 | As a resident who stopped talking, I want the conversation to end gently. | Given an open conversation, when two prompts in a row get no answer, then the companion says goodbye and the home screen appears. (CONV-13, Should) |
 | CONV-US-5 | As an Arabic speaker, I want to talk in my language. | Given Samira's profile, when a conversation starts, then speech and text are in Arabic and the layout is right to left. |
 | CONV-US-6 | As a coordinator, I want consent respected. | Given Yosef has no consent, when anything tries to start a conversation, then it is refused and no conversation is saved. |
 

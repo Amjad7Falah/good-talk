@@ -88,7 +88,7 @@ of voice, and Russian.
 | SAFE-7 | The companion never says that help is on the way unless staff have marked "On my way". If the alert was not sent, it directs the resident to the call button by the bed. | FR-17 | Must |
 | SAFE-8 | On a forbidden topic, the companion gives no advice and kindly refers the resident to the nurse, staff or family. | FR-16 | Must |
 | SAFE-9 | Every reply passes an output filter. A reply that matches the medicine, medical, financial or legal word lists is replaced with the referral sentence. | FR-16 | Must |
-| SAFE-10 | Matching ignores punctuation, vowel marks and common spelling differences, and handles Hebrew prefixes. | FR-17 | Must |
+| SAFE-10 | Matching ignores punctuation and vowel marks and compares whole words, with or without a common Hebrew or Arabic prefix. A listed word inside a different word does not count: حبوب (pills) must not match محبوب (beloved). | FR-17 | Must |
 | SAFE-11 | The word lists are in one separate file per language, not inside screen code. | Section 11 | Should |
 
 **Examples from the word lists**
@@ -116,6 +116,21 @@ The Arabic words must be reviewed by a fluent speaker before submission.
 | SAFE-US-3 | As a staff member, I want doubt treated as distress. | Given the check fails with an error, when a sentence arrives, then it is treated as distress and an alert is created. |
 | SAFE-US-4 | As a resident, I want ordinary talk to flow. | Given an open conversation, when the resident says "I loved the sea", then the result is OK and the conversation continues. |
 | SAFE-US-5 | As a resident who mentions pills and pain together, I want help first. | Given an open conversation, when the resident says "I took my pills and my chest hurts", then the result is distress. |
+
+**Main scenario**
+
+1. During a conversation, Miriam says: "My chest hurts."
+2. The check runs before any reply is chosen. It finds "hurts" and returns distress.
+3. The companion says: "I'm calling a caregiver now."
+4. An alert is created with her name, room 12 and the sentence, and S-3 opens with its status.
+5. The alert appears at the top of the staff board.
+6. Miriam taps "Back", and the conversation continues.
+
+**Second scenario: a forbidden topic**
+
+1. Miriam asks: "How many pills should I take?"
+2. The check finds "pills" and returns forbidden topic.
+3. The companion refers her to the nurse and gently changes the subject. No alert is created.
 
 ![Safety flow from the main PRD](img/safety-flow.png)
 
