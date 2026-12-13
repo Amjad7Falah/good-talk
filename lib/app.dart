@@ -1,44 +1,42 @@
 import 'package:flutter/material.dart';
 
+import 'core/alert_service.dart';
+import 'core/app_scope.dart';
+import 'core/app_store.dart';
+import 'core/speech.dart';
+import 'core/theme.dart';
 import 'l10n/gen/app_localizations.dart';
+import 'start/start_screen.dart';
 
-/// Root widget. Text direction follows [locale]: Hebrew and Arabic are
-/// right-to-left, Russian is left-to-right.
+/// Root widget. The start and staff screens use [locale]; a resident's screens
+/// switch to that resident's language (see `ResidentLanguageScope`).
 class GoodTalkApp extends StatelessWidget {
-  const GoodTalkApp({super.key, this.locale = const Locale('he')});
+  const GoodTalkApp({
+    super.key,
+    required this.store,
+    required this.alerts,
+    required this.speechOut,
+    this.locale = const Locale('he'),
+  });
 
+  final AppStore store;
+  final AlertService alerts;
+  final SpeechOut speechOut;
   final Locale locale;
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
+  Widget build(BuildContext context) => AppScope(
+    store: store,
+    alerts: alerts,
+    speechOut: speechOut,
+    child: MaterialApp(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       locale: locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       debugShowCheckedModeBanner: false,
-      home: const _PlaceholderScreen(),
-    );
-  }
-}
-
-/// Shows only the app name. Replaced by the resident home screen (S-1).
-class _PlaceholderScreen extends StatelessWidget {
-  const _PlaceholderScreen();
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: SafeArea(
-        child: Center(
-          child: Text(
-            AppLocalizations.of(context).appTitle,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 56, color: Colors.black),
-          ),
-        ),
-      ),
-    );
-  }
+      theme: buildTheme(),
+      home: const StartScreen(),
+    ),
+  );
 }

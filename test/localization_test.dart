@@ -3,8 +3,9 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:good_talk/app.dart';
 import 'package:good_talk/l10n/gen/app_localizations.dart';
+
+import 'helpers.dart';
 
 Set<String> _messageKeys(String language) {
   final file = File('lib/l10n/app_$language.arb');
@@ -24,8 +25,7 @@ void main() {
     testWidgets('$language shows its own title, laid out ${direction.name}', (
       tester,
     ) async {
-      await tester.pumpWidget(GoodTalkApp(locale: Locale(language)));
-      await tester.pumpAndSettle();
+      await TestApp().start(tester, locale: Locale(language));
 
       final title = lookupAppLocalizations(Locale(language)).appTitle;
       expect(find.text(title), findsOneWidget);
