@@ -204,6 +204,7 @@
   "notFilled": "לא מולא",
   "conversationListening": "הקשבה",
   "conversationSpeaking": "דיבור",
+  "conversationThinking": "רגע",
   "goodbyeButton": "להתראות",
   "microphoneOff": "צריך לקרוא למטפל כדי להפעיל את השיחה.",
   "sayGreetPlace": "שלום {name}, שמעתי שהגעת מ{detail}. מה אהבת שם?",
@@ -604,6 +605,14 @@
   },
   "sayMyName": "קוראים לי שיחה טובה. נעים מאוד לדבר איתך.",
   "@sayMyName": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayHello": "שלום לך, טוב לשמוע אותך. מה שלומך?",
+  "@sayHello": {
     "placeholders": {
       "form": {
         "type": "String"

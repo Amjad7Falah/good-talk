@@ -38,6 +38,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
       alerts: scope.alerts,
       speechIn: scope.speechIn,
       speechOut: scope.speechOut,
+      replySource: scope.replySource,
       showCall: _showCall,
       leave: _leave,
     )..start();
@@ -217,6 +218,12 @@ class _Circle extends StatelessWidget {
         '',
         AppColors.helpTint,
         AppColors.help,
+      ),
+      ConversationPhase.thinking => (
+        Icons.more_horiz_rounded,
+        texts.conversationThinking,
+        AppColors.primary,
+        Colors.white,
       ),
       ConversationPhase.starting || ConversationPhase.speaking => (
         Icons.graphic_eq_rounded,

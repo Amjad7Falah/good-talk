@@ -7,8 +7,8 @@ Course project by Amjad Falah and Adam Fraira. Developing Smart Mobile Apps with
 Kinneret College, 2026-27.
 
 > **Demo version.** Use made-up details only. Everything is saved on one device, so a call for
-> help does **not** reach any other device yet. The companion uses prepared replies, not AI, and
-> its safety check misses distress that is said in unexpected words.
+> help does **not** reach any other device yet. Its safety check can miss distress, so it is not
+> for real residents.
 
 ## Run it
 
@@ -27,6 +27,25 @@ Talking needs a microphone, internet, and a Hebrew or Arabic voice on the device
 voice, the sentences still appear in large text. Speech recognition may send audio to Google.
 
 Run the tests with `flutter test`.
+
+### AI replies and a natural voice (optional)
+
+The app works without this step, with prepared replies and the voice of the device. For real AI
+conversations you also need [Python](https://www.python.org/downloads/) 3.10 or newer (nothing to
+install with it) and a free key from [Google AI Studio](https://aistudio.google.com/apikey):
+
+1. Copy `functions/.env.example` to `functions/.env`, and put your key in it. Git ignores that
+   file. Never put a key anywhere else in the project.
+2. In a second terminal, start the server, and leave it running:
+
+   ```bash
+   python functions/server.py
+   ```
+3. Run the app in Chrome on the same computer, with `--web-port=5000` as above.
+
+On Google's free plan, the natural voice is limited to about 30 sentences a day. After that the app
+uses the voice of the device. Google may also use what it receives on that plan to improve its
+products, so use made-up details only.
 
 ## Try it
 
@@ -47,8 +66,8 @@ Run the tests with `flutter test`.
 | Resident home screen | Working |
 | Call a caregiver | Working |
 | Staff board | Working |
-| Conversation screen | Working in Chrome, with prepared replies |
-| Safety check | Working, with word lists |
+| Conversation screen | Working in Chrome, with AI replies and voice, or prepared ones without the AI server |
+| Safety check | Working, with word lists and an AI model as a second layer |
 
 Each feature has its own PRD in [docs/prd/](docs/prd/README.md).
 

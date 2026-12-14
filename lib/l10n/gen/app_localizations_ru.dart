@@ -378,6 +378,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get conversationSpeaking => 'Говорю';
 
   @override
+  String get conversationThinking => 'Минутку';
+
+  @override
   String get goodbyeButton => 'До свидания';
 
   @override
@@ -611,6 +614,11 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String sayMyName(String form) {
     return 'Меня зовут Добрая беседа. Мне очень приятно с вами говорить.';
+  }
+
+  @override
+  String sayHello(String form) {
+    return 'Здравствуйте, рад вас слышать. Как ваши дела?';
   }
 
   @override

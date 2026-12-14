@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:good_talk/app.dart';
 import 'package:good_talk/core/alert_service.dart';
 import 'package:good_talk/core/app_store.dart';
+import 'package:good_talk/core/conversation/reply_source.dart';
 import 'package:good_talk/core/models.dart';
 import 'package:good_talk/core/speech.dart';
 import 'package:good_talk/core/speech_in.dart';
@@ -46,6 +47,7 @@ class RecordedSpeech implements SpeechOut {
     String text, {
     required ResidentLanguage language,
     required double volume,
+    bool urgent = false,
   }) async => spoken.add((text, language, volume));
 
   @override
@@ -88,6 +90,9 @@ class ScriptedListening implements SpeechIn {
 
 /// The whole app with made-up data and a clock the test controls.
 class TestApp {
+  TestApp({this.replySource});
+
+  final ReplySource? replySource;
   final storage = MemoryStorage();
   final speech = RecordedSpeech();
   final listening = ScriptedListening();
@@ -112,6 +117,7 @@ class TestApp {
         alerts: alerts,
         speechOut: speech,
         speechIn: listening,
+        replySource: replySource,
         locale: locale,
       ),
     );

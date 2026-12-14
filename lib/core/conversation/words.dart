@@ -24,6 +24,7 @@ class ConversationWords {
     required List<String> farewell,
     required List<String> areYouAPerson,
     required List<String> yourName,
+    required List<String> hello,
     required List<String> howAreYou,
     required List<String> sayAgain,
     required List<String> timeOrPlace,
@@ -34,6 +35,7 @@ class ConversationWords {
   }) : farewell = PhraseList(farewell),
        areYouAPerson = PhraseList(areYouAPerson),
        yourName = PhraseList(yourName),
+       hello = PhraseList(hello),
        howAreYou = PhraseList(howAreYou),
        sayAgain = PhraseList(sayAgain),
        timeOrPlace = PhraseList(timeOrPlace),
@@ -48,6 +50,7 @@ class ConversationWords {
   final PhraseList farewell;
   final PhraseList areYouAPerson;
   final PhraseList yourName;
+  final PhraseList hello;
   final PhraseList howAreYou;
   final PhraseList sayAgain;
   final PhraseList timeOrPlace;

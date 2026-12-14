@@ -374,6 +374,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get conversationSpeaking => 'أتحدّث';
 
   @override
+  String get conversationThinking => 'لحظة';
+
+  @override
   String get goodbyeButton => 'إلى اللقاء';
 
   @override
@@ -750,8 +753,13 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String sayHello(String form) {
+    return 'أهلًا بك، يسعدني سماع صوتك. كيف حالك؟';
+  }
+
+  @override
   String sayIAmWell(String form) {
-    return 'أنا سعيد بالحديث معك، شكرًا على سؤالك. وكيف حالك أنت؟';
+    return 'يسعدني الحديث معك، شكرًا على سؤالك. وكيف حالك أنت؟';
   }
 
   @override

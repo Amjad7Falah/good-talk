@@ -91,6 +91,7 @@ class _CaregiverCalledScreenState extends State<CaregiverCalledScreen> {
         message,
         language: widget.resident.language,
         volume: scope.store.volume,
+        urgent: true,
       );
     });
   }

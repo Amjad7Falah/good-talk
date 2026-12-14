@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import 'alert_service.dart';
 import 'app_store.dart';
+import 'conversation/reply_source.dart';
 import 'speech.dart';
 import 'speech_in.dart';
 
@@ -14,6 +15,7 @@ class AppScope extends InheritedNotifier<Listenable> {
     required this.alerts,
     required this.speechOut,
     required this.speechIn,
+    this.replySource,
     required super.child,
   }) : super(notifier: Listenable.merge([store, alerts]));
 
@@ -21,6 +23,9 @@ class AppScope extends InheritedNotifier<Listenable> {
   final AlertService alerts;
   final SpeechOut speechOut;
   final SpeechIn speechIn;
+
+  /// Null when there is no AI model; the prepared replies are used then.
+  final ReplySource? replySource;
 
   /// For `build` methods: the screen rebuilds when data changes.
   static AppScope of(BuildContext context) =>

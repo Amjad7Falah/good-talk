@@ -9,14 +9,19 @@ import '../safety/safety_check.dart';
 import '../speech.dart';
 import '../speech_in.dart';
 import 'prepared_replies.dart';
+import 'reply_check.dart';
+import 'reply_source.dart';
 
-enum ConversationPhase { starting, speaking, listening, noMicrophone }
+enum ConversationPhase { starting, speaking, listening, thinking, noMicrophone }
 
 /// Runs one conversation: speak, listen, check, answer (PRD 1).
 ///
 /// Every sentence goes through [_respond], which checks it for safety before a
 /// reply is chosen, and everything said goes through [_say], which applies the
 /// output filter. There is no other way to answer the resident.
+///
+/// Replies come from [replySource] when there is one, and otherwise, or when it
+/// fails, from [PreparedReplies].
 class ConversationController extends ChangeNotifier {
   ConversationController({
     required this.resident,
@@ -27,6 +32,7 @@ class ConversationController extends ChangeNotifier {
     required this.speechOut,
     required this.showCall,
     required this.leave,
+    this.replySource,
     this.safety = const WordListSafetyCheck(),
   }) : _replies = PreparedReplies(resident: resident, topic: topic);
 
@@ -41,6 +47,7 @@ class ConversationController extends ChangeNotifier {
   final AlertService alerts;
   final SpeechIn speechIn;
   final SpeechOut speechOut;
+  final ReplySource? replySource;
   final SafetyCheck safety;
 
   /// Opens S-3 for a call that was already made, and calls [resume] when the
@@ -60,6 +67,11 @@ class ConversationController extends ChangeNotifier {
   bool _closed = false;
   int _prompts = 0;
   int _unclear = 0;
+
+  /// The last sentences, for [replySource]. Distress and questions for staff are
+  /// never added, so the model can't come back to them. Nothing here is saved.
+  final _history = <Said>[];
+  static const _longestHistory = 16;
 
   /// Changes whenever the conversation is interrupted. Work that was waiting
   /// compares it, and stops if it is out of date.
@@ -88,7 +100,10 @@ class ConversationController extends ChangeNotifier {
     }
     // The screen was closed while saving.
     if (_closed) return _end(EndReason.goodbye);
-    if (turn == _turn) await _talk(_replies.greeting());
+    if (turn != _turn) return;
+    final greeting = _replies.greeting();
+    _remember(byResident: false, text: greeting);
+    await _talk(greeting);
   }
 
   /// Says [first], then listens and answers until the conversation ends or is
@@ -151,8 +166,63 @@ class ConversationController extends ChangeNotifier {
         if (_replies.isFarewell(sentence)) {
           return _finish(EndReason.goodbye, _replies.goodbye());
         }
-        return _replies.answer(sentence);
+        return _answer(sentence);
     }
+  }
+
+  /// Only for a sentence that passed the word lists. The AI model looks at it
+  /// once more: the lists miss sentences that nobody thought of (PRD 2).
+  Future<String?> _answer(String sentence) async {
+    var reply = _replies.fixedAnswer(sentence);
+    if (reply == null) {
+      final turn = _turn;
+      final answer = await _askModel(sentence);
+      if (turn != _turn) return null;
+      switch (answer?.kind) {
+        case AnswerKind.help:
+          await _callForHelp(sentence);
+          return null;
+        case AnswerKind.staff:
+          return _replies.referral();
+        case AnswerKind.chat:
+          reply = checkedReply(
+            answer!.reply,
+            language: resident.language,
+            avoid: _replies.avoid,
+          );
+          // Advice is never spoken, and never remembered (FR-16).
+          if (reply != null && !isSafeToSay(reply)) return _replies.referral();
+          if (reply != null) _replies.remember(reply);
+        case null:
+      }
+    }
+    reply ??= _replies.answer(sentence);
+    _remember(byResident: true, text: sentence);
+    _remember(byResident: false, text: reply);
+    return reply;
+  }
+
+  Future<Answer?> _askModel(String sentence) async {
+    final source = replySource;
+    if (source == null) return null;
+    _show(ConversationPhase.thinking);
+    try {
+      return await source.reply(
+        resident: resident,
+        topic: topic,
+        details: _replies.details,
+        history: List.unmodifiable(_history),
+        sentence: sentence,
+      );
+    } on Object catch (error) {
+      debugPrint('No AI reply: ${error.runtimeType}');
+      return null;
+    }
+  }
+
+  void _remember({required bool byResident, required String text}) {
+    _history.add((byResident: byResident, text: text));
+    if (_history.length > _longestHistory) _history.removeAt(0);
   }
 
   /// The alert is created before anything is said, so a slow voice never delays
@@ -161,13 +231,13 @@ class ConversationController extends ChangeNotifier {
     final call = alerts.callForHelp(resident.id, quote: sentence);
     final turn = ++_turn;
     _whilePaused = EndReason.distress;
-    await _say(_replies.callingCaregiver());
+    await _say(_replies.callingCaregiver(), urgent: true);
     if (turn != _turn) return;
     _paused = true;
     showCall(call);
   }
 
-  Future<void> _say(String reply) async {
+  Future<void> _say(String reply, {bool urgent = false}) async {
     final safe = isSafeToSay(reply) ? reply : _replies.referral();
     _text = safe;
     _show(ConversationPhase.speaking);
@@ -175,6 +245,7 @@ class ConversationController extends ChangeNotifier {
       safe,
       language: resident.language,
       volume: store.volume,
+      urgent: urgent,
     );
   }
 

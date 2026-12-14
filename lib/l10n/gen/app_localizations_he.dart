@@ -377,6 +377,9 @@ class AppLocalizationsHe extends AppLocalizations {
   String get conversationSpeaking => 'דיבור';
 
   @override
+  String get conversationThinking => 'רגע';
+
+  @override
   String get goodbyeButton => 'להתראות';
 
   @override
@@ -714,6 +717,11 @@ class AppLocalizationsHe extends AppLocalizations {
   @override
   String sayMyName(String form) {
     return 'קוראים לי שיחה טובה. נעים מאוד לדבר איתך.';
+  }
+
+  @override
+  String sayHello(String form) {
+    return 'שלום לך, טוב לשמוע אותך. מה שלומך?';
   }
 
   @override

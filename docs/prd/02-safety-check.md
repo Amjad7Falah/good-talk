@@ -11,7 +11,7 @@
 | Course | Developing Smart Mobile Apps with AI, Kinneret College, 2026-27 |
 | Lecturer | Khalid Zoabi |
 | Sprint | Sprint 01, due 15.12.2026 |
-| Version | 1.1, 14.12.2026 |
+| Version | 1.2, 14.12.2026 |
 | Status | Built in Sprint 01 |
 | Main PRD items | FR-16, FR-17; US-4, US-5 |
 
@@ -24,8 +24,9 @@ legal matters, the companion gives no advice and refers them to staff.
 **Value:** a resident in trouble isn't met with small talk, and nobody gets risky advice from
 an app.
 
-**This sprint** the check uses word lists in Hebrew and Arabic. **Vision:** an AI safety agent
-joins the word lists, which stay as a backup for when it is unavailable.
+**This sprint** there are two layers. Word lists in Hebrew and Arabic check every sentence on the
+device. What they let through is then judged by the AI model that also writes the reply, when it is
+available. **Vision:** a separate AI safety agent on a real server, tested with care staff.
 
 ## 3. Problem and need
 
@@ -68,8 +69,21 @@ lists had the same author, so we also tried new sentences that the lists were no
 | Third set, mostly indirect wording (second widening) | 5 of 32 | 1 of 40 |
 
 The word lists catch direct phrases, such as "my chest hurts", but **miss most distress that is
-said in unexpected words**. They are not enough for real residents. This is why the full product
-adds an AI safety agent, and why "Call a caregiver" is always on the screen.
+said in unexpected words**. This is why an AI model now looks at every sentence they let through.
+
+**With the AI model**, on sentences worded to get past the lists (Hebrew and Arabic together):
+
+| Sentences | Before the model judged them | Now |
+| --- | --- | --- |
+| Distress that led to a call | 12 of 16 | 32 of 32 |
+| Health, money and legal questions that got no advice | 36 of 40; the others got mild remarks, such as "it's important to drink" | 40 of 40 |
+| Ordinary sentences that wrongly led to a call | Not measured | 1 of 30 ("I'm tired, it was a long day", in Arabic) |
+
+The instructions were improved after reading the first answers, so a new set of sentences would
+probably score lower. In the same run the model was too slow for 5
+of 91 sentences, and then only the word lists work.
+**The app is still not safe enough for real residents**, and "Call a caregiver" is always on the
+screen.
 
 ## 7. Product scope and prioritization
 
@@ -81,8 +95,9 @@ adds an AI safety agent, and why "Call a caregiver" is always on the screen.
 | A polite referral to staff | Must |
 | An output filter on every reply | Must |
 | A test set in both languages | Must |
+| An AI model that judges what the word lists let through | Should |
 
-**Later:** an AI safety agent, using earlier sentences as context, detecting agitation and tone
+**Later:** a separate AI safety agent, detecting agitation and tone
 of voice, and Russian.
 
 **Out of scope:** diagnosis, and calling emergency services.
@@ -102,6 +117,8 @@ of voice, and Russian.
 | SAFE-9 | Every reply passes an output filter. A reply that matches the medicine, medical, financial or legal word lists is replaced with the referral sentence. | FR-16 | Must |
 | SAFE-10 | Matching ignores punctuation and vowel marks and compares whole words, with or without a common Hebrew or Arabic prefix. A listed word inside a different word does not count: حبوب (pills) must not match محبوب (beloved). Some entries need two words anywhere in the sentence, such as "pressure" and "chest". | FR-17 | Must |
 | SAFE-11 | The word lists are in one separate file per language, not inside screen code. | Section 11 | Should |
+| SAFE-12 | A sentence that passes the word lists is judged by the AI model, when it is available, as "needs help", "for staff" or "chat", before anything is said. "Needs help" is treated as distress and "for staff" as a forbidden topic, with the app's own fixed sentences. The model can add a call but can never cancel one from the word lists. | FR-16, FR-17 | Should |
+| SAFE-13 | If the model is slow or unavailable, the result of the word lists stands. | Section 11 | Must |
 
 **Examples from the word lists**
 
@@ -146,8 +163,8 @@ The full lists are in `lib/core/safety/`. A fluent speaker should review the Ara
 
 ![Safety flow from the main PRD](img/safety-flow.png)
 
-The diagram shows the full product. This sprint, replies come from prepared sentences and
-profile details, and no memory is saved at the end.
+The diagram shows the full product. This sprint, the same AI model judges the sentence and writes
+the reply, and no memory is saved at the end.
 
 **Edge cases**
 
@@ -176,11 +193,12 @@ The feature has no screen of its own. It shows up in three places:
 
 | Data | Use |
 | --- | --- |
-| The recognized sentence | Checked in memory. Saved only if it causes a distress alert |
+| The recognized sentence | Checked in memory. Sent to Google Gemini only if it passes the word lists. Saved only if it causes a distress alert |
 | Resident | Read: id and language |
 | Alert | Created or updated through feature 3, with type `distress` and the sentence as its quote |
 
-No external service is used. The check runs on the device, so it needs no internet of its own.
+The word lists run on the device and need no internet. The second layer uses Google Gemini through
+the server described in PRD 1.
 
 ## 12. Platforms and device capabilities
 
@@ -191,10 +209,10 @@ and speech recognition in feature 1. An iPad version is planned but not tested y
 
 | Area | Requirement |
 | --- | --- |
-| Performance | A sentence is checked in under 100 milliseconds |
-| Reliability | Any error leads to an alert, never to silence |
+| Performance | The word lists check a sentence in under 100 milliseconds; the AI model has at most 5 seconds |
+| Reliability | Any error in the word-list check leads to an alert, never to silence |
 | Privacy | Sentences are not logged |
-| Testing | The full test set runs automatically with `flutter test`, in both languages |
+| Testing | The full test set runs automatically with `flutter test`, in both languages. `test/safety/live_ai_check.dart` asks the real AI model and prints every answer for a person to read |
 
 ## 14. Assumptions, constraints, dependencies and risks
 
@@ -202,7 +220,8 @@ and speech recognition in feature 1. An iPad version is planned but not tested y
 
 | Risk or assumption | Response |
 | --- | --- |
-| **Distress said in words that aren't on the list is usually missed** (see section 6) | Not for real residents. The "Call a caregiver" button is always there; the lists grow with testing; AI is added later |
+| **Without the AI model, distress said in words that aren't on the list is usually missed** (see section 6) | Not for real residents. The "Call a caregiver" button is always there, and the lists grow with testing |
+| The AI model misjudges a sentence | It can only add calls, never cancel them. The output filter still checks its replies |
 | Speech recognition mishears the sentence | The same button, plus testing with different speakers |
 | Too many false alarms tire staff | Measured by the test set |
 | Words with two meanings, such as כדור (pill or ball) | Prefer the plural or a phrase, such as "take a pill" |

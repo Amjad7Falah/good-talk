@@ -760,6 +760,12 @@ abstract class AppLocalizations {
   /// **'דיבור'**
   String get conversationSpeaking;
 
+  /// No description provided for @conversationThinking.
+  ///
+  /// In he, this message translates to:
+  /// **'רגע'**
+  String get conversationThinking;
+
   /// No description provided for @goodbyeButton.
   ///
   /// In he, this message translates to:
@@ -1047,6 +1053,12 @@ abstract class AppLocalizations {
   /// In he, this message translates to:
   /// **'קוראים לי שיחה טובה. נעים מאוד לדבר איתך.'**
   String sayMyName(String form);
+
+  /// No description provided for @sayHello.
+  ///
+  /// In he, this message translates to:
+  /// **'שלום לך, טוב לשמוע אותך. מה שלומך?'**
+  String sayHello(String form);
 
   /// No description provided for @sayIAmWell.
   ///

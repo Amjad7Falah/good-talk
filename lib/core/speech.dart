@@ -9,10 +9,14 @@ import 'models.dart';
 abstract interface class SpeechOut {
   /// Completes when the sentence has been spoken, or could not be. It never
   /// throws: without a voice, the large text on screen is enough.
+  ///
+  /// [urgent] is for sentences about calling for help. They always use the voice
+  /// of the device, because help must not depend on an AI service (FR-18).
   Future<void> speak(
     String text, {
     required ResidentLanguage language,
     required double volume,
+    bool urgent = false,
   });
 
   Future<void> stop();
@@ -47,6 +51,7 @@ class DeviceSpeechOut implements SpeechOut {
     String text, {
     required ResidentLanguage language,
     required double volume,
+    bool urgent = false,
   }) async {
     final call = ++_call;
     final interrupted =

@@ -11,14 +11,15 @@ import 'words_he.dart';
 typedef _Reply = String Function(String form);
 
 /// Chooses what the companion says, from sentences written in advance (PRD 1).
-/// An AI model can take its place later; the rest of the conversation stays.
+/// They are used when there is no AI model, or when it can't answer. The
+/// greeting, the goodbye and the answers in [fixedAnswer] are always from here.
 ///
 /// Only call [answer] for a sentence that passed the safety check.
 class PreparedReplies {
   PreparedReplies({required this.resident, required this.topic})
     : _texts = lookupAppLocalizations(Locale(resident.language.code)),
       _words = wordsFor(resident.language),
-      _avoid = PhraseList([
+      avoid = PhraseList([
         for (final item in resident.topicsToAvoid) ...[
           item,
           // "the sea" on the list also covers "sea".
@@ -36,7 +37,9 @@ class PreparedReplies {
   final Topic topic;
   final AppLocalizations _texts;
   final ConversationWords _words;
-  final PhraseList _avoid;
+
+  /// The topics that staff asked not to bring up.
+  final PhraseList avoid;
 
   final _timesUsed = <Object, int>{};
   String _last = '';
@@ -82,28 +85,56 @@ class PreparedReplies {
 
   bool isFarewell(String sentence) => _words.farewell.isIn(sentence);
 
-  /// Chooses a reply by the words in the sentence and then by topic (CONV-6).
-  String answer(String sentence) {
+  /// What the companion may know about the resident's life, for an AI model.
+  List<String> get details => [
+    if (_mayMention(resident.placeOfOrigin))
+      'Comes from: ${resident.placeOfOrigin}',
+    if (_mayMention(resident.occupation)) 'Worked as: ${resident.occupation}',
+    for (final hobby in resident.hobbies)
+      if (_mayMention(hobby)) 'Likes: $hobby',
+    for (final favorite in resident.favoriteTopics)
+      if (_mayMention(favorite)) 'Likes to talk about: $favorite',
+  ];
+
+  /// Keeps a reply that came from elsewhere, for "What did you say?".
+  String remember(String reply) => _last = reply;
+
+  /// The answer to questions that are always answered in the same way, or null.
+  String? fixedAnswer(String sentence) {
     if (_words.sayAgain.isIn(sentence)) return _last;
-    return _last = _choose(sentence)(_form);
+    final reply = _fixed(sentence);
+    return reply == null ? null : _last = reply(_form);
   }
 
-  _Reply _choose(String sentence) {
+  _Reply? _fixed(String sentence) {
     if (_words.areYouAPerson.isIn(sentence)) return _texts.sayProgram;
     if (_words.yourName.isIn(sentence)) return _texts.sayMyName;
     // Never an answer that could correct the resident (CONV-10).
     if (_words.timeOrPlace.isIn(sentence)) return _texts.sayAskStaff;
+    return null;
+  }
+
+  /// Chooses a reply by the words in the sentence and then by topic (CONV-6).
+  String answer(String sentence) =>
+      fixedAnswer(sentence) ?? (_last = _choose(sentence)(_form));
+
+  _Reply _choose(String sentence) {
     if (_words.howAreYou.isIn(sentence)) return _texts.sayIAmWell;
     if (_words.yes.isWhole(sentence)) return _texts.sayAfterYes;
     if (_words.no.isWhole(sentence)) return _texts.sayAfterNo;
-    if (!_avoid.isIn(sentence)) {
+    // "Good morning" is a greeting, though "good" alone means something nice.
+    if (wordsOf(sentence).length <= 3 && _words.hello.isIn(sentence)) {
+      return _texts.sayHello;
+    }
+    if (!avoid.isIn(sentence)) {
       for (final subject in Subject.values) {
         if (!_words.subjects[subject]!.isIn(sentence)) continue;
         final reply = _next(subject, _forSubject(_texts, subject));
-        if (!_avoid.isIn(reply(_form))) return reply;
+        if (!avoid.isIn(reply(_form))) return reply;
       }
     }
     if (_words.thanks.isIn(sentence)) return _texts.sayWelcome;
+    if (_words.hello.isIn(sentence)) return _texts.sayHello;
     return _next(topic, _forTopic(_texts, topic));
   }
 
@@ -180,6 +211,7 @@ class PreparedReplies {
         t.sayProgram,
         t.sayMyName,
         t.sayIAmWell,
+        t.sayHello,
         t.sayAskStaff,
         t.sayWelcome,
         t.sayAfterYes,

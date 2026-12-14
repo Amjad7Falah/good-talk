@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 
 import 'app.dart';
+import 'core/ai_server.dart';
+import 'core/ai_speech.dart';
 import 'core/alert_service.dart';
 import 'core/app_store.dart';
+import 'core/conversation/reply_source.dart';
+import 'core/sound_player.dart';
 import 'core/speech.dart';
 import 'core/speech_in.dart';
 import 'core/storage.dart';
@@ -14,12 +18,21 @@ Future<void> main() async {
   final alerts = AlertService(storage);
   await store.load();
   await alerts.load();
+
+  // The AI server runs on the computer of the browser, so other devices use the
+  // prepared replies and their own voice until there is a real backend.
+  final player = createSoundPlayer();
+  final server = player == null ? null : AiServer();
+  final device = DeviceSpeechOut();
   runApp(
     GoodTalkApp(
       store: store,
       alerts: alerts,
-      speechOut: DeviceSpeechOut(),
+      speechOut: player == null || server == null
+          ? device
+          : AiSpeechOut(server: server, player: player, device: device),
       speechIn: DeviceSpeechIn(),
+      replySource: server == null ? null : AiReplies(server),
     ),
   );
 }

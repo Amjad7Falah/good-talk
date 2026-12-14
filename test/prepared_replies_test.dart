@@ -167,6 +167,22 @@ void main() {
     });
   });
 
+  test('CONV-6: a greeting gets a greeting, not a general line', () {
+    for (final topic in Topic.values) {
+      final replies = _about(topic, _resident());
+      for (final hello in ['היי', 'שלום', 'בוקר טוב']) {
+        expect(replies.answer(hello), he.sayHello(f), reason: hello);
+      }
+      final arabic = _about(
+        topic,
+        _resident(language: ResidentLanguage.arabic),
+      );
+      for (final hello in ['مرحبا', 'أهلا', 'صباح الخير']) {
+        expect(arabic.answer(hello), ar.sayHello(f), reason: hello);
+      }
+    }
+  });
+
   test('CONV-US-2: the third time, the name is given just as warmly', () {
     final replies = _about(Topic.free, _resident());
     for (var time = 0; time < 3; time++) {

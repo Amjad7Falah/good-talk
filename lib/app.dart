@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'core/alert_service.dart';
 import 'core/app_scope.dart';
 import 'core/app_store.dart';
+import 'core/conversation/reply_source.dart';
 import 'core/speech.dart';
 import 'core/speech_in.dart';
 import 'core/theme.dart';
@@ -18,6 +19,7 @@ class GoodTalkApp extends StatelessWidget {
     required this.alerts,
     required this.speechOut,
     required this.speechIn,
+    this.replySource,
     this.locale = const Locale('he'),
   });
 
@@ -25,6 +27,7 @@ class GoodTalkApp extends StatelessWidget {
   final AlertService alerts;
   final SpeechOut speechOut;
   final SpeechIn speechIn;
+  final ReplySource? replySource;
   final Locale locale;
 
   @override
@@ -33,6 +36,7 @@ class GoodTalkApp extends StatelessWidget {
     alerts: alerts,
     speechOut: speechOut,
     speechIn: speechIn,
+    replySource: replySource,
     child: MaterialApp(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       locale: locale,

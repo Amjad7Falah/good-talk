@@ -40,8 +40,8 @@ that caused a distress alert.
 board) → `Acknowledged` ("On my way") → `Handled`. This sprint, "Sent" means the alert is on
 the staff board **of the same device**. Nothing reaches another device yet.
 
-**Order of a conversation turn.** Speech to text → safety check → prepared reply → output
-filter → speech. Nothing skips the safety check.
+**Order of a conversation turn.** Speech to text → safety check → reply, from the AI model or
+prepared in advance → output filter → speech. Nothing skips the safety check.
 
 **Languages.** Conversations work in Hebrew and Arabic. Resident screens follow the
 resident's language; staff screens are in Hebrew.

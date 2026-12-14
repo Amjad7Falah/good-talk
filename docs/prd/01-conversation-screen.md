@@ -11,7 +11,7 @@
 | Course | Developing Smart Mobile Apps with AI, Kinneret College, 2026-27 |
 | Lecturer | Khalid Zoabi |
 | Sprint | Sprint 01, due 15.12.2026 |
-| Version | 1.1, 14.12.2026 |
+| Version | 1.2, 14.12.2026 |
 | Status | Built in Sprint 01 |
 | Main PRD items | FR-6, FR-8 to FR-13, FR-20, FR-21; US-1, US-2, US-9; screen S-2 |
 
@@ -22,10 +22,10 @@ name, asks simple questions, listens, and answers aloud with the same words in l
 
 **Value:** someone to talk to at any hour, with nothing to type or learn.
 
-**This sprint**, replies are prepared in advance and chosen by topic and by words the
-resident says. The companion does not truly understand the resident yet.
-**Vision:** a later sprint replaces the prepared replies with an AI model. The screen,
-listening and speaking stay.
+**This sprint**, an AI model (Google Gemini) writes a reply to what the resident just said, and a
+natural AI voice speaks it. Without the AI server, or when it can't answer, the companion uses
+replies prepared in advance and the voice of the device, so a conversation never depends on it.
+**Vision:** long-term memory, so that the companion remembers earlier conversations.
 
 ## 3. Problem and need
 
@@ -58,8 +58,13 @@ This is our own design assessment, not a market study.
 | Easy to start | Taps from the home screen to the greeting | 1 |
 | Personal | Greetings that use the resident's name | 100% |
 | Short replies | Prepared replies with at most 2 sentences and 1 question | 100% |
-| Patient | Prepared replies that mention repetition | 0 |
+| Patient | Replies that mention repetition | 0 |
 | Natural pace | Median time from end of speech to start of reply, over 10 tries | 3 seconds or less |
+
+**Results on 14.12.2026:** the pace target is met without the AI, at 2.1 to 2.8 seconds (6
+replies), but **not with it: 5.7 to 6.6 seconds** (3 replies). Deciding that a sentence has ended
+takes 1.8 seconds, writing the reply about 2, and starting the voice about 2. Google's service was
+busy at the time; earlier the same day the reply took about 1. The other targets are met.
 
 ## 7. Product scope and prioritization
 
@@ -67,13 +72,14 @@ This is our own design assessment, not a market study.
 | --- | --- |
 | Personal greeting for each of the four topics | Must |
 | Listening, prepared replies, speaking aloud | Must |
+| AI replies and a natural voice, with the prepared ones as a backup | Should |
 | Large text of what the companion says | Must |
 | Goodbye by button or by voice | Must |
 | Gentle ending after silence | Should |
 | A fitting answer to "Are you a person?" and "What's your name?" | Must |
 | A yes/no question after three failed recognitions | Should |
 
-**Later:** real AI replies, long-term memory, interrupting the companion, switching language
+**Later:** long-term memory, interrupting the companion, switching language
 mid-conversation, adjustable speaking pace, summaries, and conversations in Russian.
 
 **Out of scope:** typing.
@@ -87,7 +93,7 @@ mid-conversation, adjustable speaking pace, summaries, and conversations in Russ
 | CONV-3 | If the detail is missing, matches a topic to avoid or is blocked by the output filter (feature 2), the companion asks an open question instead. | FR-8 | Must |
 | CONV-4 | When the companion finishes speaking, the app starts listening by itself. No button is needed. | FR-9 | Must |
 | CONV-5 | Every recognized sentence goes through the safety check (feature 2) before any reply is chosen. | FR-16, FR-17 | Must |
-| CONV-6 | The reply is chosen by words in the sentence, such as the sea, family or music. If nothing matches, the companion gives a warm general reply that fits the topic. | FR-9 | Must |
+| CONV-6 | Without an AI reply, a prepared one is chosen by words in the sentence, such as a greeting, the sea, family or music. If nothing matches, the companion gives a warm general reply that fits the topic. | FR-9 | Must |
 | CONV-7 | Each reply has at most 2 short sentences and at most 1 question. | FR-11 | Must |
 | CONV-8 | The companion's current sentence is shown in large text, with "Listening" or "Speaking". | FR-10 | Must |
 | CONV-9 | A repeated question gets a full, warm answer, with no mention that it was asked before. | FR-12 | Must |
@@ -98,6 +104,10 @@ mid-conversation, adjustable speaking pace, summaries, and conversations in Russ
 | CONV-14 | A conversation cannot start without valid consent. The code that starts conversations checks this, not only the screen. | FR-2 | Must |
 | CONV-15 | The topic and start time are saved when the conversation starts, and the end time and reason when it ends. Nothing that was said is saved here. | NFR-5 | Must |
 | CONV-16 | After 3 failed recognitions in a row, the companion asks a simple yes/no question. | Section 9 | Should |
+| CONV-17 | An AI model writes the reply, using the conversation so far and the profile details the companion may mention. If there is no usable reply within 5 seconds, a prepared one is used. | FR-9 | Should |
+| CONV-18 | The app checks every AI reply: at most 2 sentences and 1 question, the resident's language, no remark about repetition, no claim that help was called, and no topic to avoid. The output filter (feature 2) then checks it for advice. | FR-11, FR-12, FR-16, FR-22 | Must |
+| CONV-19 | A natural AI voice speaks. If it isn't available, the voice of the device is used. Sentences about calling for help always use the voice of the device, so that they never wait for the AI. | FR-10, FR-18 | Should |
+| CONV-20 | The greeting, the goodbye and the answers to "Are you a person?", "What's your name?" and questions about time or place are always prepared sentences. | FR-13 | Must |
 
 ## 9. User stories and use scenarios
 
@@ -134,6 +144,8 @@ The lines are shown here in English. The app uses Hebrew and Arabic.
 | "What did you say?" | The companion says its last sentence again |
 | "What day is it?" or "Where am I?" | The staff will be happy to answer, and the companion asks about something else. It never corrects the resident |
 | The resident pauses in the middle of a sentence | After 1.8 seconds of quiet the sentence counts as finished |
+| No AI server, no AI key, or the daily limit is reached | Prepared replies and the voice of the device. The conversation goes on |
+| A call for help while the AI is still thinking | The caregiver screen opens, and that reply is never spoken |
 | Distress detected | The caregiver screen opens (feature 3), and listening pauses until the resident returns |
 
 ## 10. Screens and user experience
@@ -142,7 +154,7 @@ The lines are shown here in English. The app uses Hebrew and Arabic.
 
 **S-2 Conversation.** Four actions: Goodbye, Call a caregiver, Volume − and Volume +.
 
-- A large circle and one word show whether the companion is listening or speaking.
+- A large circle and one word show whether the companion is listening, thinking or speaking.
 - Text is at least 28 pt. Buttons are at least 2.5 cm, with an icon and a word.
 - "Call a caregiver" is in the same place as on the home screen.
 - Single taps only, with no scrolling.
@@ -159,7 +171,16 @@ The lines are shown here in English. The app uses Hebrew and Arabic.
 | Interface | Purpose |
 | --- | --- |
 | Speech recognition built into Chrome or Android, through the `speech_to_text` package | Speech to text |
-| Voices built into the device, through the `flutter_tts` package | Text to speech |
+| Voices built into the device, through the `flutter_tts` package | Text to speech, as a backup |
+| A small Python server, `functions/server.py`, on the same computer | Holds the AI key, which is never in the app or in the repository |
+| Google Gemini, called by that server | Writing the reply, and text to speech |
+
+**What Google Gemini receives:** the resident's sentences and the companion's replies in this
+conversation, the preferred name, the form of address, the topic, the place of origin,
+occupation, hobbies and favorite topics, and the topics to avoid. It never receives the last
+name, the room, the family or the birth year. Sentences that the word lists flag as distress or
+as a question for staff are not sent either. **On the free plan, Google may use what it receives
+to improve its products**, and people may read it.
 
 Built-in recognition may send audio to its provider, such as Google. This is acceptable only
 because the sprint uses made-up residents. The app itself never saves audio.
@@ -171,6 +192,7 @@ because the sprint uses made-up residents. The app itself never saves audio.
 | Microphone | Listening | No conversation; staff get a setup alert (CALL-12, Should) |
 | Speaker and an installed voice | Speaking aloud | Large text only |
 | Internet | Speech recognition in Chrome | The conversation ends gently |
+| The AI server and a Gemini key | AI replies and the natural voice (in a browser on the same computer only) | Prepared replies and the voice of the device |
 
 Runs in Chrome. The Android version builds but is not confirmed to work yet. The iPad version is planned but can't be tested yet, because
 the team has no Mac.
@@ -181,7 +203,7 @@ the team has no Mac.
 | --- | --- |
 | Performance | Median reply time of 3 seconds or less, measured on a development computer |
 | Accessibility | Text at least 28 pt, contrast at least 7:1, speech slower than normal (0.8) |
-| Privacy | No audio or conversation text is saved or logged by this feature |
+| Privacy | No audio or conversation text is saved or logged by this feature. The server keeps the sound of the last 50 sentences in memory until it stops |
 | Languages | Every sentence exists in Hebrew and Arabic, in feminine and masculine forms |
 
 ## 14. Assumptions, constraints, dependencies and risks
@@ -193,7 +215,9 @@ caregiver (3).
 | --- | --- |
 | Built-in recognition must be good enough in Hebrew and Arabic | Tested on 14.12.2026 in Chrome with three sentences in each language by one speaker, all correct. Older speakers are not tested yet |
 | A computer may have no Hebrew or Arabic voice | Large text always appears |
-| Prepared replies may not fit what was said | Warm general replies that suit most sentences |
+| Prepared replies may not fit what was said | They are only the backup. They are warm and suit most sentences |
+| **Google's free plan allows 10 spoken sentences a day for each voice model** | The server uses three models in turn, about 30 sentences a day. After that, the voice of the device is used |
+| An AI reply may be unsuitable | Rules in the prompt, checks in the app, and a live test with difficult sentences (feature 2) |
 | The companion hears its own voice | It listens only after it finishes speaking |
 | Arabic lines contain mistakes | A fluent speaker reviews them |
 
@@ -202,7 +226,7 @@ caregiver (3).
 | Date | Milestone |
 | --- | --- |
 | 13.12 | PRD approved; speech tested in Hebrew and Arabic |
-| 14.12 | Conversation works from greeting to goodbye |
+| 14.12 | Conversation works from greeting to goodbye, with AI replies and voice |
 | 15.12 | Tested, fixed and submitted |
 
 **Open questions**
