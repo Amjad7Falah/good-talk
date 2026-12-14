@@ -46,8 +46,13 @@ class _Player implements SoundPlayer {
   final played = <Uri>[];
 
   @override
-  Future<bool> play(Uri address, {required double volume}) async {
+  Future<bool> play(
+    Uri address, {
+    required double volume,
+    void Function()? onStart,
+  }) async {
     played.add(address);
+    if (works) onStart?.call();
     return works;
   }
 
@@ -324,6 +329,14 @@ void main() {
       await speak(voice());
       expect(player.played.single.path, '/voice/abc');
       expect(device.spoken, isEmpty);
+    });
+
+    test('says when it can be heard, for the companion\'s mouth', () async {
+      final out = voice();
+      final heard = <bool>[];
+      out.sounding.addListener(() => heard.add(out.sounding.value));
+      await speak(out);
+      expect(heard, [true, false]);
     });
 
     test('uses the device when the server or the sound fails', () async {

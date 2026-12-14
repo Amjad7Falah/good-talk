@@ -49,7 +49,7 @@ class AlertCard extends StatelessWidget {
                   texts.roomNumber(resident.room),
                 ],
               ].join(' · '),
-              style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w800),
+              style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w700),
             ),
             Row(
               spacing: 8,

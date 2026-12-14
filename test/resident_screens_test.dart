@@ -191,13 +191,17 @@ void main() {
       (AppColors.ink, AppColors.background),
       (AppColors.ink, AppColors.surface),
       (AppColors.ink, AppColors.helpTint),
-      (AppColors.ink, AppColors.topicPast),
-      (AppColors.ink, AppColors.topicInterests),
-      (AppColors.ink, AppColors.topicListening),
-      (AppColors.ink, AppColors.topicFree),
+      (AppColors.ink, AppColors.marigold),
+      (AppColors.ink, AppColors.leaf),
+      (AppColors.ink, AppColors.sky),
+      (AppColors.ink, AppColors.rose),
       (Colors.white, AppColors.help),
       (Colors.white, AppColors.primary),
+      (Colors.white, AppColors.ink),
       (AppColors.softInk, AppColors.background),
+      (AppColors.softInk, AppColors.surface),
+      (AppColors.ink, AppColors.todo),
+      (AppColors.ink, AppColors.done),
     ]) {
       expect(contrast(text, background), greaterThanOrEqualTo(7));
     }

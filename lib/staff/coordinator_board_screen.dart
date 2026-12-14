@@ -53,7 +53,7 @@ class CoordinatorBoardScreen extends StatelessWidget {
         scrolledUnderElevation: 0,
         title: Text(
           texts.coordinatorBoard,
-          style: const TextStyle(fontWeight: FontWeight.w800),
+          style: const TextStyle(color: Colors.white),
         ),
         actions: const [
           DemoButton(color: Colors.white),
@@ -71,30 +71,27 @@ class CoordinatorBoardScreen extends StatelessWidget {
                   padding: const EdgeInsets.only(bottom: 12),
                   child: AlertCard(alert: alert),
                 ),
-              IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: 10,
-                  children: [
-                    _Count(
-                      icon: Icons.groups_rounded,
-                      color: AppColors.topicListening,
-                      count: residents.length,
-                      label: texts.residents,
-                    ),
-                    _Count(
-                      icon: Icons.assignment_late_rounded,
-                      color: AppColors.topicPast,
-                      count: residents.where((r) => !r.hasValidConsent).length,
-                      label: texts.countNoConsent,
-                    ),
-                    _Count(
-                      icon: Icons.schedule_rounded,
-                      color: AppColors.topicFree,
-                      count: residents.where((r) => !talkedToday(r)).length,
-                      label: texts.countNotToday,
-                    ),
-                  ],
+              Card(
+                child: IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _Count(count: residents.length, label: texts.residents),
+                      const VerticalDivider(width: 1),
+                      _Count(
+                        count: residents
+                            .where((r) => !r.hasValidConsent)
+                            .length,
+                        label: texts.countNoConsent,
+                        toDo: true,
+                      ),
+                      const VerticalDivider(width: 1),
+                      _Count(
+                        count: residents.where((r) => !talkedToday(r)).length,
+                        label: texts.countNotToday,
+                      ),
+                    ],
+                  ),
                 ),
               ),
               const SizedBox(height: 20),
@@ -108,7 +105,7 @@ class CoordinatorBoardScreen extends StatelessWidget {
                     texts.profilesAndConsent,
                     style: const TextStyle(
                       fontSize: 21,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   FilledButton.icon(
@@ -168,36 +165,41 @@ class CoordinatorBoardScreen extends StatelessWidget {
 }
 
 class _Count extends StatelessWidget {
-  const _Count({
-    required this.icon,
-    required this.color,
-    required this.count,
-    required this.label,
-  });
+  const _Count({required this.count, required this.label, this.toDo = false});
 
-  final IconData icon;
-  final Color color;
   final int count;
   final String label;
+
+  /// Marks the number when somebody has to do something about it.
+  final bool toDo;
 
   @override
   Widget build(BuildContext context) => Expanded(
     child: MergeSemantics(
-      child: Container(
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: color,
-          borderRadius: BorderRadius.circular(14),
-        ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 2,
           children: [
-            Icon(icon, color: AppColors.ink),
-            Text(
-              '$count',
-              style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w800),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              decoration: BoxDecoration(
+                color: toDo && count > 0 ? AppColors.todo : null,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text(
+                '$count',
+                style: const TextStyle(
+                  fontSize: 34,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
             ),
-            Text(label, style: const TextStyle(fontSize: 15)),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Text(label, style: const TextStyle(fontSize: 15)),
+            ),
           ],
         ),
       ),
@@ -255,9 +257,7 @@ class _ProfileCard extends StatelessWidget {
                   vertical: 4,
                 ),
                 decoration: BoxDecoration(
-                  color: hasConsent
-                      ? AppColors.topicInterests
-                      : AppColors.topicPast,
+                  color: hasConsent ? AppColors.done : AppColors.todo,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Row(

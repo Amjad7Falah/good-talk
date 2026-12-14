@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../core/app_scope.dart';
+import '../core/key_button.dart';
 import '../core/theme.dart';
 import '../l10n/gen/app_localizations.dart';
+import '../resident/companion.dart';
 import '../resident/resident_home_screen.dart';
 import '../staff/coordinator_board_screen.dart';
 import '../staff/staff_board_screen.dart';
@@ -61,12 +63,17 @@ class StartScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 spacing: 16,
                 children: [
+                  const SizedBox(
+                    height: 190,
+                    child: Center(child: Companion(mood: CompanionMood.idle)),
+                  ),
                   Text(
                     texts.appTitle,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
-                      fontSize: 52,
-                      fontWeight: FontWeight.w800,
+                      fontSize: 54,
+                      height: 1.1,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   Text(
@@ -81,6 +88,7 @@ class StartScreen extends StatelessWidget {
                   _Choice(
                     icon: Icons.tablet_mac_rounded,
                     label: texts.startResident,
+                    color: AppColors.marigold,
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(
                         builder: (_) => const ChooseResidentScreen(),
@@ -113,34 +121,36 @@ class StartScreen extends StatelessWidget {
 }
 
 class _Choice extends StatelessWidget {
-  const _Choice({required this.icon, required this.label, required this.onTap});
+  const _Choice({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.color = AppColors.surface,
+  });
 
   final IconData icon;
   final String label;
   final VoidCallback onTap;
+  final Color color;
 
   @override
-  Widget build(BuildContext context) => Card(
-    clipBehavior: Clip.antiAlias,
-    child: InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 24),
-        child: Row(
-          spacing: 18,
-          children: [
-            Icon(icon, size: 36, color: AppColors.primary),
-            Expanded(
-              child: Text(
-                label,
-                style: const TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
+  Widget build(BuildContext context) => KeyButton(
+    color: color,
+    depth: 6,
+    onTap: onTap,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 20),
+      child: Row(
+        spacing: 18,
+        children: [
+          Icon(icon, size: 34, color: AppColors.primary),
+          Expanded(
+            child: Text(
+              label,
+              style: const TextStyle(fontSize: 23, fontWeight: FontWeight.w600),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     ),
   );

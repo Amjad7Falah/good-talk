@@ -16,7 +16,11 @@ class _BrowserPlayer implements SoundPlayer {
   void Function()? _stop;
 
   @override
-  Future<bool> play(Uri address, {required double volume}) async {
+  Future<bool> play(
+    Uri address, {
+    required double volume,
+    void Function()? onStart,
+  }) async {
     stop();
     final audio = web.HTMLAudioElement()
       // Sends the app's address along, which the server asks for.
@@ -35,7 +39,9 @@ class _BrowserPlayer implements SoundPlayer {
       ..addEventListener(
         'playing',
         ((web.Event _) {
-          if (!began.isCompleted) began.complete(true);
+          if (began.isCompleted) return;
+          began.complete(true);
+          onStart?.call();
         }).toJS,
       )
       ..addEventListener('ended', ((web.Event _) => finish()).toJS)

@@ -10,6 +10,7 @@ import 'package:good_talk/resident/caregiver_called_screen.dart';
 import 'package:good_talk/resident/conversation_screen.dart';
 import 'package:good_talk/resident/resident_home_screen.dart';
 import 'package:good_talk/resident/resident_widgets.dart';
+import 'package:good_talk/resident/speech_bubble.dart';
 
 import 'helpers.dart';
 
@@ -324,6 +325,22 @@ void main() {
     });
   });
 
+  // Phones are only for development. An overflow fails the test.
+  for (final (name, topic) in [
+    ('מרים לוי', he.topicFree),
+    ('سميرة خوري', ar.topicFree),
+  ]) {
+    testWidgets('home and S-2 stay whole on a phone for $name', (tester) async {
+      await talk(
+        tester,
+        resident: name,
+        topic: topic,
+        size: const Size(412, 860),
+      );
+      expect(find.byType(SpeechBubble), findsOneWidget);
+    });
+  }
+
   // NFR-7: the same rules as on the home screen, with the longest sentences.
   for (final size in const [
     Size(810, 1080),
@@ -362,10 +379,12 @@ void main() {
           texts,
           AddressForm.feminine,
         ).reduce((a, b) => a.length >= b.length ? a : b);
-        final space = tester.getSize(
-          find
-              .ancestor(of: find.byWidget(shown), matching: find.byType(Center))
-              .first,
+        final bubble = find.byType(SpeechBubble);
+        final beside = tester.widget<SpeechBubble>(bubble).beside;
+        final space = SpeechBubble.paddingFor(beside: beside).deflateSize(
+          tester.getSize(
+            find.ancestor(of: bubble, matching: find.byType(Align)).first,
+          ),
         );
         final painter = TextPainter(
           text: TextSpan(

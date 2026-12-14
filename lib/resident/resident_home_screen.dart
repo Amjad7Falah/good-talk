@@ -5,8 +5,10 @@ import '../core/israel_time.dart';
 import '../core/models.dart';
 import '../core/theme.dart';
 import '../l10n/gen/app_localizations.dart';
+import 'companion.dart';
 import 'conversation_screen.dart';
 import 'resident_widgets.dart';
+import 'topic_drawing.dart';
 
 /// S-1: the screen a resident always comes back to (PRD 5).
 class ResidentHomeScreen extends StatelessWidget {
@@ -30,17 +32,64 @@ class ResidentHomeScreen extends StatelessWidget {
       language: resident.language,
       builder: (context) => ResidentFrame(
         resident: resident,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: 14,
-          children: [
-            _Greeting(resident: resident, now: store.now()),
-            Expanded(
-              child: resident.hasValidConsent
-                  ? _Topics(resident: resident)
-                  : const _NotReady(),
-            ),
-          ],
+        child: LayoutBuilder(
+          builder: (context, size) {
+            final choices = resident.hasValidConsent
+                ? _Topics(resident: resident)
+                : const _NotReady();
+            final companion = Companion(
+              mood: resident.hasValidConsent
+                  ? CompanionMood.idle
+                  : CompanionMood.asleep,
+            );
+            // Wide screens: the companion and greeting beside the topics.
+            if (size.maxWidth > size.maxHeight * 1.5) {
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 24,
+                children: [
+                  SizedBox(
+                    width: 290,
+                    child: Column(
+                      spacing: 8,
+                      children: [
+                        Expanded(child: Center(child: companion)),
+                        _Greeting(
+                          resident: resident,
+                          now: store.now(),
+                          textAlign: TextAlign.center,
+                        ),
+                      ],
+                    ),
+                  ),
+                  Expanded(child: choices),
+                ],
+              );
+            }
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 18,
+              children: [
+                SizedBox(
+                  height: size.maxHeight * 0.24,
+                  child: Row(
+                    spacing: 20,
+                    children: [
+                      companion,
+                      Expanded(
+                        child: _Greeting(
+                          resident: resident,
+                          now: store.now(),
+                          textAlign: TextAlign.start,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Expanded(child: choices),
+              ],
+            );
+          },
         ),
       ),
     );
@@ -48,10 +97,15 @@ class ResidentHomeScreen extends StatelessWidget {
 }
 
 class _Greeting extends StatelessWidget {
-  const _Greeting({required this.resident, required this.now});
+  const _Greeting({
+    required this.resident,
+    required this.now,
+    required this.textAlign,
+  });
 
   final Resident resident;
   final DateTime now;
+  final TextAlign textAlign;
 
   @override
   Widget build(BuildContext context) {
@@ -64,13 +118,13 @@ class _Greeting extends StatelessWidget {
         DayPart.evening => texts.greetingEvening(name),
         DayPart.night => texts.greetingNight(name),
       },
-      textAlign: TextAlign.center,
+      textAlign: textAlign,
       maxLines: 2,
       overflow: TextOverflow.ellipsis,
       style: const TextStyle(
         fontSize: 46,
-        height: 1.2,
-        fontWeight: FontWeight.w800,
+        height: 1.15,
+        fontWeight: FontWeight.w700,
         color: AppColors.ink,
       ),
     );
@@ -106,34 +160,17 @@ class _TopicsState extends State<_Topics> {
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
     Widget button(Topic topic) {
-      final (icon, label, color) = switch (topic) {
-        Topic.past => (
-          Icons.photo_album_rounded,
-          texts.topicPast,
-          AppColors.topicPast,
-        ),
-        Topic.interests => (
-          Icons.local_florist_rounded,
-          texts.topicInterests,
-          AppColors.topicInterests,
-        ),
-        Topic.listening => (
-          Icons.hearing_rounded,
-          texts.topicListening,
-          AppColors.topicListening,
-        ),
-        Topic.free => (
-          Icons.chat_rounded,
-          texts.topicFree,
-          AppColors.topicFree,
-        ),
+      final (label, color) = switch (topic) {
+        Topic.past => (texts.topicPast, AppColors.marigold),
+        Topic.interests => (texts.topicInterests, AppColors.leaf),
+        Topic.listening => (texts.topicListening, AppColors.sky),
+        Topic.free => (texts.topicFree, AppColors.rose),
       };
       return Expanded(
         child: ResidentButton(
-          icon: icon,
+          drawing: TopicDrawing(topic),
           label: label,
           background: color,
-          vertical: true,
           onTap: () => _open(topic),
         ),
       );
@@ -149,7 +186,9 @@ class _TopicsState extends State<_Topics> {
 
     return LayoutBuilder(
       builder: (context, size) {
-        final twoRows = size.maxHeight >= residentButtonHeight * 2 + 14;
+        final twoRows =
+            size.maxHeight >= residentButtonHeight * 2 + 14 ||
+            size.maxWidth < size.maxHeight * 2;
         return Column(
           spacing: 14,
           children: twoRows

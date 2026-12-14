@@ -152,7 +152,19 @@ class _CaregiverCalledScreenState extends State<CaregiverCalledScreen> {
                             mainAxisSize: MainAxisSize.min,
                             spacing: 28,
                             children: [
-                              Icon(icon, size: 140, color: AppColors.help),
+                              Container(
+                                width: 190,
+                                height: 190,
+                                decoration: const BoxDecoration(
+                                  color: AppColors.help,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Icon(
+                                  icon,
+                                  size: 110,
+                                  color: Colors.white,
+                                ),
+                              ),
                               Semantics(
                                 liveRegion: true,
                                 child: Text(
@@ -161,7 +173,7 @@ class _CaregiverCalledScreenState extends State<CaregiverCalledScreen> {
                                   style: const TextStyle(
                                     fontSize: 44,
                                     height: 1.3,
-                                    fontWeight: FontWeight.w700,
+                                    fontWeight: FontWeight.w600,
                                     color: AppColors.ink,
                                   ),
                                 ),

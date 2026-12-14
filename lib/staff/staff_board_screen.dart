@@ -51,10 +51,7 @@ class _StaffBoardScreenState extends State<StaffBoardScreen> {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        title: Text(
-          texts.staffBoard,
-          style: const TextStyle(fontWeight: FontWeight.w800),
-        ),
+        title: Text(texts.staffBoard),
         actions: const [DemoButton(), SizedBox(width: 8)],
       ),
       body: Center(
@@ -115,14 +112,26 @@ class _StaffBoardScreenState extends State<StaffBoardScreen> {
               ),
               const SizedBox(height: 12),
               if (residents.isEmpty) Text(texts.noResidents),
-              for (final resident in residents)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: _ResidentCard(
-                    resident: resident,
-                    lastConversation: store.lastConversationAt(resident.id),
-                    now: store.now(),
-                    onTap: () => _openProfile(resident),
+              // One list, longest silence first: the order is what matters.
+              if (residents.isNotEmpty)
+                Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (final (index, resident) in residents.indexed) ...[
+                        if (index > 0)
+                          const Divider(height: 1, color: AppColors.line),
+                        _ResidentRow(
+                          resident: resident,
+                          lastConversation: store.lastConversationAt(
+                            resident.id,
+                          ),
+                          now: store.now(),
+                          onTap: () => _openProfile(resident),
+                        ),
+                      ],
+                    ],
                   ),
                 ),
             ],
@@ -143,13 +152,13 @@ class _Heading extends StatelessWidget {
     padding: const EdgeInsets.symmetric(vertical: 10),
     child: Text(
       text,
-      style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w800),
+      style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w700),
     ),
   );
 }
 
-class _ResidentCard extends StatelessWidget {
-  const _ResidentCard({
+class _ResidentRow extends StatelessWidget {
+  const _ResidentRow({
     required this.resident,
     required this.lastConversation,
     required this.now,
@@ -166,12 +175,12 @@ class _ResidentCard extends StatelessWidget {
     final texts = AppLocalizations.of(context);
     final last = lastConversation;
     final talkedToday = last != null && IsraelTime.isSameDay(last, now);
-    return Card(
-      clipBehavior: Clip.antiAlias,
+    return Material(
+      color: AppColors.surface,
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 6,
@@ -222,7 +231,7 @@ class _Mark extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
     decoration: BoxDecoration(
-      color: AppColors.topicPast,
+      color: AppColors.todo,
       borderRadius: BorderRadius.circular(8),
     ),
     child: Row(

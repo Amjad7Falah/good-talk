@@ -43,6 +43,9 @@ class RecordedSpeech implements SpeechOut {
   final spoken = <(String, ResidentLanguage, double)>[];
 
   @override
+  final ValueNotifier<bool> sounding = ValueNotifier(false);
+
+  @override
   Future<void> speak(
     String text, {
     required ResidentLanguage language,
@@ -104,7 +107,12 @@ class TestApp {
     WidgetTester tester, {
     Size size = const Size(800, 1280),
     Locale locale = const Locale('he'),
+    bool animations = false,
   }) async {
+    // The companion never stops moving, so pumpAndSettle would wait forever.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        FakeAccessibilityFeatures(disableAnimations: !animations);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);

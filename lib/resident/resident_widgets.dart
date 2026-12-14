@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../core/app_scope.dart';
 import '../core/app_store.dart';
+import '../core/key_button.dart';
 import '../core/models.dart';
 import '../core/theme.dart';
 import '../l10n/gen/app_localizations.dart';
@@ -30,24 +31,25 @@ class ResidentLanguageScope extends StatelessWidget {
   );
 }
 
-/// A large button with an icon and words, pressed with a single tap (NFR-7).
+/// A large button with a picture and words, pressed with a single tap (NFR-7).
+/// With a [drawing] instead of an [icon], the drawing fills the free space.
 class ResidentButton extends StatelessWidget {
   const ResidentButton({
     super.key,
-    required this.icon,
+    this.icon,
+    this.drawing,
     required this.label,
     required this.onTap,
     this.background = AppColors.surface,
     this.foreground = AppColors.ink,
-    this.vertical = false,
-  });
+  }) : assert((icon == null) != (drawing == null));
 
-  final IconData icon;
+  final IconData? icon;
+  final Widget? drawing;
   final String label;
   final VoidCallback onTap;
   final Color background;
   final Color foreground;
-  final bool vertical;
 
   @override
   Widget build(BuildContext context) {
@@ -56,48 +58,82 @@ class ResidentButton extends StatelessWidget {
       textAlign: TextAlign.center,
       style: TextStyle(
         fontSize: residentTextSize + 4,
-        fontWeight: FontWeight.w700,
+        fontWeight: FontWeight.w600,
         height: 1.15,
         color: foreground,
       ),
     );
-    return Semantics(
-      button: true,
-      child: Material(
-        color: background,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(22),
-          side: background == AppColors.surface
-              ? const BorderSide(color: AppColors.ink, width: 2)
-              : BorderSide.none,
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: LayoutBuilder(
-              builder: (context, size) => Center(
-                // Long labels wrap. They shrink only on screens smaller than
-                // the tablets this is designed for.
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: size.maxWidth),
-                    child: Flex(
-                      direction: vertical ? Axis.vertical : Axis.horizontal,
-                      mainAxisSize: MainAxisSize.min,
-                      spacing: vertical ? 6 : 16,
+    return KeyButton(
+      color: background,
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: LayoutBuilder(
+          builder: (context, size) {
+            if (drawing case final drawing?) {
+              // Low buttons have the words beside the drawing.
+              final low = size.maxWidth > size.maxHeight * 1.7;
+              return low
+                  ? Row(
+                      spacing: 14,
                       children: [
-                        Icon(icon, size: vertical ? 60 : 44, color: foreground),
-                        if (vertical) text else Flexible(child: text),
+                        SizedBox(
+                          width: size.maxWidth * 0.4,
+                          height: size.maxHeight,
+                          child: drawing,
+                        ),
+                        Expanded(child: Center(child: text)),
                       ],
-                    ),
-                  ),
-                ),
+                    )
+                  : Column(
+                      spacing: 10,
+                      children: [
+                        Expanded(
+                          child: FractionallySizedBox(
+                            widthFactor: 0.74,
+                            child: drawing,
+                          ),
+                        ),
+                        // Shrinks only on phones, like the labels below.
+                        ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxHeight: size.maxHeight * 0.65,
+                          ),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: ConstrainedBox(
+                              constraints: BoxConstraints(
+                                maxWidth: size.maxWidth,
+                              ),
+                              child: text,
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+            }
+            final picture = Icon(icon, size: 44, color: foreground);
+            return Center(
+              // Long labels wrap. They shrink only on screens smaller than the
+              // tablets this is designed for.
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: size.maxWidth < 170
+                    ? Column(children: [picture, text])
+                    : ConstrainedBox(
+                        constraints: BoxConstraints(maxWidth: size.maxWidth),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          spacing: 16,
+                          children: [
+                            picture,
+                            Flexible(child: text),
+                          ],
+                        ),
+                      ),
               ),
-            ),
-          ),
+            );
+          },
         ),
       ),
     );
@@ -208,9 +244,9 @@ class _VolumeLevel extends StatelessWidget {
               width: 18,
               height: 20.0 + bar * 10,
               decoration: BoxDecoration(
-                color: bar <= step ? AppColors.primary : AppColors.surface,
-                border: Border.all(color: AppColors.primary, width: 2),
-                borderRadius: BorderRadius.circular(5),
+                color: bar <= step ? AppColors.primary : null,
+                border: Border.all(color: AppColors.primary, width: 2.5),
+                borderRadius: BorderRadius.circular(9),
               ),
             ),
         ],

@@ -20,6 +20,10 @@ abstract interface class SpeechOut {
   });
 
   Future<void> stop();
+
+  /// True only while a voice can really be heard, not while it is prepared.
+  /// The companion's mouth follows it.
+  ValueListenable<bool> get sounding;
 }
 
 /// Uses the voices installed on the device.
@@ -39,6 +43,10 @@ class DeviceSpeechOut implements SpeechOut {
   static const _afterStop = Duration(milliseconds: 200);
 
   final _tts = FlutterTts();
+
+  @override
+  final ValueNotifier<bool> sounding = ValueNotifier(false);
+
   Completer<void>? _speaking;
   DateTime _lastStop = DateTime(2000);
 
@@ -59,12 +67,16 @@ class DeviceSpeechOut implements SpeechOut {
     final done = _speaking = Completer<void>();
     void finish() {
       if (!done.isCompleted) done.complete();
+      if (call == _call) sounding.value = false;
     }
 
     try {
       await _tts.stop();
       if (interrupted) await Future<void>.delayed(_afterStop);
       _tts.setErrorHandler((_) => finish());
+      _tts.setStartHandler(() {
+        if (call == _call && !done.isCompleted) sounding.value = true;
+      });
       await _tts.awaitSpeakCompletion(true);
       await _tts.setLanguage(localeFor(language));
       await _tts.setSpeechRate(_pace * _normalRate);
@@ -97,6 +109,7 @@ class DeviceSpeechOut implements SpeechOut {
   @override
   Future<void> stop() async {
     _call++;
+    sounding.value = false;
     if (_silence()) _lastStop = DateTime.now();
     try {
       await _tts.stop();

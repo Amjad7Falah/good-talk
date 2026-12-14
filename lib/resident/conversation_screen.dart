@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../core/app_scope.dart';
@@ -6,7 +7,9 @@ import '../core/models.dart';
 import '../core/theme.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'caregiver_called_screen.dart';
+import 'companion.dart';
 import 'resident_widgets.dart';
+import 'speech_bubble.dart';
 
 /// S-2: a spoken conversation about one topic (PRD 1).
 class ConversationScreen extends StatefulWidget {
@@ -108,39 +111,47 @@ class _Conversation extends StatelessWidget {
     final goodbye = ResidentButton(
       icon: Icons.waving_hand_rounded,
       label: texts.goodbyeButton,
-      background: AppColors.topicFree,
       onTap: controller.sayGoodbye,
     );
-    final sentence = Center(
-      child: Semantics(
-        liveRegion: true,
-        child: _FittingText(
-          noMicrophone ? texts.microphoneOff : controller.text,
+    Widget sentence({required bool beside}) => Align(
+      alignment: beside
+          ? AlignmentDirectional.centerStart
+          : AlignmentDirectional.topCenter,
+      child: SpeechBubble(
+        beside: beside,
+        child: Semantics(
+          liveRegion: true,
+          child: _FittingText(
+            noMicrophone ? texts.microphoneOff : controller.text,
+          ),
         ),
       ),
     );
+    final companion = _CompanionAndState(
+      phase: phase,
+      sounding: AppScope.of(context).speechOut.sounding,
+    );
     return LayoutBuilder(
       builder: (context, size) {
-        // Wide screens: the circle and Goodbye beside the sentence.
+        // Wide screens: the companion and Goodbye beside the sentence.
         final wide = size.maxWidth > size.maxHeight * 1.5;
-        final circle = _Circle(phase: phase, size: wide ? 150 : 190);
         if (wide) {
           return Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: 24,
             children: [
               SizedBox(
-                width: 260,
+                width: 290,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   spacing: 14,
                   children: [
-                    Expanded(child: FittedBox(child: circle)),
+                    Expanded(child: companion),
                     SizedBox(height: residentButtonHeight, child: goodbye),
                   ],
                 ),
               ),
-              Expanded(child: sentence),
+              Expanded(child: sentence(beside: true)),
             ],
           );
         }
@@ -148,11 +159,8 @@ class _Conversation extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 14,
           children: [
-            SizedBox(
-              height: size.maxHeight * 0.36,
-              child: FittedBox(fit: BoxFit.scaleDown, child: circle),
-            ),
-            Expanded(child: sentence),
+            SizedBox(height: size.maxHeight * 0.44, child: companion),
+            Expanded(child: sentence(beside: false)),
             SizedBox(height: residentButtonHeight, child: goodbye),
           ],
         );
@@ -166,7 +174,7 @@ class _Conversation extends StatelessWidget {
 class _FittingText extends StatelessWidget {
   const _FittingText(this.text);
 
-  static const _sizes = [46.0, 42.0, 38.0, 34.0, 31.0];
+  static const _sizes = [54.0, 50.0, 46.0, 42.0, 38.0, 34.0, 31.0];
 
   final String text;
 
@@ -176,7 +184,7 @@ class _FittingText extends StatelessWidget {
       TextStyle style(double fontSize) => TextStyle(
         fontSize: fontSize,
         height: 1.35,
-        fontWeight: FontWeight.w700,
+        fontWeight: FontWeight.w600,
         color: AppColors.ink,
       );
       final defaults = DefaultTextStyle.of(context).style;
@@ -195,59 +203,58 @@ class _FittingText extends StatelessWidget {
   );
 }
 
-/// Shows in shape, color and one word whether the companion is speaking or
-/// listening.
-class _Circle extends StatelessWidget {
-  const _Circle({required this.phase, required this.size});
+/// The companion, and one word that says whether it is speaking or listening.
+class _CompanionAndState extends StatelessWidget {
+  const _CompanionAndState({required this.phase, required this.sounding});
 
   final ConversationPhase phase;
-  final double size;
+  final ValueListenable<bool> sounding;
 
   @override
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
-    final (icon, word, fill, ink) = switch (phase) {
-      ConversationPhase.listening => (
-        Icons.mic_rounded,
-        texts.conversationListening,
-        AppColors.topicInterests,
-        AppColors.ink,
+    final (mood, word, color) = switch (phase) {
+      ConversationPhase.starting => (CompanionMood.idle, '', null),
+      ConversationPhase.speaking => (
+        CompanionMood.speaking,
+        texts.conversationSpeaking,
+        AppColors.marigold,
       ),
-      ConversationPhase.noMicrophone => (
-        Icons.mic_off_rounded,
-        '',
-        AppColors.helpTint,
-        AppColors.help,
+      ConversationPhase.listening => (
+        CompanionMood.listening,
+        texts.conversationListening,
+        AppColors.leaf,
       ),
       ConversationPhase.thinking => (
-        Icons.more_horiz_rounded,
+        CompanionMood.thinking,
         texts.conversationThinking,
-        AppColors.primary,
-        Colors.white,
+        AppColors.sky,
       ),
-      ConversationPhase.starting || ConversationPhase.speaking => (
-        Icons.graphic_eq_rounded,
-        phase == ConversationPhase.starting ? '' : texts.conversationSpeaking,
-        AppColors.primary,
-        Colors.white,
-      ),
+      ConversationPhase.noMicrophone => (CompanionMood.asleep, '', null),
     };
     return Column(
-      mainAxisSize: MainAxisSize.min,
-      spacing: 8,
+      spacing: 4,
       children: [
-        Container(
-          width: size,
-          height: size,
-          decoration: BoxDecoration(color: fill, shape: BoxShape.circle),
-          child: Icon(icon, size: size * 0.55, color: ink),
+        Expanded(
+          child: Center(
+            child: Companion(mood: mood, sounding: sounding),
+          ),
         ),
-        Text(
-          word,
-          style: const TextStyle(
-            fontSize: 34,
-            fontWeight: FontWeight.w700,
-            color: AppColors.ink,
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 5),
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(30),
+          ),
+          child: Text(
+            word,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontSize: residentTextSize + 2,
+              height: 1.2,
+              fontWeight: FontWeight.w600,
+              color: AppColors.ink,
+            ),
           ),
         ),
       ],

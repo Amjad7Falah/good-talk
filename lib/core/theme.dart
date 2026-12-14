@@ -1,23 +1,30 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-/// Colors with a contrast of at least 7:1 between text and background (NFR-7).
-/// Checked in test/theme_test.dart.
+/// Pale green walls with strong, plain colors on top, like enamel and radio
+/// dials. Text has a contrast of at least 7:1 with its background (NFR-7),
+/// checked in test/resident_screens_test.dart.
 abstract final class AppColors {
-  static const background = Color(0xFFFBF8F2);
+  static const background = Color(0xFFE3EDE7);
   static const surface = Color(0xFFFFFFFF);
-  static const ink = Color(0xFF16273A);
-  static const softInk = Color(0xFF44505E);
-  static const line = Color(0xFFC9C6BB);
-  static const primary = Color(0xFF123F6B);
-  static const help = Color(0xFF8C1515);
-  static const helpTint = Color(0xFFFBE9E7);
+  static const ink = Color(0xFF10302F);
+  static const softInk = Color(0xFF324846);
+  static const line = Color(0xFFBFCFC7);
+  static const primary = Color(0xFF0D4A4A);
+  static const help = Color(0xFF9B1230);
+  static const helpTint = Color(0xFFF9E1E1);
 
-  static const topicPast = Color(0xFFF6E3C0);
-  static const topicInterests = Color(0xFFD5E8CF);
-  static const topicListening = Color(0xFFD3E4F5);
-  static const topicFree = Color(0xFFE8DCF0);
+  static const marigold = Color(0xFFF7C548);
+  static const rose = Color(0xFFF6B3A5);
+  static const leaf = Color(0xFFA9D59B);
+  static const sky = Color(0xFFA3D0E8);
+
+  /// Small marks on the staff boards: something to do, and all is well.
+  static const todo = Color(0xFFFBE3A4);
+  static const done = Color(0xFFD3EACB);
 }
+
+const appFont = 'Rubik';
 
 /// The smallest text a resident sees (NFR-7).
 const residentTextSize = 28.0;
@@ -42,10 +49,18 @@ ThemeData buildTheme() {
   );
   return ThemeData(
     colorScheme: colors,
+    fontFamily: appFont,
     scaffoldBackgroundColor: AppColors.background,
     appBarTheme: const AppBarTheme(
       backgroundColor: AppColors.background,
       foregroundColor: AppColors.ink,
+      scrolledUnderElevation: 0,
+      titleTextStyle: TextStyle(
+        fontFamily: appFont,
+        fontSize: 22,
+        fontWeight: FontWeight.w600,
+        color: AppColors.ink,
+      ),
     ),
     cardTheme: const CardThemeData(
       color: AppColors.surface,
