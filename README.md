@@ -20,8 +20,8 @@ flutter pub get
 flutter run -d chrome --web-port=5000
 ```
 
-Keep the same port each time, because the browser saves data separately for each address. For
-Android, run `flutter devices`, then `flutter run -d <device-id>`.
+Keep the same port each time, because the browser saves data separately for each address. Use
+Chrome: the Android version builds, but it is not confirmed to work yet.
 
 Talking needs a microphone, internet, and a Hebrew or Arabic voice on the device. Without a
 voice, the sentences still appear in large text. Speech recognition may send audio to Google.
