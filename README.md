@@ -70,5 +70,3 @@ products, so use made-up details only.
 | Safety check | Working, with word lists and an AI model as a second layer |
 
 Each feature has its own PRD in [docs/prd/](docs/prd/README.md).
-
-More: [CHANGELOG.md](CHANGELOG.md), [HANDOFF.md](HANDOFF.md) and [CLAUDE.md](CLAUDE.md).

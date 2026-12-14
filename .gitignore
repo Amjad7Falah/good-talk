@@ -47,7 +47,7 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 
-# Secrets: never commit (see CLAUDE.md)
+# Secrets: never commit
 .env*
 !.env.example
 **/GoogleService-Info.plist
@@ -65,6 +65,3 @@ node_modules/
 /functions/venv/
 __pycache__/
 *-debug.log
-
-# Local Claude Code settings
-.claude/settings.local.json
