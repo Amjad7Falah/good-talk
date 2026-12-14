@@ -7,6 +7,7 @@ import '../core/theme.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../start/demo_button.dart';
 import 'alert_card.dart';
+import 'door_sign.dart';
 import 'resident_profile_screen.dart';
 import 'staff_role.dart';
 
@@ -105,7 +106,7 @@ class CoordinatorBoardScreen extends StatelessWidget {
                     texts.profilesAndConsent,
                     style: const TextStyle(
                       fontSize: 21,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                   FilledButton.icon(
@@ -231,61 +232,45 @@ class _ProfileCard extends StatelessWidget {
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(16),
-          child: Column(
+          child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 8,
+            spacing: 16,
             children: [
-              Row(
-                spacing: 8,
-                children: [
-                  Expanded(
-                    child: Text(
-                      '${resident.fullName} · '
-                      '${texts.roomNumber(resident.room)}',
+              DoorSign(resident.room),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 8,
+                  children: [
+                    Text(
+                      resident.fullName,
                       style: const TextStyle(
-                        fontSize: 19,
-                        fontWeight: FontWeight.w700,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
-                  ),
-                  const Icon(Icons.edit_rounded, color: AppColors.primary),
-                ],
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 4,
-                ),
-                decoration: BoxDecoration(
-                  color: hasConsent ? AppColors.done : AppColors.todo,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: 6,
-                  children: [
-                    Icon(
+                    Mark(
                       hasConsent ? Icons.verified_rounded : Icons.block_rounded,
-                      size: 18,
-                      color: AppColors.ink,
+                      hasConsent ? texts.consentValid : texts.noConsent,
+                      color: hasConsent ? AppColors.done : AppColors.todo,
                     ),
                     Text(
-                      hasConsent ? texts.consentValid : texts.noConsent,
-                      style: const TextStyle(fontSize: 15),
+                      last == null
+                          ? texts.neverTalked
+                          : texts.lastConversation(
+                              talkedToday
+                                  ? texts.todayAt(IsraelTime.time(last))
+                                  : IsraelTime.dateAndTime(last),
+                            ),
+                      style: const TextStyle(
+                        fontSize: 16,
+                        color: AppColors.softInk,
+                      ),
                     ),
                   ],
                 ),
               ),
-              Text(
-                last == null
-                    ? texts.neverTalked
-                    : texts.lastConversation(
-                        talkedToday
-                            ? texts.todayAt(IsraelTime.time(last))
-                            : IsraelTime.dateAndTime(last),
-                      ),
-                style: const TextStyle(fontSize: 16, color: AppColors.softInk),
-              ),
+              const Icon(Icons.edit_rounded, color: AppColors.primary),
             ],
           ),
         ),

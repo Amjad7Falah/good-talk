@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 
 import '../core/app_scope.dart';
+import '../core/israel_time.dart';
 import '../core/key_button.dart';
 import '../core/theme.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../resident/companion.dart';
 import '../resident/resident_home_screen.dart';
+import '../resident/room.dart';
 import '../staff/coordinator_board_screen.dart';
+import '../staff/door_sign.dart';
 import '../staff/staff_board_screen.dart';
 
 /// The first screen of the demo (HOME-11). It stands in for device pairing and
@@ -52,69 +55,108 @@ class StartScreen extends StatelessWidget {
     void openBoard(Widget board) =>
         Navigator.of(context)
             .push(MaterialPageRoute<void>(builder: (_) => board));
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 460),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 16,
-                children: [
-                  const SizedBox(
-                    height: 190,
-                    child: Center(child: Companion(mood: CompanionMood.idle)),
-                  ),
-                  Text(
-                    texts.appTitle,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 54,
-                      height: 1.1,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  Text(
-                    texts.demoNotice,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 17,
-                      color: AppColors.softInk,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  _Choice(
-                    icon: Icons.tablet_mac_rounded,
-                    label: texts.startResident,
-                    color: AppColors.marigold,
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const ChooseResidentScreen(),
-                      ),
-                    ),
-                  ),
-                  _Choice(
-                    icon: Icons.medical_services_rounded,
-                    label: texts.startStaff,
-                    onTap: () => openBoard(const StaffBoardScreen()),
-                  ),
-                  _Choice(
-                    icon: Icons.assignment_ind_rounded,
-                    label: texts.startCoordinator,
-                    onTap: () => openBoard(const CoordinatorBoardScreen()),
-                  ),
-                  TextButton.icon(
-                    onPressed: () => _reset(context),
-                    icon: const Icon(Icons.restart_alt_rounded),
-                    label: Text(texts.resetData),
-                  ),
-                ],
+    final room = Room(
+      dayPart: IsraelTime.dayPart(AppScope.of(context).store.now()),
+      companion: const Companion(mood: CompanionMood.idle),
+      companionShare: 0.68,
+    );
+    final choices = Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 460),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 16,
+            children: [
+              Text(
+                texts.appTitle,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 58,
+                  height: 1.1,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
-            ),
+              Text(
+                texts.demoNotice,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 17, color: AppColors.softInk),
+              ),
+              const SizedBox(height: 8),
+              _Choice(
+                icon: Icons.tablet_mac_rounded,
+                label: texts.startResident,
+                color: AppColors.marigold,
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const ChooseResidentScreen(),
+                  ),
+                ),
+              ),
+              _Choice(
+                icon: Icons.medical_services_rounded,
+                label: texts.startStaff,
+                onTap: () => openBoard(const StaffBoardScreen()),
+              ),
+              _Choice(
+                icon: Icons.assignment_ind_rounded,
+                label: texts.startCoordinator,
+                onTap: () => openBoard(const CoordinatorBoardScreen()),
+              ),
+              TextButton.icon(
+                onPressed: () => _reset(context),
+                icon: const Icon(Icons.restart_alt_rounded),
+                label: Text(texts.resetData),
+              ),
+            ],
           ),
         ),
+      ),
+    );
+    return RoomScaffold(
+      child: LayoutBuilder(
+        builder: (context, size) {
+          if (size.maxWidth > size.maxHeight * 1.2) {
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsetsDirectional.fromSTEB(
+                      40,
+                      size.maxHeight * 0.08,
+                      24,
+                      size.maxHeight * 0.13,
+                    ),
+                    child: room,
+                  ),
+                ),
+                Expanded(
+                  // Above the sill.
+                  child: Padding(
+                    padding: EdgeInsets.only(bottom: size.maxHeight * 0.2),
+                    child: choices,
+                  ),
+                ),
+              ],
+            );
+          }
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(
+                height: size.maxHeight * 0.42,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+                  child: room,
+                ),
+              ),
+              const SizedBox(height: 16),
+              Expanded(child: choices),
+            ],
+          );
+        },
       ),
     );
   }
@@ -177,27 +219,50 @@ class ChooseResidentScreen extends StatelessWidget {
               final resident = residents[index];
               return Card(
                 clipBehavior: Clip.antiAlias,
-                child: ListTile(
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                    vertical: 10,
-                  ),
-                  title: Text(
-                    resident.fullName,
-                    style: const TextStyle(
-                      fontSize: 21,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  subtitle: Text(
-                    [
-                      texts.roomNumber(resident.room),
-                      if (!resident.hasValidConsent) texts.noConsent,
-                    ].join(' · '),
-                  ),
+                child: InkWell(
                   onTap: () =>
                       Navigator.of(context)
                           .push(ResidentHomeScreen.open(resident.id)),
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                      16,
+                      12,
+                      12,
+                      12,
+                    ),
+                    child: Row(
+                      spacing: 16,
+                      children: [
+                        DoorSign(resident.room),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                resident.fullName,
+                                style: const TextStyle(
+                                  fontSize: 21,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              if (!resident.hasValidConsent)
+                                Text(
+                                  texts.noConsent,
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    color: AppColors.softInk,
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
+                        const Icon(
+                          Icons.chevron_right_rounded,
+                          color: AppColors.softInk,
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               );
             },

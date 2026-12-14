@@ -7,6 +7,8 @@ import '../core/models.dart';
 import '../core/theme.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../start/demo_button.dart';
+import 'balanced_text.dart';
+import 'call_drawing.dart';
 import 'resident_home_screen.dart';
 import 'resident_widgets.dart';
 
@@ -111,27 +113,18 @@ class _CaregiverCalledScreenState extends State<CaregiverCalledScreen> {
         final form = widget.resident.addressForm.name;
         final status =
             scope.alerts.byId(widget.alertId)?.status ?? AlertStatus.handled;
-        final (icon, message) = switch (status) {
-          AlertStatus.pending => (
-            Icons.touch_app_rounded,
-            texts.alertPendingResident(form),
-          ),
-          AlertStatus.sent => (
-            Icons.mark_email_read_rounded,
-            texts.alertSentResident,
-          ),
-          AlertStatus.acknowledged => (
-            Icons.directions_walk_rounded,
-            texts.alertAcknowledgedResident(form),
-          ),
-          AlertStatus.handled => (
-            Icons.check_circle_rounded,
-            texts.alertHandledResident,
-          ),
+        final message = switch (status) {
+          AlertStatus.pending => texts.alertPendingResident(form),
+          AlertStatus.sent => texts.alertSentResident,
+          AlertStatus.acknowledged => texts.alertAcknowledgedResident(form),
+          AlertStatus.handled => texts.alertHandledResident,
         };
+        // Calm again only once somebody has answered.
+        final answered =
+            status == AlertStatus.acknowledged || status == AlertStatus.handled;
         _speakOnce(scope, status, message);
         return Scaffold(
-          backgroundColor: AppColors.helpTint,
+          backgroundColor: answered ? AppColors.background : AppColors.helpTint,
           body: SafeArea(
             child: Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(20, 4, 20, 20),
@@ -150,26 +143,13 @@ class _CaregiverCalledScreenState extends State<CaregiverCalledScreen> {
                           width: 640,
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
-                            spacing: 28,
+                            spacing: 36,
                             children: [
-                              Container(
-                                width: 190,
-                                height: 190,
-                                decoration: const BoxDecoration(
-                                  color: AppColors.help,
-                                  shape: BoxShape.circle,
-                                ),
-                                child: Icon(
-                                  icon,
-                                  size: 110,
-                                  color: Colors.white,
-                                ),
-                              ),
+                              SizedBox(height: 320, child: CallDrawing(status)),
                               Semantics(
                                 liveRegion: true,
-                                child: Text(
+                                child: BalancedText(
                                   message,
-                                  textAlign: TextAlign.center,
                                   style: const TextStyle(
                                     fontSize: 44,
                                     height: 1.3,

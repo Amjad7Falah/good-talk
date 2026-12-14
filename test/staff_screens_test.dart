@@ -17,7 +17,12 @@ void main() {
     await tester.tapText(he.startStaff);
     expect(find.text('"כואב לי בחזה"'), findsOneWidget);
     // Once in the alert and once in the resident list.
-    expect(find.text('מרים לוי · ${he.roomNumber('12')}'), findsNWidgets(2));
+    expect(find.text('מרים לוי'), findsNWidgets(2));
+    expect(find.text('12'), findsNWidgets(2));
+    expect(
+      find.bySemanticsLabel(RegExp(he.roomNumber('12'))),
+      findsNWidgets(2),
+    );
   });
 
   testWidgets(
@@ -80,7 +85,7 @@ void main() {
     await TestApp().start(tester);
     await tester.tapText(he.startStaff);
     expect(find.text(he.addResident), findsNothing);
-    await tester.tapText('מרים לוי · ${he.roomNumber('12')}');
+    await tester.tapText('מרים לוי');
     expect(find.text('חיפה'), findsOneWidget);
     expect(find.byType(TextFormField), findsNothing);
     expect(find.text(he.save), findsNothing);
@@ -191,7 +196,7 @@ void main() {
     final app = TestApp();
     await app.start(tester);
     await tester.tapText(he.startCoordinator);
-    await tester.tapText('מרים לוי · ${he.roomNumber('12')}');
+    await tester.tapText('מרים לוי');
     await tester.tapText(he.withdrawConsent);
     await tester.tap(
       find.descendant(
@@ -211,7 +216,7 @@ void main() {
     final app = TestApp();
     await app.start(tester);
     await tester.tapText(he.startCoordinator);
-    await tester.tapText('מרים לוי · ${he.roomNumber('12')}');
+    await tester.tapText('מרים לוי');
     await tester.enterText(field('${he.room} *'), '99');
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
@@ -231,7 +236,7 @@ void main() {
     final app = TestApp();
     await app.start(tester);
     await tester.tapText(he.startCoordinator);
-    await tester.tapText('מרים לוי · ${he.roomNumber('12')}');
+    await tester.tapText('מרים לוי');
     await tester.enterText(field('${he.room} *'), '99');
     app.storage.failing = true;
     await tester.tapText(he.save);

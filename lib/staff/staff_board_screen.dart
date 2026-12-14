@@ -7,6 +7,7 @@ import '../core/theme.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../start/demo_button.dart';
 import 'alert_card.dart';
+import 'door_sign.dart';
 import 'resident_profile_screen.dart';
 import 'staff_role.dart';
 
@@ -152,7 +153,7 @@ class _Heading extends StatelessWidget {
     padding: const EdgeInsets.symmetric(vertical: 10),
     child: Text(
       text,
-      style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w700),
+      style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w600),
     ),
   );
 }
@@ -180,67 +181,61 @@ class _ResidentRow extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 6,
-            children: [
-              Text(
-                '${resident.fullName} · ${texts.roomNumber(resident.room)}',
-                style: const TextStyle(
-                  fontSize: 19,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              Text(
-                last == null
-                    ? texts.neverTalked
-                    : texts.lastConversation(
-                        talkedToday
-                            ? texts.todayAt(IsraelTime.time(last))
-                            : IsraelTime.dateAndTime(last),
-                      ),
-                style: const TextStyle(fontSize: 16, color: AppColors.softInk),
-              ),
-              if ((last != null && !talkedToday) || !resident.hasValidConsent)
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 6,
-                  children: [
-                    if (last != null && !talkedToday)
-                      _Mark(Icons.schedule_rounded, texts.notToday),
-                    if (!resident.hasValidConsent)
-                      _Mark(Icons.block_rounded, texts.noConsent),
-                  ],
-                ),
-            ],
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 12, 12),
+          child: LayoutBuilder(
+            builder: (context, size) {
+              final wide = size.maxWidth >= 560;
+              final marks = [
+                if (last != null && !talkedToday)
+                  Mark(Icons.schedule_rounded, texts.notToday),
+                if (!resident.hasValidConsent)
+                  Mark(Icons.block_rounded, texts.noConsent),
+              ];
+              return Row(
+                spacing: 16,
+                children: [
+                  DoorSign(resident.room),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: 4,
+                      children: [
+                        Text(
+                          resident.fullName,
+                          style: const TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        Text(
+                          last == null
+                              ? texts.neverTalked
+                              : texts.lastConversation(
+                                  talkedToday
+                                      ? texts.todayAt(IsraelTime.time(last))
+                                      : IsraelTime.dateAndTime(last),
+                                ),
+                          style: const TextStyle(
+                            fontSize: 16,
+                            color: AppColors.softInk,
+                          ),
+                        ),
+                        if (!wide && marks.isNotEmpty)
+                          Wrap(spacing: 8, runSpacing: 6, children: marks),
+                      ],
+                    ),
+                  ),
+                  if (wide) ...marks,
+                  const Icon(
+                    Icons.chevron_right_rounded,
+                    color: AppColors.softInk,
+                  ),
+                ],
+              );
+            },
           ),
         ),
       ),
     );
   }
-}
-
-class _Mark extends StatelessWidget {
-  const _Mark(this.icon, this.text);
-
-  final IconData icon;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-    decoration: BoxDecoration(
-      color: AppColors.todo,
-      borderRadius: BorderRadius.circular(8),
-    ),
-    child: Row(
-      mainAxisSize: MainAxisSize.min,
-      spacing: 6,
-      children: [
-        Icon(icon, size: 18, color: AppColors.ink),
-        Text(text, style: const TextStyle(fontSize: 15)),
-      ],
-    ),
-  );
 }

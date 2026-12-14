@@ -394,11 +394,8 @@ void main() {
         ).reduce((a, b) => a.length >= b.length ? a : b);
         final bubble = find.byType(SpeechBubble);
         final beside = tester.widget<SpeechBubble>(bubble).beside;
-        final space = SpeechBubble.paddingFor(beside: beside).deflateSize(
-          tester.getSize(
-            find.ancestor(of: bubble, matching: find.byType(Align)).first,
-          ),
-        );
+        final space = SpeechBubble.paddingFor(beside: beside)
+            .deflateSize(tester.getSize(bubble));
         final painter = TextPainter(
           text: TextSpan(
             text: longest,

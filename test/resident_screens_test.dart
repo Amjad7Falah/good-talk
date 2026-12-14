@@ -200,6 +200,9 @@ void main() {
       (Colors.white, AppColors.ink),
       (AppColors.softInk, AppColors.background),
       (AppColors.softInk, AppColors.surface),
+      (AppColors.ink, AppColors.wall),
+      (AppColors.softInk, AppColors.wall),
+      (AppColors.primary, AppColors.wall),
       (AppColors.ink, AppColors.todo),
       (AppColors.ink, AppColors.done),
     ]) {

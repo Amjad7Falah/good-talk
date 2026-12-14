@@ -3,12 +3,15 @@ import 'package:flutter/material.dart';
 
 import '../core/app_scope.dart';
 import '../core/conversation/conversation_controller.dart';
+import '../core/israel_time.dart';
 import '../core/models.dart';
 import '../core/theme.dart';
 import '../l10n/gen/app_localizations.dart';
+import 'balanced_text.dart';
 import 'caregiver_called_screen.dart';
 import 'companion.dart';
 import 'resident_widgets.dart';
+import 'room.dart';
 import 'speech_bubble.dart';
 
 /// S-2: a spoken conversation about one topic (PRD 1).
@@ -113,12 +116,10 @@ class _Conversation extends StatelessWidget {
       label: texts.goodbyeButton,
       onTap: controller.sayGoodbye,
     );
-    Widget sentence({required bool beside}) => Align(
-      alignment: beside
-          ? AlignmentDirectional.centerStart
-          : AlignmentDirectional.topCenter,
-      child: SpeechBubble(
-        beside: beside,
+    // Always the same size, so nothing moves when the sentence changes.
+    Widget sentence({required bool beside}) => SpeechBubble(
+      beside: beside,
+      child: Center(
         child: Semantics(
           liveRegion: true,
           child: _FittingText(
@@ -130,6 +131,7 @@ class _Conversation extends StatelessWidget {
     final companion = _CompanionAndState(
       phase: phase,
       sounding: AppScope.of(context).speechOut.sounding,
+      dayPart: IsraelTime.dayPart(AppScope.of(context).store.now()),
     );
     return LayoutBuilder(
       builder: (context, size) {
@@ -141,7 +143,7 @@ class _Conversation extends StatelessWidget {
             spacing: 24,
             children: [
               SizedBox(
-                width: 290,
+                width: 300,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   spacing: 14,
@@ -158,11 +160,17 @@ class _Conversation extends StatelessWidget {
             ],
           );
         }
+        // On low screens the window gives its space to the words.
+        final button = residentButtonHeightOf(context);
+        final window = (size.maxHeight - button - 28 - 260).clamp(
+          size.maxHeight * 0.3,
+          size.maxHeight * 0.5,
+        );
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 14,
           children: [
-            SizedBox(height: size.maxHeight * 0.44, child: companion),
+            SizedBox(height: window, child: companion),
             Expanded(child: sentence(beside: false)),
             SizedBox(height: residentButtonHeightOf(context), child: goodbye),
           ],
@@ -177,7 +185,7 @@ class _Conversation extends StatelessWidget {
 class _FittingText extends StatelessWidget {
   const _FittingText(this.text);
 
-  static const _sizes = [54.0, 50.0, 46.0, 42.0, 38.0, 34.0, 31.0];
+  static const _sizes = [62.0, 58.0, 54.0, 50.0, 46.0, 42.0, 38.0, 34.0, 31.0];
   static const _phoneSizes = [28.0, 25.0, 22.0, 19.0];
 
   final String text;
@@ -204,15 +212,20 @@ class _FittingText extends StatelessWidget {
         painter.dispose();
         return fits;
       }, orElse: () => phone ? _phoneSizes.last : residentTextSize);
-      return Text(text, textAlign: TextAlign.center, style: style(fitting));
+      return BalancedText(text, style: style(fitting));
     },
   );
 }
 
 /// The companion, and one word that says whether it is speaking or listening.
 class _CompanionAndState extends StatelessWidget {
-  const _CompanionAndState({required this.phase, required this.sounding});
+  const _CompanionAndState({
+    required this.phase,
+    required this.sounding,
+    required this.dayPart,
+  });
 
+  final DayPart dayPart;
   final ConversationPhase phase;
   final ValueListenable<bool> sounding;
 
@@ -239,18 +252,22 @@ class _CompanionAndState extends StatelessWidget {
       ConversationPhase.noMicrophone => (CompanionMood.asleep, '', null),
     };
     return Column(
-      spacing: 4,
+      spacing: 18,
       children: [
         Expanded(
-          child: Center(
-            child: Companion(mood: mood, sounding: sounding),
+          child: SizedBox(
+            width: double.infinity,
+            child: Room(
+              dayPart: dayPart,
+              companion: Companion(mood: mood, sounding: sounding),
+            ),
           ),
         ),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 5),
           decoration: BoxDecoration(
             color: color,
-            borderRadius: BorderRadius.circular(30),
+            borderRadius: BorderRadius.circular(14),
           ),
           child: Text(
             word,

@@ -6,10 +6,16 @@ import 'package:flutter/material.dart';
 /// checked in test/resident_screens_test.dart.
 abstract final class AppColors {
   static const background = Color(0xFFE3EDE7);
+
+  /// The lower half of the wall, painted a little darker, as in old corridors.
+  static const wall = Color(0xFFCFE0D6);
   static const surface = Color(0xFFFFFFFF);
   static const ink = Color(0xFF10302F);
   static const softInk = Color(0xFF324846);
   static const line = Color(0xFFBFCFC7);
+
+  /// Edges of things that can be pressed or filled in.
+  static const edge = Color(0xFF6F8881);
   static const primary = Color(0xFF0D4A4A);
   static const help = Color(0xFF9B1230);
   static const helpTint = Color(0xFFF9E1E1);
@@ -43,6 +49,15 @@ double get _unitsPerInch {
   if (kIsWeb) return 96;
   return defaultTargetPlatform == TargetPlatform.iOS ? 132 : 160;
 }
+
+const _buttonShape = RoundedRectangleBorder(
+  borderRadius: BorderRadius.all(Radius.circular(12)),
+);
+const _buttonText = TextStyle(
+  fontFamily: appFont,
+  fontSize: 16,
+  fontWeight: FontWeight.w500,
+);
 
 ThemeData buildTheme() {
   final colors = ColorScheme.fromSeed(
@@ -79,13 +94,71 @@ ThemeData buildTheme() {
     inputDecorationTheme: const InputDecorationTheme(
       filled: true,
       fillColor: AppColors.surface,
-      border: OutlineInputBorder(),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.all(Radius.circular(12)),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.all(Radius.circular(12)),
+        borderSide: BorderSide(color: AppColors.edge),
+      ),
     ),
-    filledButtonTheme: const FilledButtonThemeData(
-      style: ButtonStyle(minimumSize: WidgetStatePropertyAll(Size(64, 48))),
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        minimumSize: const Size(64, 48),
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        shape: _buttonShape,
+        textStyle: _buttonText,
+      ),
     ),
-    outlinedButtonTheme: const OutlinedButtonThemeData(
-      style: ButtonStyle(minimumSize: WidgetStatePropertyAll(Size(64, 48))),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        minimumSize: const Size(64, 48),
+        foregroundColor: AppColors.primary,
+        side: const BorderSide(color: AppColors.edge),
+        shape: _buttonShape,
+        textStyle: _buttonText,
+      ),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        minimumSize: const Size(48, 48),
+        foregroundColor: AppColors.primary,
+        shape: _buttonShape,
+        textStyle: _buttonText,
+      ),
+    ),
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: SegmentedButton.styleFrom(
+        minimumSize: const Size(64, 48),
+        backgroundColor: AppColors.surface,
+        foregroundColor: AppColors.ink,
+        selectedBackgroundColor: AppColors.primary,
+        selectedForegroundColor: Colors.white,
+        side: const BorderSide(color: AppColors.edge),
+        shape: _buttonShape,
+        textStyle: _buttonText,
+      ),
+    ),
+    dividerTheme: const DividerThemeData(color: AppColors.line),
+    dialogTheme: const DialogThemeData(
+      backgroundColor: AppColors.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.all(Radius.circular(18)),
+      ),
+      contentTextStyle: TextStyle(
+        fontFamily: appFont,
+        fontSize: 18,
+        height: 1.45,
+        color: AppColors.ink,
+      ),
+    ),
+    snackBarTheme: const SnackBarThemeData(
+      backgroundColor: AppColors.ink,
+      contentTextStyle: TextStyle(
+        fontFamily: appFont,
+        fontSize: 16,
+        color: Colors.white,
+      ),
     ),
   );
 }

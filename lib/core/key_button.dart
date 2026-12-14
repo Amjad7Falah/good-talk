@@ -48,7 +48,8 @@ class _KeyButtonState extends State<KeyButton> {
           child: AnimatedContainer(
             duration: MediaQuery.disableAnimationsOf(context)
                 ? Duration.zero
-                : const Duration(milliseconds: 90),
+                : const Duration(milliseconds: 110),
+            curve: Curves.easeOutCubic,
             padding: EdgeInsets.only(top: sunk, bottom: widget.depth - sunk),
             foregroundDecoration: _focused && keyboard
                 ? BoxDecoration(
@@ -63,7 +64,11 @@ class _KeyButtonState extends State<KeyButton> {
                 boxShadow: [
                   // The side of the key: solid, without blur.
                   BoxShadow(
-                    color: Color.lerp(widget.color, AppColors.ink, 0.42)!,
+                    color: Color.lerp(
+                      widget.color,
+                      AppColors.ink,
+                      widget.color == AppColors.surface ? 0.3 : 0.42,
+                    )!,
                     offset: Offset(0, widget.depth - sunk),
                   ),
                 ],

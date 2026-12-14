@@ -10,6 +10,7 @@ import '../core/theme.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../start/demo_button.dart';
 import 'caregiver_called_screen.dart';
+import 'room.dart';
 
 /// Shows everything inside it in the resident's language and text direction,
 /// whatever the language of the staff screens is (HOME-9).
@@ -162,67 +163,65 @@ class ResidentFrame extends StatelessWidget {
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
     final store = AppScope.of(context).store;
-    return Scaffold(
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, size) {
-            final button = min(
-              residentButtonHeightOf(context),
-              size.maxHeight * 0.2,
-            );
-            return Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(20, 4, 20, 20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 14,
-                children: [
-                  const Align(
-                    alignment: AlignmentDirectional.topEnd,
-                    child: DemoButton(),
+    return RoomScaffold(
+      child: LayoutBuilder(
+        builder: (context, size) {
+          final button = min(
+            residentButtonHeightOf(context),
+            size.maxHeight * 0.2,
+          );
+          return Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(20, 4, 20, 20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 14,
+              children: [
+                const Align(
+                  alignment: AlignmentDirectional.topEnd,
+                  child: DemoButton(),
+                ),
+                Expanded(child: child),
+                SizedBox(
+                  height: button,
+                  child: CallCaregiverButton(
+                    resident: resident,
+                    onCall: onCall,
+                    onReturn: onReturn,
                   ),
-                  Expanded(child: child),
-                  SizedBox(
-                    height: button,
-                    child: CallCaregiverButton(
-                      resident: resident,
-                      onCall: onCall,
-                      onReturn: onReturn,
-                    ),
+                ),
+                SizedBox(
+                  height: button,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: 14,
+                    children: [
+                      Expanded(
+                        flex: 3,
+                        child: ResidentButton(
+                          icon: Icons.volume_down_rounded,
+                          label: texts.volumeDown,
+                          onTap: () => store.changeVolume(-1),
+                        ),
+                      ),
+                      Expanded(
+                        flex: 2,
+                        child: _VolumeLevel(step: store.volumeStep),
+                      ),
+                      Expanded(
+                        flex: 3,
+                        child: ResidentButton(
+                          icon: Icons.volume_up_rounded,
+                          label: texts.volumeUp,
+                          onTap: () => store.changeVolume(1),
+                        ),
+                      ),
+                    ],
                   ),
-                  SizedBox(
-                    height: button,
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      spacing: 14,
-                      children: [
-                        Expanded(
-                          flex: 3,
-                          child: ResidentButton(
-                            icon: Icons.volume_down_rounded,
-                            label: texts.volumeDown,
-                            onTap: () => store.changeVolume(-1),
-                          ),
-                        ),
-                        Expanded(
-                          flex: 2,
-                          child: _VolumeLevel(step: store.volumeStep),
-                        ),
-                        Expanded(
-                          flex: 3,
-                          child: ResidentButton(
-                            icon: Icons.volume_up_rounded,
-                            label: texts.volumeUp,
-                            onTap: () => store.changeVolume(1),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            );
-          },
-        ),
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }

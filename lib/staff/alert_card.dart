@@ -5,6 +5,7 @@ import '../core/israel_time.dart';
 import '../core/models.dart';
 import '../core/theme.dart';
 import '../l10n/gen/app_localizations.dart';
+import 'door_sign.dart';
 
 /// One alert, with the next step staff can take (BOARD-2 to BOARD-4).
 class AlertCard extends StatelessWidget {
@@ -38,74 +39,97 @@ class AlertCard extends StatelessWidget {
       ),
       child: Padding(
         padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 8,
-          children: [
-            Text(
-              [
-                if (resident != null) ...[
-                  resident.fullName,
-                  texts.roomNumber(resident.room),
-                ],
-              ].join(' · '),
-              style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w700),
-            ),
-            Row(
-              spacing: 8,
-              children: [
-                Icon(icon, color: urgent ? AppColors.help : AppColors.softInk),
-                Expanded(
-                  child: Text(
-                    '$type · ${IsraelTime.dateAndTime(alert.createdAt)}',
-                    style: const TextStyle(fontSize: 17),
-                  ),
-                ),
-              ],
-            ),
-            if (alert.quote case final quote?)
-              Text(
-                '"$quote"',
-                // The sentence may be in another language than the screen.
-                textDirection: TextDirection.rtl,
-                style: const TextStyle(
-                  fontSize: 19,
-                  fontWeight: FontWeight.w600,
-                ),
+        child: LayoutBuilder(
+          builder: (context, size) {
+            final wide = size.maxWidth >= 560;
+            final action = switch (alert.status) {
+              AlertStatus.sent => FilledButton.icon(
+                onPressed: () => scope.alerts.acknowledge(alert.id),
+                icon: const Icon(Icons.directions_walk_rounded),
+                label: Text(texts.onMyWay),
               ),
-            Wrap(
+              AlertStatus.acknowledged => FilledButton.icon(
+                onPressed: () => scope.alerts.markHandled(alert.id),
+                icon: const Icon(Icons.check_rounded),
+                label: Text(texts.handledAction),
+              ),
+              AlertStatus.pending || AlertStatus.handled => null,
+            };
+            final status = Text(switch (alert.status) {
+              AlertStatus.pending || AlertStatus.sent => texts.statusSent,
+              AlertStatus.acknowledged => texts.statusAcknowledged,
+              AlertStatus.handled when handledAt != null => texts.handledAt(
+                IsraelTime.dateAndTime(handledAt),
+              ),
+              AlertStatus.handled => texts.statusHandled,
+            }, style: const TextStyle(fontSize: 16, color: AppColors.softInk));
+            return Row(
+              crossAxisAlignment: wide
+                  ? CrossAxisAlignment.center
+                  : CrossAxisAlignment.start,
               spacing: 16,
-              runSpacing: 8,
-              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                Text(
-                  switch (alert.status) {
-                    AlertStatus.pending || AlertStatus.sent => texts.statusSent,
-                    AlertStatus.acknowledged => texts.statusAcknowledged,
-                    AlertStatus.handled when handledAt != null =>
-                      texts.handledAt(IsraelTime.dateAndTime(handledAt)),
-                    AlertStatus.handled => texts.statusHandled,
-                  },
-                  style: const TextStyle(
-                    fontSize: 16,
-                    color: AppColors.softInk,
+                if (resident != null)
+                  DoorSign(
+                    resident.room,
+                    color: urgent ? AppColors.help : AppColors.primary,
+                  ),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 6,
+                    children: [
+                      if (resident != null)
+                        Text(
+                          resident.fullName,
+                          style: const TextStyle(
+                            fontSize: 21,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      Row(
+                        spacing: 8,
+                        children: [
+                          Icon(
+                            icon,
+                            size: 22,
+                            color: urgent ? AppColors.help : AppColors.softInk,
+                          ),
+                          Expanded(
+                            child: Text(
+                              '$type · ${IsraelTime.dateAndTime(alert.createdAt)}',
+                              style: const TextStyle(fontSize: 17),
+                            ),
+                          ),
+                        ],
+                      ),
+                      if (alert.quote case final quote?)
+                        Text(
+                          '"$quote"',
+                          // The sentence may be in another language than the
+                          // screen.
+                          textDirection: TextDirection.rtl,
+                          style: const TextStyle(
+                            fontSize: 19,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      if (wide || action == null)
+                        status
+                      else
+                        Wrap(
+                          spacing: 16,
+                          runSpacing: 8,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [status, action],
+                        ),
+                    ],
                   ),
                 ),
-                if (alert.status == AlertStatus.sent)
-                  FilledButton.icon(
-                    onPressed: () => scope.alerts.acknowledge(alert.id),
-                    icon: const Icon(Icons.directions_walk_rounded),
-                    label: Text(texts.onMyWay),
-                  ),
-                if (alert.status == AlertStatus.acknowledged)
-                  FilledButton.icon(
-                    onPressed: () => scope.alerts.markHandled(alert.id),
-                    icon: const Icon(Icons.check_rounded),
-                    label: Text(texts.handledAction),
-                  ),
+                if (wide) ?action,
               ],
-            ),
-          ],
+            );
+          },
         ),
       ),
     );

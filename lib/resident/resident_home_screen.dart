@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 import '../core/app_scope.dart';
@@ -5,9 +7,11 @@ import '../core/israel_time.dart';
 import '../core/models.dart';
 import '../core/theme.dart';
 import '../l10n/gen/app_localizations.dart';
+import 'balanced_text.dart';
 import 'companion.dart';
 import 'conversation_screen.dart';
 import 'resident_widgets.dart';
+import 'room.dart';
 import 'topic_drawing.dart';
 
 /// S-1: the screen a resident always comes back to (PRD 5).
@@ -37,10 +41,14 @@ class ResidentHomeScreen extends StatelessWidget {
             final choices = resident.hasValidConsent
                 ? _Topics(resident: resident)
                 : const _NotReady();
-            final companion = Companion(
-              mood: resident.hasValidConsent
-                  ? CompanionMood.idle
-                  : CompanionMood.asleep,
+            final room = Room(
+              companionShare: 0.8,
+              dayPart: IsraelTime.dayPart(store.now()),
+              companion: Companion(
+                mood: resident.hasValidConsent
+                    ? CompanionMood.idle
+                    : CompanionMood.asleep,
+              ),
             );
             // Wide screens: the companion and greeting beside the topics.
             if (size.maxWidth > size.maxHeight * 1.5) {
@@ -49,11 +57,12 @@ class ResidentHomeScreen extends StatelessWidget {
                 spacing: 24,
                 children: [
                   SizedBox(
-                    width: 290,
+                    width: 300,
                     child: Column(
-                      spacing: 8,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: 22,
                       children: [
-                        Expanded(child: Center(child: companion)),
+                        Expanded(child: room),
                         _Greeting(
                           resident: resident,
                           now: store.now(),
@@ -68,19 +77,29 @@ class ResidentHomeScreen extends StatelessWidget {
             }
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 18,
+              spacing: 26,
               children: [
                 SizedBox(
-                  height: size.maxHeight * 0.24,
+                  height: size.maxHeight * 0.26,
                   child: Row(
-                    spacing: 20,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: 24,
                     children: [
-                      companion,
+                      SizedBox(
+                        width: min(
+                          size.maxHeight * 0.26 * 1.16,
+                          size.maxWidth * 0.48,
+                        ),
+                        child: room,
+                      ),
                       Expanded(
-                        child: _Greeting(
-                          resident: resident,
-                          now: store.now(),
-                          textAlign: TextAlign.start,
+                        child: Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: _Greeting(
+                            resident: resident,
+                            now: store.now(),
+                            textAlign: TextAlign.start,
+                          ),
                         ),
                       ),
                     ],
@@ -209,10 +228,9 @@ class _NotReady extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Center(
-    child: Text(
+    child: BalancedText(
       AppLocalizations.of(context).companionNotReady,
-      textAlign: TextAlign.center,
-      style: const TextStyle(fontSize: 34, height: 1.35, color: AppColors.ink),
+      style: const TextStyle(fontSize: 42, height: 1.35, color: AppColors.ink),
     ),
   );
 }
