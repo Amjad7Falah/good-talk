@@ -4,6 +4,7 @@ import 'core/alert_service.dart';
 import 'core/app_scope.dart';
 import 'core/app_store.dart';
 import 'core/speech.dart';
+import 'core/speech_in.dart';
 import 'core/theme.dart';
 import 'l10n/gen/app_localizations.dart';
 import 'start/start_screen.dart';
@@ -16,12 +17,14 @@ class GoodTalkApp extends StatelessWidget {
     required this.store,
     required this.alerts,
     required this.speechOut,
+    required this.speechIn,
     this.locale = const Locale('he'),
   });
 
   final AppStore store;
   final AlertService alerts;
   final SpeechOut speechOut;
+  final SpeechIn speechIn;
   final Locale locale;
 
   @override
@@ -29,6 +32,7 @@ class GoodTalkApp extends StatelessWidget {
     store: store,
     alerts: alerts,
     speechOut: speechOut,
+    speechIn: speechIn,
     child: MaterialApp(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       locale: locale,

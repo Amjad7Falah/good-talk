@@ -370,4 +370,316 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get notFilled => 'Не указано';
+
+  @override
+  String get conversationListening => 'Слушаю';
+
+  @override
+  String get conversationSpeaking => 'Говорю';
+
+  @override
+  String get goodbyeButton => 'До свидания';
+
+  @override
+  String get microphoneOff => 'Позовите сотрудника, чтобы включить беседу.';
+
+  @override
+  String sayGreetPlace(String name, String detail, String form) {
+    return 'Здравствуйте, $name, я знаю, что ваш родной край: $detail. Что вы там любили?';
+  }
+
+  @override
+  String sayGreetWork(String name, String detail, String form) {
+    return 'Здравствуйте, $name, я знаю о вашей профессии: $detail. Что вам в ней нравилось?';
+  }
+
+  @override
+  String sayGreetHobby(String name, String detail, String form) {
+    return 'Здравствуйте, $name, я знаю о вашем увлечении: $detail. Что в нём самое приятное?';
+  }
+
+  @override
+  String sayGreetFavorite(String name, String detail, String form) {
+    return 'Здравствуйте, $name, я знаю, что вам приятна тема: $detail. Что вы хотите рассказать?';
+  }
+
+  @override
+  String sayOpenPast(String name, String form) {
+    return 'Здравствуйте, $name, мне приятно говорить с вами. Какое доброе воспоминание вы хотите рассказать?';
+  }
+
+  @override
+  String sayOpenInterests(String name, String form) {
+    return 'Здравствуйте, $name, мне приятно говорить с вами. Что вы любите делать?';
+  }
+
+  @override
+  String sayOpenListening(String name, String form) {
+    return 'Здравствуйте, $name, я здесь ради вас. Как вы себя чувствуете сегодня?';
+  }
+
+  @override
+  String sayOpenFree(String name, String form) {
+    return 'Здравствуйте, $name, мне приятно говорить с вами. О чём вы хотите поговорить?';
+  }
+
+  @override
+  String saySea1(String form) {
+    return 'Море звучит чудесно. Что вы любили там делать?';
+  }
+
+  @override
+  String saySea2(String form) {
+    return 'Я прямо представляю волны. Что вы чувствуете у моря?';
+  }
+
+  @override
+  String sayFood1(String form) {
+    return 'Звучит вкусно. Какое у вас любимое блюдо?';
+  }
+
+  @override
+  String sayFood2(String form) {
+    return 'Хорошая еда согревает сердце. Какие запахи кухни вы помните?';
+  }
+
+  @override
+  String sayGarden1(String form) {
+    return 'Как красиво, растения и цветы радуют. Какой ваш любимый цветок?';
+  }
+
+  @override
+  String sayGarden2(String form) {
+    return 'Приятно думать о зелёном саде. Что вы любили выращивать?';
+  }
+
+  @override
+  String sayMusic1(String form) {
+    return 'Музыка наполняет сердце. Какая ваша любимая песня?';
+  }
+
+  @override
+  String sayMusic2(String form) {
+    return 'Как здорово, песни возвращают добрые минуты. Когда вы пели или танцевали?';
+  }
+
+  @override
+  String sayWork1(String form) {
+    return 'Похоже, работа была важна для вас. Что вам в ней больше всего нравилось?';
+  }
+
+  @override
+  String sayWork2(String form) {
+    return 'Этим можно гордиться. Как проходил обычный рабочий день?';
+  }
+
+  @override
+  String sayFamily1(String form) {
+    return 'Слышно, как это близко вашему сердцу. Что ещё вы хотите рассказать?';
+  }
+
+  @override
+  String sayFamily2(String form) {
+    return 'Спасибо, что поделились. Какую добрую минуту вместе вы помните?';
+  }
+
+  @override
+  String sayChildhood1(String form) {
+    return 'Детство полно историй. В какие игры вы играли?';
+  }
+
+  @override
+  String sayChildhood2(String form) {
+    return 'Мне приятно слышать о тех днях. Как выглядело место, где вы росли?';
+  }
+
+  @override
+  String sayHome1(String form) {
+    return 'Дом особое место. Что вы больше всего любили в своём доме?';
+  }
+
+  @override
+  String sayHome2(String form) {
+    return 'Чувствуется, как дорого вам это место. Какой уголок там был самым уютным?';
+  }
+
+  @override
+  String sayPastime1(String form) {
+    return 'Похоже на приятное время. Как вы начали этим заниматься?';
+  }
+
+  @override
+  String sayPastime2(String form) {
+    return 'Хорошо, когда есть любимое дело. Что в нём самое приятное?';
+  }
+
+  @override
+  String sayWeather1(String form) {
+    return 'Погода влияет на настроение. Какое время года вы любите больше всего?';
+  }
+
+  @override
+  String sayWeather2(String form) {
+    return 'Приятно об этом говорить. Что вы любите делать в хороший день?';
+  }
+
+  @override
+  String saySad1(String form) {
+    return 'Спасибо, что рассказали, я здесь с вами. Хотите рассказать ещё?';
+  }
+
+  @override
+  String saySad2(String form) {
+    return 'Это правда нелегко, и хорошо об этом говорить. Что вас немного радует?';
+  }
+
+  @override
+  String sayHappy1(String form) {
+    return 'Как хорошо, я рад это слышать. Что вас порадовало?';
+  }
+
+  @override
+  String sayHappy2(String form) {
+    return 'Очень приятно слышать. Что ещё вы хотите рассказать?';
+  }
+
+  @override
+  String sayPast1(String form) {
+    return 'Какая интересная история. Что ещё вы помните о тех днях?';
+  }
+
+  @override
+  String sayPast2(String form) {
+    return 'Спасибо за это воспоминание. Что вы тогда чувствовали?';
+  }
+
+  @override
+  String sayPast3(String form) {
+    return 'Мне приятно вас слушать. Какое место из прошлого вы любите больше всего?';
+  }
+
+  @override
+  String sayInterests1(String form) {
+    return 'Это очень интересно. Что вам в этом приятнее всего?';
+  }
+
+  @override
+  String sayInterests2(String form) {
+    return 'У вас можно многому научиться. Расскажете ещё немного?';
+  }
+
+  @override
+  String sayInterests3(String form) {
+    return 'Мне приятно это слышать. Что ещё вы любите?';
+  }
+
+  @override
+  String sayListening1(String form) {
+    return 'Я здесь и слушаю вас. Хотите рассказать ещё?';
+  }
+
+  @override
+  String sayListening2(String form) {
+    return 'Спасибо, что поделились. Что вы чувствуете сейчас?';
+  }
+
+  @override
+  String sayListening3(String form) {
+    return 'Это важно, и хорошо об этом говорить. Что ещё у вас на душе?';
+  }
+
+  @override
+  String sayFree1(String form) {
+    return 'Мне приятно с вами говорить. Расскажете ещё?';
+  }
+
+  @override
+  String sayFree2(String form) {
+    return 'Звучит интересно. Что было потом?';
+  }
+
+  @override
+  String sayFree3(String form) {
+    return 'Спасибо, что рассказали. О чём ещё вы хотите поговорить?';
+  }
+
+  @override
+  String sayProgram(String form) {
+    return 'Я компьютерная программа, и мне приятно с вами говорить. Что вы хотите рассказать?';
+  }
+
+  @override
+  String sayMyName(String form) {
+    return 'Меня зовут Добрая беседа. Мне очень приятно с вами говорить.';
+  }
+
+  @override
+  String sayIAmWell(String form) {
+    return 'Мне хорошо с вами, спасибо, что спросили. А как ваши дела?';
+  }
+
+  @override
+  String sayAskStaff(String form) {
+    return 'Сотрудники с радостью ответят на это. А пока, что вы хотите рассказать?';
+  }
+
+  @override
+  String sayWelcome(String form) {
+    return 'С большой радостью. О чём ещё вы хотите поговорить?';
+  }
+
+  @override
+  String sayAfterYes(String form) {
+    return 'Чудесно. Что вы хотите рассказать?';
+  }
+
+  @override
+  String sayAfterNo(String form) {
+    return 'Всё хорошо. Я здесь, и можно просто немного отдохнуть.';
+  }
+
+  @override
+  String sayUnclear(String form) {
+    return 'Извините, я не расслышал. Можете сказать это ещё раз?';
+  }
+
+  @override
+  String sayYesOrNo(String form) {
+    return 'Вам приятно поговорить сейчас? Можно ответить да или нет.';
+  }
+
+  @override
+  String sayStillHere1(String form) {
+    return 'Я здесь с вами, не торопитесь. О чём вы хотите поговорить?';
+  }
+
+  @override
+  String sayStillHere2(String form) {
+    return 'Мне приятно побыть с вами и в тишине. Хотите продолжить разговор?';
+  }
+
+  @override
+  String sayImBack(String form) {
+    return 'Я снова с вами. Как вы себя чувствуете сейчас?';
+  }
+
+  @override
+  String sayGoodbye(String name, String form) {
+    return 'Мне было приятно с вами поговорить. До свидания, $name.';
+  }
+
+  @override
+  String sayNeedRest(String form) {
+    return 'Мне нужно немного отдохнуть. Скоро поговорим снова.';
+  }
+
+  @override
+  String sayReferral(String form) {
+    return 'Это хороший вопрос для медсестры или персонала. Расскажете, как прошёл ваш день?';
+  }
+
+  @override
+  String sayCallingCaregiver(String form) {
+    return 'Я зову сотрудника прямо сейчас.';
+  }
 }

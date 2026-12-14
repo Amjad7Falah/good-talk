@@ -747,6 +747,390 @@ abstract class AppLocalizations {
   /// In he, this message translates to:
   /// **'לא מולא'**
   String get notFilled;
+
+  /// No description provided for @conversationListening.
+  ///
+  /// In he, this message translates to:
+  /// **'הקשבה'**
+  String get conversationListening;
+
+  /// No description provided for @conversationSpeaking.
+  ///
+  /// In he, this message translates to:
+  /// **'דיבור'**
+  String get conversationSpeaking;
+
+  /// No description provided for @goodbyeButton.
+  ///
+  /// In he, this message translates to:
+  /// **'להתראות'**
+  String get goodbyeButton;
+
+  /// No description provided for @microphoneOff.
+  ///
+  /// In he, this message translates to:
+  /// **'צריך לקרוא למטפל כדי להפעיל את השיחה.'**
+  String get microphoneOff;
+
+  /// No description provided for @sayGreetPlace.
+  ///
+  /// In he, this message translates to:
+  /// **'שלום {name}, שמעתי שהגעת מ{detail}. מה אהבת שם?'**
+  String sayGreetPlace(String name, String detail, String form);
+
+  /// No description provided for @sayGreetWork.
+  ///
+  /// In he, this message translates to:
+  /// **'שלום {name}, שמעתי על העבודה שלך בתור {detail}. מה אהבת בה?'**
+  String sayGreetWork(String name, String detail, String form);
+
+  /// No description provided for @sayGreetHobby.
+  ///
+  /// In he, this message translates to:
+  /// **'שלום {name}, שמעתי על התחביב שלך, {detail}. מה הכי נעים בו?'**
+  String sayGreetHobby(String name, String detail, String form);
+
+  /// No description provided for @sayGreetFavorite.
+  ///
+  /// In he, this message translates to:
+  /// **'שלום {name}, שמעתי שנעים לך לדבר על {detail}. מה {form, select, feminine{תרצי} other{תרצה}} לספר לי?'**
+  String sayGreetFavorite(String name, String detail, String form);
+
+  /// No description provided for @sayOpenPast.
+  ///
+  /// In he, this message translates to:
+  /// **'שלום {name}, נעים לי לדבר איתך. איזה זיכרון יפה {form, select, feminine{תרצי} other{תרצה}} לספר לי?'**
+  String sayOpenPast(String name, String form);
+
+  /// No description provided for @sayOpenInterests.
+  ///
+  /// In he, this message translates to:
+  /// **'שלום {name}, נעים לי לדבר איתך. מה {form, select, feminine{את אוהבת} other{אתה אוהב}} לעשות?'**
+  String sayOpenInterests(String name, String form);
+
+  /// No description provided for @sayOpenListening.
+  ///
+  /// In he, this message translates to:
+  /// **'שלום {name}, אני כאן בשבילך. איך {form, select, feminine{את מרגישה} other{אתה מרגיש}} היום?'**
+  String sayOpenListening(String name, String form);
+
+  /// No description provided for @sayOpenFree.
+  ///
+  /// In he, this message translates to:
+  /// **'שלום {name}, נעים לי לדבר איתך. על מה {form, select, feminine{תרצי} other{תרצה}} לדבר?'**
+  String sayOpenFree(String name, String form);
+
+  /// No description provided for @saySea1.
+  ///
+  /// In he, this message translates to:
+  /// **'הים נשמע נפלא. מה אהבת לעשות שם?'**
+  String saySea1(String form);
+
+  /// No description provided for @saySea2.
+  ///
+  /// In he, this message translates to:
+  /// **'אפשר ממש לדמיין את הגלים. איך {form, select, feminine{את מרגישה} other{אתה מרגיש}} ליד הים?'**
+  String saySea2(String form);
+
+  /// No description provided for @sayFood1.
+  ///
+  /// In he, this message translates to:
+  /// **'זה נשמע טעים. איזה מאכל הכי אהוב {form, select, feminine{עלייך} other{עליך}}?'**
+  String sayFood1(String form);
+
+  /// No description provided for @sayFood2.
+  ///
+  /// In he, this message translates to:
+  /// **'אוכל טוב מחמם את הלב. אילו ריחות של מטבח {form, select, feminine{את זוכרת} other{אתה זוכר}}?'**
+  String sayFood2(String form);
+
+  /// No description provided for @sayGarden1.
+  ///
+  /// In he, this message translates to:
+  /// **'איזה יופי, צמחים ופרחים עושים טוב. איזה פרח הכי אהוב {form, select, feminine{עלייך} other{עליך}}?'**
+  String sayGarden1(String form);
+
+  /// No description provided for @sayGarden2.
+  ///
+  /// In he, this message translates to:
+  /// **'נעים לחשוב על גינה ירוקה. מה היה נעים לך לגדל?'**
+  String sayGarden2(String form);
+
+  /// No description provided for @sayMusic1.
+  ///
+  /// In he, this message translates to:
+  /// **'מוזיקה ממלאת את הלב. איזה שיר הכי אהוב {form, select, feminine{עלייך} other{עליך}}?'**
+  String sayMusic1(String form);
+
+  /// No description provided for @sayMusic2.
+  ///
+  /// In he, this message translates to:
+  /// **'איזה כיף, שירים מחזירים רגעים יפים. מתי היית {form, select, feminine{שרה או רוקדת} other{שר או רוקד}}?'**
+  String sayMusic2(String form);
+
+  /// No description provided for @sayWork1.
+  ///
+  /// In he, this message translates to:
+  /// **'נשמע שהעבודה הייתה חשובה לך. מה הכי אהבת בה?'**
+  String sayWork1(String form);
+
+  /// No description provided for @sayWork2.
+  ///
+  /// In he, this message translates to:
+  /// **'יש במה להתגאות. איך נראה יום רגיל בעבודה?'**
+  String sayWork2(String form);
+
+  /// No description provided for @sayFamily1.
+  ///
+  /// In he, this message translates to:
+  /// **'אפשר לשמוע כמה זה קרוב ללב שלך. מה {form, select, feminine{תרצי} other{תרצה}} לספר לי עוד?'**
+  String sayFamily1(String form);
+
+  /// No description provided for @sayFamily2.
+  ///
+  /// In he, this message translates to:
+  /// **'תודה ששיתפת אותי. איזה רגע יפה ביחד {form, select, feminine{את זוכרת} other{אתה זוכר}}?'**
+  String sayFamily2(String form);
+
+  /// No description provided for @sayChildhood1.
+  ///
+  /// In he, this message translates to:
+  /// **'ימי הילדות מלאים בסיפורים. באילו משחקים היית {form, select, feminine{משחקת} other{משחק}}?'**
+  String sayChildhood1(String form);
+
+  /// No description provided for @sayChildhood2.
+  ///
+  /// In he, this message translates to:
+  /// **'נעים לי לשמוע על הימים האלה. איך נראה המקום שבו גדלת?'**
+  String sayChildhood2(String form);
+
+  /// No description provided for @sayHome1.
+  ///
+  /// In he, this message translates to:
+  /// **'הבית הוא מקום מיוחד. מה הכי אהבת בבית שלך?'**
+  String sayHome1(String form);
+
+  /// No description provided for @sayHome2.
+  ///
+  /// In he, this message translates to:
+  /// **'אפשר להרגיש כמה המקום הזה יקר לך. איזו פינה שם הייתה הכי נעימה?'**
+  String sayHome2(String form);
+
+  /// No description provided for @sayPastime1.
+  ///
+  /// In he, this message translates to:
+  /// **'זה נשמע כמו זמן נעים. איך התחלת עם זה?'**
+  String sayPastime1(String form);
+
+  /// No description provided for @sayPastime2.
+  ///
+  /// In he, this message translates to:
+  /// **'איזה כיף שיש דברים שעושים טוב. מה הכי נעים בזה?'**
+  String sayPastime2(String form);
+
+  /// No description provided for @sayWeather1.
+  ///
+  /// In he, this message translates to:
+  /// **'מזג האוויר משפיע על הלב. איזו עונה הכי אהובה {form, select, feminine{עלייך} other{עליך}}?'**
+  String sayWeather1(String form);
+
+  /// No description provided for @sayWeather2.
+  ///
+  /// In he, this message translates to:
+  /// **'נעים לדבר על זה. מה {form, select, feminine{את אוהבת} other{אתה אוהב}} לעשות ביום יפה?'**
+  String sayWeather2(String form);
+
+  /// No description provided for @saySad1.
+  ///
+  /// In he, this message translates to:
+  /// **'תודה שסיפרת לי, אני כאן איתך. {form, select, feminine{תרצי} other{תרצה}} לספר לי עוד?'**
+  String saySad1(String form);
+
+  /// No description provided for @saySad2.
+  ///
+  /// In he, this message translates to:
+  /// **'זה באמת לא קל, וטוב לדבר על זה. מה עושה לך קצת טוב?'**
+  String saySad2(String form);
+
+  /// No description provided for @sayHappy1.
+  ///
+  /// In he, this message translates to:
+  /// **'איזה יופי, שמחתי לשמוע. מה עשה לך טוב?'**
+  String sayHappy1(String form);
+
+  /// No description provided for @sayHappy2.
+  ///
+  /// In he, this message translates to:
+  /// **'נעים מאוד לשמוע. מה עוד {form, select, feminine{תרצי} other{תרצה}} לספר לי?'**
+  String sayHappy2(String form);
+
+  /// No description provided for @sayPast1.
+  ///
+  /// In he, this message translates to:
+  /// **'איזה סיפור מעניין. מה עוד {form, select, feminine{את זוכרת} other{אתה זוכר}} מהימים האלה?'**
+  String sayPast1(String form);
+
+  /// No description provided for @sayPast2.
+  ///
+  /// In he, this message translates to:
+  /// **'תודה ששיתפת אותי בזיכרון הזה. איך הרגשת אז?'**
+  String sayPast2(String form);
+
+  /// No description provided for @sayPast3.
+  ///
+  /// In he, this message translates to:
+  /// **'נעים לי להקשיב לך. איזה מקום מהעבר הכי אהוב {form, select, feminine{עלייך} other{עליך}}?'**
+  String sayPast3(String form);
+
+  /// No description provided for @sayInterests1.
+  ///
+  /// In he, this message translates to:
+  /// **'זה מעניין מאוד. מה הכי נעים לך בזה?'**
+  String sayInterests1(String form);
+
+  /// No description provided for @sayInterests2.
+  ///
+  /// In he, this message translates to:
+  /// **'אפשר ללמוד ממך הרבה. {form, select, feminine{תספרי} other{תספר}} לי עוד קצת?'**
+  String sayInterests2(String form);
+
+  /// No description provided for @sayInterests3.
+  ///
+  /// In he, this message translates to:
+  /// **'נעים לי לשמוע. מה עוד {form, select, feminine{את אוהבת} other{אתה אוהב}}?'**
+  String sayInterests3(String form);
+
+  /// No description provided for @sayListening1.
+  ///
+  /// In he, this message translates to:
+  /// **'אני כאן, איתך. {form, select, feminine{תרצי} other{תרצה}} לספר לי עוד?'**
+  String sayListening1(String form);
+
+  /// No description provided for @sayListening2.
+  ///
+  /// In he, this message translates to:
+  /// **'תודה ששיתפת אותי. איך זה מרגיש לך עכשיו?'**
+  String sayListening2(String form);
+
+  /// No description provided for @sayListening3.
+  ///
+  /// In he, this message translates to:
+  /// **'זה חשוב, וטוב לדבר על זה. מה עוד יש לך על הלב?'**
+  String sayListening3(String form);
+
+  /// No description provided for @sayFree1.
+  ///
+  /// In he, this message translates to:
+  /// **'נעים לי לדבר איתך. {form, select, feminine{תספרי} other{תספר}} לי עוד?'**
+  String sayFree1(String form);
+
+  /// No description provided for @sayFree2.
+  ///
+  /// In he, this message translates to:
+  /// **'זה נשמע מעניין. מה קרה אחר כך?'**
+  String sayFree2(String form);
+
+  /// No description provided for @sayFree3.
+  ///
+  /// In he, this message translates to:
+  /// **'תודה שסיפרת לי. על מה עוד {form, select, feminine{תרצי} other{תרצה}} לדבר?'**
+  String sayFree3(String form);
+
+  /// No description provided for @sayProgram.
+  ///
+  /// In he, this message translates to:
+  /// **'אני תוכנת מחשב שנעים לה לדבר איתך. מה {form, select, feminine{תרצי} other{תרצה}} לספר לי?'**
+  String sayProgram(String form);
+
+  /// No description provided for @sayMyName.
+  ///
+  /// In he, this message translates to:
+  /// **'קוראים לי שיחה טובה. נעים מאוד לדבר איתך.'**
+  String sayMyName(String form);
+
+  /// No description provided for @sayIAmWell.
+  ///
+  /// In he, this message translates to:
+  /// **'טוב לי לדבר איתך, תודה ששאלת. ומה שלומך?'**
+  String sayIAmWell(String form);
+
+  /// No description provided for @sayAskStaff.
+  ///
+  /// In he, this message translates to:
+  /// **'אנשי הצוות ישמחו לענות על זה. בינתיים, מה {form, select, feminine{תרצי} other{תרצה}} לספר לי?'**
+  String sayAskStaff(String form);
+
+  /// No description provided for @sayWelcome.
+  ///
+  /// In he, this message translates to:
+  /// **'בשמחה רבה. על מה עוד {form, select, feminine{תרצי} other{תרצה}} לדבר?'**
+  String sayWelcome(String form);
+
+  /// No description provided for @sayAfterYes.
+  ///
+  /// In he, this message translates to:
+  /// **'נהדר. מה {form, select, feminine{תרצי} other{תרצה}} לספר לי?'**
+  String sayAfterYes(String form);
+
+  /// No description provided for @sayAfterNo.
+  ///
+  /// In he, this message translates to:
+  /// **'זה בסדר גמור. אני כאן, ואפשר פשוט לנוח רגע.'**
+  String sayAfterNo(String form);
+
+  /// No description provided for @sayUnclear.
+  ///
+  /// In he, this message translates to:
+  /// **'סליחה, לא שמעתי טוב. אפשר לומר את זה שוב?'**
+  String sayUnclear(String form);
+
+  /// No description provided for @sayYesOrNo.
+  ///
+  /// In he, this message translates to:
+  /// **'נעים לך לדבר עכשיו? אפשר לענות כן או לא.'**
+  String sayYesOrNo(String form);
+
+  /// No description provided for @sayStillHere1.
+  ///
+  /// In he, this message translates to:
+  /// **'אני כאן איתך, אין שום לחץ. על מה {form, select, feminine{תרצי} other{תרצה}} לדבר?'**
+  String sayStillHere1(String form);
+
+  /// No description provided for @sayStillHere2.
+  ///
+  /// In he, this message translates to:
+  /// **'נעים לי לשבת איתך גם בשקט. {form, select, feminine{תרצי} other{תרצה}} להמשיך לדבר?'**
+  String sayStillHere2(String form);
+
+  /// No description provided for @sayImBack.
+  ///
+  /// In he, this message translates to:
+  /// **'אני שוב איתך. איך {form, select, feminine{את מרגישה} other{אתה מרגיש}} עכשיו?'**
+  String sayImBack(String form);
+
+  /// No description provided for @sayGoodbye.
+  ///
+  /// In he, this message translates to:
+  /// **'היה לי נעים לדבר איתך. להתראות, {name}.'**
+  String sayGoodbye(String name, String form);
+
+  /// No description provided for @sayNeedRest.
+  ///
+  /// In he, this message translates to:
+  /// **'יש לי צורך לנוח רגע. נדבר שוב בקרוב.'**
+  String sayNeedRest(String form);
+
+  /// No description provided for @sayReferral.
+  ///
+  /// In he, this message translates to:
+  /// **'זאת שאלה טובה לאחות או לצוות. {form, select, feminine{תרצי} other{תרצה}} לספר לי איך עבר {form, select, feminine{עלייך} other{עליך}} היום?'**
+  String sayReferral(String form);
+
+  /// No description provided for @sayCallingCaregiver.
+  ///
+  /// In he, this message translates to:
+  /// **'הקריאה למטפל יוצאת עכשיו.'**
+  String sayCallingCaregiver(String form);
 }
 
 class _AppLocalizationsDelegate

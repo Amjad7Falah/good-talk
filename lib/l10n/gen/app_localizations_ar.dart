@@ -366,4 +366,508 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notFilled => 'غير مُعبّأ';
+
+  @override
+  String get conversationListening => 'أستمع';
+
+  @override
+  String get conversationSpeaking => 'أتحدّث';
+
+  @override
+  String get goodbyeButton => 'إلى اللقاء';
+
+  @override
+  String get microphoneOff => 'يجب استدعاء مقدّم الرعاية لتشغيل المحادثة.';
+
+  @override
+  String sayGreetPlace(String name, String detail, String form) {
+    return 'مرحبًا $name، سمعت أنك من $detail. ماذا أحببت هناك؟';
+  }
+
+  @override
+  String sayGreetWork(String name, String detail, String form) {
+    return 'مرحبًا $name، سمعت أن مهنتك كانت $detail. ماذا أحببت فيها؟';
+  }
+
+  @override
+  String sayGreetHobby(String name, String detail, String form) {
+    return 'مرحبًا $name، سمعت عن هوايتك، $detail. ما أجمل ما فيها؟';
+  }
+
+  @override
+  String sayGreetFavorite(String name, String detail, String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تحبين',
+      'other': 'تحب',
+    });
+    String _temp1 = intl.Intl.selectLogic(form, {
+      'feminine': 'تودين',
+      'other': 'تود',
+    });
+    String _temp2 = intl.Intl.selectLogic(form, {
+      'feminine': 'تخبريني',
+      'other': 'تخبرني',
+    });
+    return 'مرحبًا $name، سمعت أنك $_temp0 الحديث عن $detail. ماذا $_temp1 أن $_temp2؟';
+  }
+
+  @override
+  String sayOpenPast(String name, String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تودين',
+      'other': 'تود',
+    });
+    return 'مرحبًا $name، يسعدني الحديث معك. أي ذكرى جميلة $_temp0 أن تحكيها لي؟';
+  }
+
+  @override
+  String sayOpenInterests(String name, String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تحبين',
+      'other': 'تحب',
+    });
+    String _temp1 = intl.Intl.selectLogic(form, {
+      'feminine': 'تفعلي',
+      'other': 'تفعل',
+    });
+    return 'مرحبًا $name، يسعدني الحديث معك. ماذا $_temp0 أن $_temp1؟';
+  }
+
+  @override
+  String sayOpenListening(String name, String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تشعرين',
+      'other': 'تشعر',
+    });
+    return 'مرحبًا $name، أنا هنا من أجلك. كيف $_temp0 اليوم؟';
+  }
+
+  @override
+  String sayOpenFree(String name, String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تودين',
+      'other': 'تود',
+    });
+    return 'مرحبًا $name، يسعدني الحديث معك. عن ماذا $_temp0 أن نتحدث؟';
+  }
+
+  @override
+  String saySea1(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تحبين',
+      'other': 'تحب',
+    });
+    String _temp1 = intl.Intl.selectLogic(form, {
+      'feminine': 'تفعلي',
+      'other': 'تفعل',
+    });
+    return 'البحر رائع. ماذا كنت $_temp0 أن $_temp1 هناك؟';
+  }
+
+  @override
+  String saySea2(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تشعرين',
+      'other': 'تشعر',
+    });
+    return 'أكاد أسمع صوت الأمواج. كيف $_temp0 بجانب البحر؟';
+  }
+
+  @override
+  String sayFood1(String form) {
+    return 'يبدو هذا لذيذًا. ما هي أكلتك المفضلة؟';
+  }
+
+  @override
+  String sayFood2(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تتذكرين',
+      'other': 'تتذكر',
+    });
+    return 'الأكل الطيب يدفئ القلب. أي روائح من المطبخ $_temp0؟';
+  }
+
+  @override
+  String sayGarden1(String form) {
+    return 'ما أجمل ذلك، النباتات والزهور تريح النفس. ما هي زهرتك المفضلة؟';
+  }
+
+  @override
+  String sayGarden2(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تحبين',
+      'other': 'تحب',
+    });
+    String _temp1 = intl.Intl.selectLogic(form, {
+      'feminine': 'تزرعي',
+      'other': 'تزرع',
+    });
+    return 'جميل أن نتخيل حديقة خضراء. ماذا كنت $_temp0 أن $_temp1؟';
+  }
+
+  @override
+  String sayMusic1(String form) {
+    return 'الموسيقى تملأ القلب. ما هي أغنيتك المفضلة؟';
+  }
+
+  @override
+  String sayMusic2(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تغنين أو ترقصين',
+      'other': 'تغني أو ترقص',
+    });
+    return 'ما أحلى ذلك، الأغاني تعيد لحظات جميلة. متى كنت $_temp0؟';
+  }
+
+  @override
+  String sayWork1(String form) {
+    return 'يبدو أن العمل كان مهمًا لك. ما أكثر شيء أحببته فيه؟';
+  }
+
+  @override
+  String sayWork2(String form) {
+    return 'هذا شيء يدعو للفخر. كيف كان يومك في العمل؟';
+  }
+
+  @override
+  String sayFamily1(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تودين',
+      'other': 'تود',
+    });
+    String _temp1 = intl.Intl.selectLogic(form, {
+      'feminine': 'تخبريني',
+      'other': 'تخبرني',
+    });
+    return 'أسمع كم هذا قريب من قلبك. ماذا $_temp0 أن $_temp1 أيضًا؟';
+  }
+
+  @override
+  String sayFamily2(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تتذكرين',
+      'other': 'تتذكر',
+    });
+    return 'شكرًا لأنك شاركتني. أي لحظة جميلة معًا $_temp0؟';
+  }
+
+  @override
+  String sayChildhood1(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تلعبين',
+      'other': 'تلعب',
+    });
+    return 'أيام الطفولة مليئة بالحكايات. بماذا كنت $_temp0؟';
+  }
+
+  @override
+  String sayChildhood2(String form) {
+    return 'يسعدني أن أسمع عن تلك الأيام. كيف كان المكان الذي كبرت فيه؟';
+  }
+
+  @override
+  String sayHome1(String form) {
+    return 'البيت مكان مميز. ما أكثر شيء أحببته في بيتك؟';
+  }
+
+  @override
+  String sayHome2(String form) {
+    return 'أشعر كم هذا المكان عزيز عليك. أي زاوية فيه كانت الأجمل؟';
+  }
+
+  @override
+  String sayPastime1(String form) {
+    return 'يبدو هذا وقتًا ممتعًا. كيف بدأت بذلك؟';
+  }
+
+  @override
+  String sayPastime2(String form) {
+    return 'جميل أن تكون هناك أشياء تسعدنا. ما أجمل ما في ذلك؟';
+  }
+
+  @override
+  String sayWeather1(String form) {
+    return 'الطقس يؤثر في القلب. أي فصل هو المفضل لديك؟';
+  }
+
+  @override
+  String sayWeather2(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تحبين',
+      'other': 'تحب',
+    });
+    String _temp1 = intl.Intl.selectLogic(form, {
+      'feminine': 'تفعلي',
+      'other': 'تفعل',
+    });
+    return 'جميل أن نتحدث عن ذلك. ماذا $_temp0 أن $_temp1 في يوم جميل؟';
+  }
+
+  @override
+  String saySad1(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تودين',
+      'other': 'تود',
+    });
+    String _temp1 = intl.Intl.selectLogic(form, {
+      'feminine': 'تخبريني',
+      'other': 'تخبرني',
+    });
+    return 'شكرًا لأنك أخبرتني، أنا هنا معك. هل $_temp0 أن $_temp1 أكثر؟';
+  }
+
+  @override
+  String saySad2(String form) {
+    return 'هذا ليس سهلًا فعلًا، ومن الجيد أن نتحدث عنه. ما الذي يريحك قليلًا؟';
+  }
+
+  @override
+  String sayHappy1(String form) {
+    return 'ما أجمل ذلك، سعدت بسماعه. ما الذي أسعدك؟';
+  }
+
+  @override
+  String sayHappy2(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تودين',
+      'other': 'تود',
+    });
+    String _temp1 = intl.Intl.selectLogic(form, {
+      'feminine': 'تخبريني',
+      'other': 'تخبرني',
+    });
+    return 'يسعدني سماع ذلك. ماذا $_temp0 أن $_temp1 أيضًا؟';
+  }
+
+  @override
+  String sayPast1(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تتذكرين',
+      'other': 'تتذكر',
+    });
+    return 'يا لها من حكاية جميلة. ماذا $_temp0 أيضًا من تلك الأيام؟';
+  }
+
+  @override
+  String sayPast2(String form) {
+    return 'شكرًا لأنك شاركتني هذه الذكرى. كيف كان شعورك حينها؟';
+  }
+
+  @override
+  String sayPast3(String form) {
+    return 'يسعدني أن أستمع إليك. أي مكان من الماضي هو الأحب إليك؟';
+  }
+
+  @override
+  String sayInterests1(String form) {
+    return 'هذا ممتع جدًا. ما أكثر ما يعجبك في ذلك؟';
+  }
+
+  @override
+  String sayInterests2(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تخبرينني',
+      'other': 'تخبرني',
+    });
+    return 'يمكنني أن أتعلم منك الكثير. هل $_temp0 بالمزيد؟';
+  }
+
+  @override
+  String sayInterests3(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تحبين',
+      'other': 'تحب',
+    });
+    return 'يسعدني أن أسمع ذلك. ماذا $_temp0 أيضًا؟';
+  }
+
+  @override
+  String sayListening1(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تودين',
+      'other': 'تود',
+    });
+    String _temp1 = intl.Intl.selectLogic(form, {
+      'feminine': 'تخبريني',
+      'other': 'تخبرني',
+    });
+    return 'أنا هنا وأستمع إليك. هل $_temp0 أن $_temp1 أكثر؟';
+  }
+
+  @override
+  String sayListening2(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تشعرين',
+      'other': 'تشعر',
+    });
+    return 'شكرًا لأنك شاركتني. كيف $_temp0 الآن؟';
+  }
+
+  @override
+  String sayListening3(String form) {
+    return 'هذا مهم، ومن الجيد أن نتحدث عنه. ماذا في قلبك أيضًا؟';
+  }
+
+  @override
+  String sayFree1(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تخبرينني',
+      'other': 'تخبرني',
+    });
+    return 'يسعدني الحديث معك. هل $_temp0 بالمزيد؟';
+  }
+
+  @override
+  String sayFree2(String form) {
+    return 'يبدو هذا مثيرًا للاهتمام. ماذا حدث بعد ذلك؟';
+  }
+
+  @override
+  String sayFree3(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تودين',
+      'other': 'تود',
+    });
+    return 'شكرًا لأنك أخبرتني. عن ماذا أيضًا $_temp0 أن نتحدث؟';
+  }
+
+  @override
+  String sayProgram(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تودين',
+      'other': 'تود',
+    });
+    String _temp1 = intl.Intl.selectLogic(form, {
+      'feminine': 'تخبريني',
+      'other': 'تخبرني',
+    });
+    return 'أنا برنامج حاسوب يسعده الحديث معك. ماذا $_temp0 أن $_temp1؟';
+  }
+
+  @override
+  String sayMyName(String form) {
+    return 'اسمي حديث طيّب. يسعدني جدًا الحديث معك.';
+  }
+
+  @override
+  String sayIAmWell(String form) {
+    return 'أنا سعيد بالحديث معك، شكرًا على سؤالك. وكيف حالك أنت؟';
+  }
+
+  @override
+  String sayAskStaff(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تودين',
+      'other': 'تود',
+    });
+    String _temp1 = intl.Intl.selectLogic(form, {
+      'feminine': 'تخبريني',
+      'other': 'تخبرني',
+    });
+    return 'سيسعد الطاقم بالإجابة عن ذلك. في هذه الأثناء، ماذا $_temp0 أن $_temp1؟';
+  }
+
+  @override
+  String sayWelcome(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تودين',
+      'other': 'تود',
+    });
+    return 'بكل سرور. عن ماذا أيضًا $_temp0 أن نتحدث؟';
+  }
+
+  @override
+  String sayAfterYes(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تودين',
+      'other': 'تود',
+    });
+    String _temp1 = intl.Intl.selectLogic(form, {
+      'feminine': 'تخبريني',
+      'other': 'تخبرني',
+    });
+    return 'رائع. ماذا $_temp0 أن $_temp1؟';
+  }
+
+  @override
+  String sayAfterNo(String form) {
+    return 'لا بأس أبدًا. أنا هنا، ويمكننا أن نرتاح قليلًا.';
+  }
+
+  @override
+  String sayUnclear(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تقولي',
+      'other': 'تقول',
+    });
+    return 'عذرًا، لم أسمع جيدًا. هل يمكن أن $_temp0 ذلك مرة أخرى؟';
+  }
+
+  @override
+  String sayYesOrNo(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تودين',
+      'other': 'تود',
+    });
+    String _temp1 = intl.Intl.selectLogic(form, {
+      'feminine': 'تجيبي',
+      'other': 'تجيب',
+    });
+    return 'هل $_temp0 أن نتحدث الآن؟ يمكنك أن $_temp1 بنعم أو لا.';
+  }
+
+  @override
+  String sayStillHere1(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تودين',
+      'other': 'تود',
+    });
+    return 'أنا هنا معك، على مهلك. عن ماذا $_temp0 أن نتحدث؟';
+  }
+
+  @override
+  String sayStillHere2(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تودين',
+      'other': 'تود',
+    });
+    return 'يسعدني أن أجلس معك حتى بصمت. هل $_temp0 أن نكمل الحديث؟';
+  }
+
+  @override
+  String sayImBack(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تشعرين',
+      'other': 'تشعر',
+    });
+    return 'أنا معك من جديد. كيف $_temp0 الآن؟';
+  }
+
+  @override
+  String sayGoodbye(String name, String form) {
+    return 'سعدت بالحديث معك. إلى اللقاء يا $name.';
+  }
+
+  @override
+  String sayNeedRest(String form) {
+    return 'أحتاج إلى بعض الراحة. سنتحدث مجددًا قريبًا.';
+  }
+
+  @override
+  String sayReferral(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'تودين',
+      'other': 'تود',
+    });
+    String _temp1 = intl.Intl.selectLogic(form, {
+      'feminine': 'تخبريني',
+      'other': 'تخبرني',
+    });
+    return 'هذا سؤال جيد للممرضة أو للطاقم. هل $_temp0 أن $_temp1 كيف كان يومك؟';
+  }
+
+  @override
+  String sayCallingCaregiver(String form) {
+    return 'أستدعي مقدّم الرعاية الآن.';
+  }
 }

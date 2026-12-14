@@ -5,6 +5,7 @@ import '../core/israel_time.dart';
 import '../core/models.dart';
 import '../core/theme.dart';
 import '../l10n/gen/app_localizations.dart';
+import 'conversation_screen.dart';
 import 'resident_widgets.dart';
 
 /// S-1: the screen a resident always comes back to (PRD 5).
@@ -36,7 +37,7 @@ class ResidentHomeScreen extends StatelessWidget {
             _Greeting(resident: resident, now: store.now()),
             Expanded(
               child: resident.hasValidConsent
-                  ? const _Topics()
+                  ? _Topics(resident: resident)
                   : const _NotReady(),
             ),
           ],
@@ -76,8 +77,30 @@ class _Greeting extends StatelessWidget {
   }
 }
 
-class _Topics extends StatelessWidget {
-  const _Topics();
+class _Topics extends StatefulWidget {
+  const _Topics({required this.resident});
+
+  final Resident resident;
+
+  @override
+  State<_Topics> createState() => _TopicsState();
+}
+
+class _TopicsState extends State<_Topics> {
+  bool _opening = false;
+
+  /// Opens one conversation, however many times a topic is tapped (HOME-4).
+  Future<void> _open(Topic topic) async {
+    if (_opening) return;
+    _opening = true;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            ConversationScreen(resident: widget.resident, topic: topic),
+      ),
+    );
+    _opening = false;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -111,8 +134,7 @@ class _Topics extends StatelessWidget {
           label: label,
           background: color,
           vertical: true,
-          // Connected to the conversation screen in feature 1.
-          onTap: () {},
+          onTap: () => _open(topic),
         ),
       );
     }

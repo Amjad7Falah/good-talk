@@ -31,7 +31,16 @@ class DeviceSpeechOut implements SpeechOut {
     ResidentLanguage.arabic => 'ar-SA',
   };
 
+  /// A browser ignores a new sentence until the one that was stopped is gone.
+  static const _afterStop = Duration(milliseconds: 200);
+
   final _tts = FlutterTts();
+  Completer<void>? _speaking;
+  DateTime _lastStop = DateTime(2000);
+
+  /// Changes with every call, so that a sentence that was still being prepared
+  /// is not spoken after [stop].
+  int _call = 0;
 
   @override
   Future<void> speak(
@@ -39,24 +48,51 @@ class DeviceSpeechOut implements SpeechOut {
     required ResidentLanguage language,
     required double volume,
   }) async {
+    final call = ++_call;
+    final interrupted =
+        _silence() || DateTime.now().difference(_lastStop) < _afterStop;
+    final done = _speaking = Completer<void>();
+    void finish() {
+      if (!done.isCompleted) done.complete();
+    }
+
     try {
       await _tts.stop();
+      if (interrupted) await Future<void>.delayed(_afterStop);
+      _tts.setErrorHandler((_) => finish());
       await _tts.awaitSpeakCompletion(true);
       await _tts.setLanguage(localeFor(language));
       await _tts.setSpeechRate(_pace * _normalRate);
       await _tts.setVolume(volume);
+      if (call != _call) return;
+      unawaited(
+        _tts.speak(text).then((_) => finish(), onError: (_) => finish()),
+      );
       // Browsers don't always report that speaking failed, so don't wait
       // forever.
-      await _tts
-          .speak(text)
-          .timeout(Duration(milliseconds: 3000 + text.length * 200));
+      await done.future.timeout(
+        Duration(milliseconds: 3000 + text.length * 200),
+        onTimeout: () {},
+      );
     } on Object catch (error) {
       debugPrint('Could not speak: ${error.runtimeType}');
+    } finally {
+      finish();
     }
+  }
+
+  /// Ends the wait for the current sentence. Returns whether there was one.
+  bool _silence() {
+    final speaking = _speaking;
+    if (speaking == null || speaking.isCompleted) return false;
+    speaking.complete();
+    return true;
   }
 
   @override
   Future<void> stop() async {
+    _call++;
+    if (_silence()) _lastStop = DateTime.now();
     try {
       await _tts.stop();
     } on Object catch (error) {

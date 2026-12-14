@@ -201,5 +201,528 @@
   "tooManyItems": "עד 10 פריטים",
   "unsavedQuestion": "יש שינויים שלא נשמרו. לצאת בלי לשמור?",
   "leave": "יציאה בלי לשמור",
-  "notFilled": "לא מולא"
+  "notFilled": "לא מולא",
+  "conversationListening": "הקשבה",
+  "conversationSpeaking": "דיבור",
+  "goodbyeButton": "להתראות",
+  "microphoneOff": "צריך לקרוא למטפל כדי להפעיל את השיחה.",
+  "sayGreetPlace": "שלום {name}, שמעתי שהגעת מ{detail}. מה אהבת שם?",
+  "@sayGreetPlace": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      },
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayGreetWork": "שלום {name}, שמעתי על העבודה שלך בתור {detail}. מה אהבת בה?",
+  "@sayGreetWork": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      },
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayGreetHobby": "שלום {name}, שמעתי על התחביב שלך, {detail}. מה הכי נעים בו?",
+  "@sayGreetHobby": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      },
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayGreetFavorite": "שלום {name}, שמעתי שנעים לך לדבר על {detail}. מה {form, select, feminine{תרצי} other{תרצה}} לספר לי?",
+  "@sayGreetFavorite": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      },
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayOpenPast": "שלום {name}, נעים לי לדבר איתך. איזה זיכרון יפה {form, select, feminine{תרצי} other{תרצה}} לספר לי?",
+  "@sayOpenPast": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayOpenInterests": "שלום {name}, נעים לי לדבר איתך. מה {form, select, feminine{את אוהבת} other{אתה אוהב}} לעשות?",
+  "@sayOpenInterests": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayOpenListening": "שלום {name}, אני כאן בשבילך. איך {form, select, feminine{את מרגישה} other{אתה מרגיש}} היום?",
+  "@sayOpenListening": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayOpenFree": "שלום {name}, נעים לי לדבר איתך. על מה {form, select, feminine{תרצי} other{תרצה}} לדבר?",
+  "@sayOpenFree": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "saySea1": "הים נשמע נפלא. מה אהבת לעשות שם?",
+  "@saySea1": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "saySea2": "אפשר ממש לדמיין את הגלים. איך {form, select, feminine{את מרגישה} other{אתה מרגיש}} ליד הים?",
+  "@saySea2": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayFood1": "זה נשמע טעים. איזה מאכל הכי אהוב {form, select, feminine{עלייך} other{עליך}}?",
+  "@sayFood1": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayFood2": "אוכל טוב מחמם את הלב. אילו ריחות של מטבח {form, select, feminine{את זוכרת} other{אתה זוכר}}?",
+  "@sayFood2": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayGarden1": "איזה יופי, צמחים ופרחים עושים טוב. איזה פרח הכי אהוב {form, select, feminine{עלייך} other{עליך}}?",
+  "@sayGarden1": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayGarden2": "נעים לחשוב על גינה ירוקה. מה היה נעים לך לגדל?",
+  "@sayGarden2": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayMusic1": "מוזיקה ממלאת את הלב. איזה שיר הכי אהוב {form, select, feminine{עלייך} other{עליך}}?",
+  "@sayMusic1": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayMusic2": "איזה כיף, שירים מחזירים רגעים יפים. מתי היית {form, select, feminine{שרה או רוקדת} other{שר או רוקד}}?",
+  "@sayMusic2": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayWork1": "נשמע שהעבודה הייתה חשובה לך. מה הכי אהבת בה?",
+  "@sayWork1": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayWork2": "יש במה להתגאות. איך נראה יום רגיל בעבודה?",
+  "@sayWork2": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayFamily1": "אפשר לשמוע כמה זה קרוב ללב שלך. מה {form, select, feminine{תרצי} other{תרצה}} לספר לי עוד?",
+  "@sayFamily1": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayFamily2": "תודה ששיתפת אותי. איזה רגע יפה ביחד {form, select, feminine{את זוכרת} other{אתה זוכר}}?",
+  "@sayFamily2": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayChildhood1": "ימי הילדות מלאים בסיפורים. באילו משחקים היית {form, select, feminine{משחקת} other{משחק}}?",
+  "@sayChildhood1": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayChildhood2": "נעים לי לשמוע על הימים האלה. איך נראה המקום שבו גדלת?",
+  "@sayChildhood2": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayHome1": "הבית הוא מקום מיוחד. מה הכי אהבת בבית שלך?",
+  "@sayHome1": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayHome2": "אפשר להרגיש כמה המקום הזה יקר לך. איזו פינה שם הייתה הכי נעימה?",
+  "@sayHome2": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayPastime1": "זה נשמע כמו זמן נעים. איך התחלת עם זה?",
+  "@sayPastime1": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayPastime2": "איזה כיף שיש דברים שעושים טוב. מה הכי נעים בזה?",
+  "@sayPastime2": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayWeather1": "מזג האוויר משפיע על הלב. איזו עונה הכי אהובה {form, select, feminine{עלייך} other{עליך}}?",
+  "@sayWeather1": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayWeather2": "נעים לדבר על זה. מה {form, select, feminine{את אוהבת} other{אתה אוהב}} לעשות ביום יפה?",
+  "@sayWeather2": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "saySad1": "תודה שסיפרת לי, אני כאן איתך. {form, select, feminine{תרצי} other{תרצה}} לספר לי עוד?",
+  "@saySad1": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "saySad2": "זה באמת לא קל, וטוב לדבר על זה. מה עושה לך קצת טוב?",
+  "@saySad2": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayHappy1": "איזה יופי, שמחתי לשמוע. מה עשה לך טוב?",
+  "@sayHappy1": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayHappy2": "נעים מאוד לשמוע. מה עוד {form, select, feminine{תרצי} other{תרצה}} לספר לי?",
+  "@sayHappy2": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayPast1": "איזה סיפור מעניין. מה עוד {form, select, feminine{את זוכרת} other{אתה זוכר}} מהימים האלה?",
+  "@sayPast1": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayPast2": "תודה ששיתפת אותי בזיכרון הזה. איך הרגשת אז?",
+  "@sayPast2": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayPast3": "נעים לי להקשיב לך. איזה מקום מהעבר הכי אהוב {form, select, feminine{עלייך} other{עליך}}?",
+  "@sayPast3": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayInterests1": "זה מעניין מאוד. מה הכי נעים לך בזה?",
+  "@sayInterests1": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayInterests2": "אפשר ללמוד ממך הרבה. {form, select, feminine{תספרי} other{תספר}} לי עוד קצת?",
+  "@sayInterests2": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayInterests3": "נעים לי לשמוע. מה עוד {form, select, feminine{את אוהבת} other{אתה אוהב}}?",
+  "@sayInterests3": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayListening1": "אני כאן, איתך. {form, select, feminine{תרצי} other{תרצה}} לספר לי עוד?",
+  "@sayListening1": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayListening2": "תודה ששיתפת אותי. איך זה מרגיש לך עכשיו?",
+  "@sayListening2": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayListening3": "זה חשוב, וטוב לדבר על זה. מה עוד יש לך על הלב?",
+  "@sayListening3": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayFree1": "נעים לי לדבר איתך. {form, select, feminine{תספרי} other{תספר}} לי עוד?",
+  "@sayFree1": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayFree2": "זה נשמע מעניין. מה קרה אחר כך?",
+  "@sayFree2": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayFree3": "תודה שסיפרת לי. על מה עוד {form, select, feminine{תרצי} other{תרצה}} לדבר?",
+  "@sayFree3": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayProgram": "אני תוכנת מחשב שנעים לה לדבר איתך. מה {form, select, feminine{תרצי} other{תרצה}} לספר לי?",
+  "@sayProgram": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayMyName": "קוראים לי שיחה טובה. נעים מאוד לדבר איתך.",
+  "@sayMyName": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayIAmWell": "טוב לי לדבר איתך, תודה ששאלת. ומה שלומך?",
+  "@sayIAmWell": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayAskStaff": "אנשי הצוות ישמחו לענות על זה. בינתיים, מה {form, select, feminine{תרצי} other{תרצה}} לספר לי?",
+  "@sayAskStaff": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayWelcome": "בשמחה רבה. על מה עוד {form, select, feminine{תרצי} other{תרצה}} לדבר?",
+  "@sayWelcome": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayAfterYes": "נהדר. מה {form, select, feminine{תרצי} other{תרצה}} לספר לי?",
+  "@sayAfterYes": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayAfterNo": "זה בסדר גמור. אני כאן, ואפשר פשוט לנוח רגע.",
+  "@sayAfterNo": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayUnclear": "סליחה, לא שמעתי טוב. אפשר לומר את זה שוב?",
+  "@sayUnclear": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayYesOrNo": "נעים לך לדבר עכשיו? אפשר לענות כן או לא.",
+  "@sayYesOrNo": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayStillHere1": "אני כאן איתך, אין שום לחץ. על מה {form, select, feminine{תרצי} other{תרצה}} לדבר?",
+  "@sayStillHere1": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayStillHere2": "נעים לי לשבת איתך גם בשקט. {form, select, feminine{תרצי} other{תרצה}} להמשיך לדבר?",
+  "@sayStillHere2": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayImBack": "אני שוב איתך. איך {form, select, feminine{את מרגישה} other{אתה מרגיש}} עכשיו?",
+  "@sayImBack": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayGoodbye": "היה לי נעים לדבר איתך. להתראות, {name}.",
+  "@sayGoodbye": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayNeedRest": "יש לי צורך לנוח רגע. נדבר שוב בקרוב.",
+  "@sayNeedRest": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayReferral": "זאת שאלה טובה לאחות או לצוות. {form, select, feminine{תרצי} other{תרצה}} לספר לי איך עבר {form, select, feminine{עלייך} other{עליך}} היום?",
+  "@sayReferral": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayCallingCaregiver": "הקריאה למטפל יוצאת עכשיו.",
+  "@sayCallingCaregiver": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  }
 }

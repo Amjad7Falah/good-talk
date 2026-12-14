@@ -107,9 +107,19 @@ class ResidentButton extends StatelessWidget {
 /// The frame of the home and conversation screens. "Call a caregiver" and the
 /// volume buttons are always in the same place at the bottom (CALL-1).
 class ResidentFrame extends StatelessWidget {
-  const ResidentFrame({super.key, required this.resident, required this.child});
+  const ResidentFrame({
+    super.key,
+    required this.resident,
+    required this.child,
+    this.onCall,
+    this.onReturn,
+  });
 
   final Resident resident;
+
+  /// Before S-3 opens after a tap on "Call a caregiver", and after it closes.
+  final VoidCallback? onCall;
+  final VoidCallback? onReturn;
   final Widget child;
 
   @override
@@ -134,7 +144,11 @@ class ResidentFrame extends StatelessWidget {
                   Expanded(child: child),
                   SizedBox(
                     height: button,
-                    child: CallCaregiverButton(resident: resident),
+                    child: CallCaregiverButton(
+                      resident: resident,
+                      onCall: onCall,
+                      onReturn: onReturn,
+                    ),
                   ),
                   SizedBox(
                     height: button,
@@ -208,9 +222,16 @@ class _VolumeLevel extends StatelessWidget {
 /// Calls for help with one tap, then shows what is happening with the call
 /// (CALL-2). It depends on neither speech nor consent.
 class CallCaregiverButton extends StatefulWidget {
-  const CallCaregiverButton({super.key, required this.resident});
+  const CallCaregiverButton({
+    super.key,
+    required this.resident,
+    this.onCall,
+    this.onReturn,
+  });
 
   final Resident resident;
+  final VoidCallback? onCall;
+  final VoidCallback? onReturn;
 
   @override
   State<CallCaregiverButton> createState() => _CallCaregiverButtonState();
@@ -222,10 +243,12 @@ class _CallCaregiverButtonState extends State<CallCaregiverButton> {
   Future<void> _call() async {
     if (_opening) return;
     _opening = true;
+    widget.onCall?.call();
     try {
       await openCaregiverCalled(context, widget.resident);
     } finally {
       _opening = false;
+      if (mounted) widget.onReturn?.call();
     }
   }
 

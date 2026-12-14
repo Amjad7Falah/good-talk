@@ -1,0 +1,199 @@
+import 'dart:ui';
+
+import '../../l10n/gen/app_localizations.dart';
+import '../models.dart';
+import '../safety/safety_check.dart';
+import '../text_match.dart';
+import 'words.dart';
+import 'words_ar.dart';
+import 'words_he.dart';
+
+typedef _Reply = String Function(String form);
+
+/// Chooses what the companion says, from sentences written in advance (PRD 1).
+/// An AI model can take its place later; the rest of the conversation stays.
+///
+/// Only call [answer] for a sentence that passed the safety check.
+class PreparedReplies {
+  PreparedReplies({required this.resident, required this.topic})
+    : _texts = lookupAppLocalizations(Locale(resident.language.code)),
+      _words = wordsFor(resident.language),
+      _avoid = PhraseList([
+        for (final item in resident.topicsToAvoid) ...[
+          item,
+          // "the sea" on the list also covers "sea".
+          item.replaceFirst(RegExp('^(ה|ال)'), ''),
+        ],
+      ]);
+
+  static ConversationWords wordsFor(ResidentLanguage language) =>
+      switch (language) {
+        ResidentLanguage.hebrew => hebrewWords,
+        ResidentLanguage.arabic => arabicWords,
+      };
+
+  final Resident resident;
+  final Topic topic;
+  final AppLocalizations _texts;
+  final ConversationWords _words;
+  final PhraseList _avoid;
+
+  final _timesUsed = <Object, int>{};
+  String _last = '';
+
+  String get _form => resident.addressForm.name;
+  String get _name => resident.nameToUse;
+
+  /// The first sentence, with one detail from the profile if it may be
+  /// mentioned (CONV-1 to CONV-3).
+  String greeting() {
+    String open() => switch (topic) {
+      Topic.past => _texts.sayOpenPast(_name, _form),
+      Topic.interests => _texts.sayOpenInterests(_name, _form),
+      Topic.listening => _texts.sayOpenListening(_name, _form),
+      Topic.free => _texts.sayOpenFree(_name, _form),
+    };
+    final details = switch (topic) {
+      Topic.past => [
+        (resident.placeOfOrigin, _texts.sayGreetPlace),
+        (resident.occupation, _texts.sayGreetWork),
+      ],
+      Topic.interests => [
+        for (final hobby in resident.hobbies) (hobby, _texts.sayGreetHobby),
+      ],
+      Topic.listening => <(String, String Function(String, String, String))>[],
+      Topic.free => [
+        for (final favorite in resident.favoriteTopics)
+          (favorite, _texts.sayGreetFavorite),
+      ],
+    };
+    for (final (detail, sentence) in details) {
+      if (_mayMention(detail)) {
+        return _last = sentence(_name, detail, _form);
+      }
+    }
+    return _last = open();
+  }
+
+  bool _mayMention(String detail) {
+    if (detail.trim().isEmpty || !isSafeToSay(detail)) return false;
+    return !resident.topicsToAvoid.any((item) => shareAWord(item, detail));
+  }
+
+  bool isFarewell(String sentence) => _words.farewell.isIn(sentence);
+
+  /// Chooses a reply by the words in the sentence and then by topic (CONV-6).
+  String answer(String sentence) {
+    if (_words.sayAgain.isIn(sentence)) return _last;
+    return _last = _choose(sentence)(_form);
+  }
+
+  _Reply _choose(String sentence) {
+    if (_words.areYouAPerson.isIn(sentence)) return _texts.sayProgram;
+    if (_words.yourName.isIn(sentence)) return _texts.sayMyName;
+    // Never an answer that could correct the resident (CONV-10).
+    if (_words.timeOrPlace.isIn(sentence)) return _texts.sayAskStaff;
+    if (_words.howAreYou.isIn(sentence)) return _texts.sayIAmWell;
+    if (_words.yes.isWhole(sentence)) return _texts.sayAfterYes;
+    if (_words.no.isWhole(sentence)) return _texts.sayAfterNo;
+    if (!_avoid.isIn(sentence)) {
+      for (final subject in Subject.values) {
+        if (!_words.subjects[subject]!.isIn(sentence)) continue;
+        final reply = _next(subject, _forSubject(_texts, subject));
+        if (!_avoid.isIn(reply(_form))) return reply;
+      }
+    }
+    if (_words.thanks.isIn(sentence)) return _texts.sayWelcome;
+    return _next(topic, _forTopic(_texts, topic));
+  }
+
+  /// Takes turns between the replies, so the same one doesn't come twice in a
+  /// row.
+  _Reply _next(Object kind, List<_Reply> replies) {
+    final times = _timesUsed[kind] ?? 0;
+    _timesUsed[kind] = times + 1;
+    return replies[times % replies.length];
+  }
+
+  String unclear() => _texts.sayUnclear(_form);
+  String yesOrNo() => _texts.sayYesOrNo(_form);
+  String stillHere(int time) =>
+      time == 1 ? _texts.sayStillHere1(_form) : _texts.sayStillHere2(_form);
+  String imBack() => _last = _texts.sayImBack(_form);
+  String goodbye() => _texts.sayGoodbye(_name, _form);
+  String needRest() => _texts.sayNeedRest(_form);
+  String referral() => _last = _texts.sayReferral(_form);
+  String callingCaregiver() => _texts.sayCallingCaregiver(_form);
+
+  static List<_Reply> _forSubject(AppLocalizations t, Subject subject) =>
+      switch (subject) {
+        Subject.sad => [t.saySad1, t.saySad2],
+        Subject.family => [t.sayFamily1, t.sayFamily2],
+        Subject.childhood => [t.sayChildhood1, t.sayChildhood2],
+        Subject.sea => [t.saySea1, t.saySea2],
+        Subject.garden => [t.sayGarden1, t.sayGarden2],
+        Subject.food => [t.sayFood1, t.sayFood2],
+        Subject.music => [t.sayMusic1, t.sayMusic2],
+        Subject.pastime => [t.sayPastime1, t.sayPastime2],
+        Subject.work => [t.sayWork1, t.sayWork2],
+        Subject.home => [t.sayHome1, t.sayHome2],
+        Subject.weather => [t.sayWeather1, t.sayWeather2],
+        Subject.happy => [t.sayHappy1, t.sayHappy2],
+      };
+
+  static List<_Reply> _forTopic(AppLocalizations t, Topic topic) =>
+      switch (topic) {
+        Topic.past => [t.sayPast1, t.sayPast2, t.sayPast3],
+        Topic.interests => [t.sayInterests1, t.sayInterests2, t.sayInterests3],
+        Topic.listening => [t.sayListening1, t.sayListening2, t.sayListening3],
+        Topic.free => [t.sayFree1, t.sayFree2, t.sayFree3],
+      };
+
+  /// Everything the companion can say in one language and form of address, for
+  /// the tests that check every sentence.
+  static List<String> all(
+    AppLocalizations t,
+    AddressForm form, {
+    String name = 'מרים',
+    String detail = 'חיפה',
+  }) {
+    final f = form.name;
+    return [
+      for (final greet in [
+        t.sayGreetPlace,
+        t.sayGreetWork,
+        t.sayGreetHobby,
+        t.sayGreetFavorite,
+      ])
+        greet(name, detail, f),
+      for (final open in [
+        t.sayOpenPast,
+        t.sayOpenInterests,
+        t.sayOpenListening,
+        t.sayOpenFree,
+        t.sayGoodbye,
+      ])
+        open(name, f),
+      for (final reply in [
+        for (final subject in Subject.values) ..._forSubject(t, subject),
+        for (final topic in Topic.values) ..._forTopic(t, topic),
+        t.sayProgram,
+        t.sayMyName,
+        t.sayIAmWell,
+        t.sayAskStaff,
+        t.sayWelcome,
+        t.sayAfterYes,
+        t.sayAfterNo,
+        t.sayUnclear,
+        t.sayYesOrNo,
+        t.sayStillHere1,
+        t.sayStillHere2,
+        t.sayImBack,
+        t.sayNeedRest,
+        t.sayReferral,
+        t.sayCallingCaregiver,
+      ])
+        reply(f),
+    ];
+  }
+}

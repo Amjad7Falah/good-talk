@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:good_talk/app.dart';
@@ -5,6 +7,7 @@ import 'package:good_talk/core/alert_service.dart';
 import 'package:good_talk/core/app_store.dart';
 import 'package:good_talk/core/models.dart';
 import 'package:good_talk/core/speech.dart';
+import 'package:good_talk/core/speech_in.dart';
 import 'package:good_talk/core/storage.dart';
 import 'package:good_talk/l10n/gen/app_localizations.dart';
 import 'package:good_talk/l10n/gen/app_localizations_ar.dart';
@@ -49,10 +52,45 @@ class RecordedSpeech implements SpeechOut {
   Future<void> stop() async {}
 }
 
+/// Hears what the test says with [hear]. Until then, listening waits.
+class ScriptedListening implements SpeechIn {
+  bool available = true;
+  int timesListened = 0;
+  Completer<Hearing>? _waiting;
+
+  bool get isListening => _waiting != null;
+
+  void hear(String sentence) => end(Hearing(HearingResult.sentence, sentence));
+
+  void end(Hearing hearing) {
+    final waiting = _waiting;
+    _waiting = null;
+    waiting!.complete(hearing);
+  }
+
+  @override
+  Future<bool> prepare() async => available;
+
+  @override
+  Future<Hearing> listen({
+    required ResidentLanguage language,
+    required Duration patience,
+  }) {
+    timesListened++;
+    return (_waiting = Completer()).future;
+  }
+
+  @override
+  Future<void> stop() async {
+    if (isListening) end(const Hearing(HearingResult.silence));
+  }
+}
+
 /// The whole app with made-up data and a clock the test controls.
 class TestApp {
   final storage = MemoryStorage();
   final speech = RecordedSpeech();
+  final listening = ScriptedListening();
   DateTime now = morning;
   late final store = AppStore(storage, clock: () => now);
   late final alerts = AlertService(storage, clock: () => now);
@@ -73,6 +111,7 @@ class TestApp {
         store: store,
         alerts: alerts,
         speechOut: speech,
+        speechIn: listening,
         locale: locale,
       ),
     );
@@ -100,6 +139,13 @@ extension Steps on WidgetTester {
   Future<void> openResident(String fullName) async {
     await tapText(he.startResident);
     await tapText(fullName);
+  }
+
+  /// Says a sentence to the companion and waits for what happens.
+  Future<void> say(TestApp app, String sentence) async {
+    app.listening.hear(sentence);
+    await pump(const Duration(seconds: 1));
+    await pumpAndSettle();
   }
 
   /// Taps "Call a caregiver" and waits for S-3.
