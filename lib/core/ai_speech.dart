@@ -32,7 +32,6 @@ class AiSpeechOut implements SpeechOut {
   Future<void> speak(
     String text, {
     required ResidentLanguage language,
-    required double volume,
     bool urgent = false,
   }) async {
     final call = ++_call;
@@ -48,7 +47,6 @@ class AiSpeechOut implements SpeechOut {
       if (answer?['id'] case final String id) {
         final spoken = await _player.play(
           AiServer.address.resolve('$_path/$id'),
-          volume: volume,
           onStart: () {
             if (call == _call) sounding.value = true;
           },
@@ -58,7 +56,7 @@ class AiSpeechOut implements SpeechOut {
         _server.rest(_path);
       }
     }
-    await _device.speak(text, language: language, volume: volume);
+    await _device.speak(text, language: language);
   }
 
   @override

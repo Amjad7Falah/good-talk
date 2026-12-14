@@ -69,22 +69,26 @@ class RoomPainter extends CustomPainter {
     final fill = Paint();
     final sill = size.height * (1 - _sillDepth);
 
-    // Three arches, as in the old houses of the Galilee, or one when the space
-    // is narrow.
-    final three = size.width > size.height * 1.35;
-    final gap = size.width * 0.022;
-    final middle = three ? size.width * 0.4 : size.width;
-    final side = (size.width - middle - 2 * gap) / 2;
+    // A row of arches, as in the old houses of the Galilee: one when the space is
+    // narrow, and three or five when it is wide. The middle one is the largest.
+    final shape = size.width / size.height;
+    final beside = shape > 2.3 ? 2 : (shape > 1.35 ? 1 : 0);
+    final gap = beside == 0 ? 0.0 : size.width * 0.022;
+    final middle = size.width * const [1.0, 0.4, 0.28][beside];
+    final side = beside == 0 ? 0.0 : (size.width - middle) / 2 / beside - gap;
+    final top = size.height * 0.14;
+    final start = (size.width - middle) / 2;
     final arches = [
-      if (three) Rect.fromLTRB(0, size.height * 0.14, side, sill),
-      Rect.fromLTRB(
-        (size.width - middle) / 2,
-        0,
-        (size.width + middle) / 2,
-        sill,
-      ),
-      if (three)
-        Rect.fromLTRB(size.width - side, size.height * 0.14, size.width, sill),
+      Rect.fromLTRB(start, 0, start + middle, sill),
+      for (var i = 0; i < beside; i++) ...[
+        Rect.fromLTWH(start - (i + 1) * (side + gap), top, side, sill - top),
+        Rect.fromLTWH(
+          start + middle + gap + i * (side + gap),
+          top,
+          side,
+          sill - top,
+        ),
+      ],
     ];
     final thick = (size.shortestSide * 0.032).clamp(6.0, 14.0);
     final glass = Path();
@@ -110,7 +114,7 @@ class RoomPainter extends CustomPainter {
     canvas
       ..save()
       ..clipPath(glass);
-    _view(canvas, Size(size.width, sill));
+    _view(canvas, Size(size.width, sill), wide: beside == 2);
     for (final arch in arches) {
       canvas.drawRect(
         Rect.fromLTWH(
@@ -151,7 +155,7 @@ class RoomPainter extends CustomPainter {
     ..lineTo(arch.right, arch.bottom)
     ..close();
 
-  void _view(Canvas canvas, Size size) {
+  void _view(Canvas canvas, Size size, {required bool wide}) {
     final look = _looks[dayPart]!;
     final fill = Paint();
     final w = size.width;
@@ -185,7 +189,10 @@ class RoomPainter extends CustomPainter {
         canvas.drawCircle(at(x, y), r, fill..color = look.light);
       }
     }
-    final sun = at(look.sun.dx, look.sun.dy);
+    // In the middle of a window, not behind the wall between two.
+    final sun = wide
+        ? at(look.sun.dx < 0.5 ? 0.265 : 0.735, look.sun.dy + 0.04)
+        : at(look.sun.dx, look.sun.dy);
     final disc = Path()
       ..addOval(Rect.fromCircle(center: sun, radius: h * 0.075));
     canvas.drawPath(
@@ -228,9 +235,34 @@ class RoomPainter extends CustomPainter {
         );
       }
 
-      cloud(at(0.14, 0.38), h * 0.05);
-      cloud(at(0.42, 0.17), h * 0.042);
+      if (wide) {
+        cloud(at(0.075, 0.36), h * 0.05);
+        cloud(at(0.41, 0.24), h * 0.042);
+        cloud(at(0.91, 0.34), h * 0.045);
+      } else {
+        cloud(at(0.14, 0.38), h * 0.05);
+        cloud(at(0.42, 0.17), h * 0.042);
+      }
     }
+
+    // A very wide view has the same land twice. Its ends meet behind the
+    // companion.
+    final times = wide ? 2 : 1;
+    for (var i = 0; i < times; i++) {
+      canvas
+        ..save()
+        ..translate(w / times * i, 0);
+      _land(canvas, Size(w / times, h), look);
+      canvas.restore();
+    }
+  }
+
+  void _land(Canvas canvas, Size size, _Look look) {
+    final night = dayPart == DayPart.night;
+    final fill = Paint();
+    final w = size.width;
+    final h = size.height;
+    Offset at(double x, double y) => Offset(w * x, h * y);
 
     // Three rows of hills, each nearer and darker.
     void hills(Color color, List<double> heights) {
@@ -256,8 +288,8 @@ class RoomPainter extends CustomPainter {
       );
     }
 
-    hills(look.far, const [0.56, 0.47, 0.58, 0.50, 0.60, 0.48, 0.54]);
-    hills(look.middle, const [0.72, 0.60, 0.68, 0.74, 0.62, 0.70]);
+    hills(look.far, const [0.56, 0.47, 0.58, 0.50, 0.60, 0.48, 0.56]);
+    hills(look.middle, const [0.72, 0.60, 0.68, 0.74, 0.62, 0.72]);
 
     // A village on the slope.
     for (final (x, y, s, roof) in const [
@@ -265,6 +297,9 @@ class RoomPainter extends CustomPainter {
       (0.125, 0.660, 0.8, false),
       (0.165, 0.655, 1.0, true),
       (0.205, 0.680, 0.9, false),
+      (0.480, 0.715, 0.9, false),
+      (0.525, 0.725, 1.0, true),
+      (0.570, 0.735, 0.8, false),
       (0.830, 0.670, 0.9, false),
       (0.875, 0.675, 1.0, true),
       (0.925, 0.695, 0.8, false),
@@ -296,7 +331,7 @@ class RoomPainter extends CustomPainter {
       );
     }
 
-    hills(look.near, const [0.80, 0.86, 0.78, 0.88, 0.80, 0.76]);
+    hills(look.near, const [0.80, 0.86, 0.78, 0.88, 0.78, 0.80]);
 
     void cypress(double x, double y, double s) => canvas.drawPath(
       Path()
@@ -338,10 +373,14 @@ class RoomPainter extends CustomPainter {
 
     cypress(0.035, 0.87, 1.0);
     cypress(0.255, 0.85, 0.8);
+    cypress(0.42, 0.84, 0.9);
+    cypress(0.65, 0.89, 1.0);
     cypress(0.785, 0.85, 0.95);
     cypress(0.965, 0.83, 1.1);
     olive(0.10, 0.92, 1.0);
     olive(0.19, 0.97, 1.25);
+    olive(0.48, 0.92, 1.0);
+    olive(0.57, 0.96, 1.2);
     olive(0.87, 0.93, 1.2);
   }
 

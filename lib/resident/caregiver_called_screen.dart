@@ -92,7 +92,6 @@ class _CaregiverCalledScreenState extends State<CaregiverCalledScreen> {
       scope.speechOut.speak(
         message,
         language: widget.resident.language,
-        volume: scope.store.volume,
         urgent: true,
       );
     });

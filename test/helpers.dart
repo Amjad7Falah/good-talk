@@ -24,6 +24,10 @@ const miriam = 'sample-miriam';
 const samira = 'sample-samira';
 const yosef = 'sample-yosef';
 
+/// What the companion says when Miriam's home screen opens.
+String miriamsWelcome([String? greeting]) =>
+    he.sayGreetHome(greeting ?? he.greetingMorning('מרים'), 'feminine');
+
 /// Keeps data in memory and can be told to fail.
 class MemoryStorage implements KeyValueStorage {
   final values = <String, String>{};
@@ -40,7 +44,10 @@ class MemoryStorage implements KeyValueStorage {
 }
 
 class RecordedSpeech implements SpeechOut {
-  final spoken = <(String, ResidentLanguage, double)>[];
+  final spoken = <(String, ResidentLanguage)>[];
+
+  /// While this is set, speaking takes until it completes.
+  Completer<void>? waiting;
 
   @override
   final ValueNotifier<bool> sounding = ValueNotifier(false);
@@ -49,9 +56,11 @@ class RecordedSpeech implements SpeechOut {
   Future<void> speak(
     String text, {
     required ResidentLanguage language,
-    required double volume,
     bool urgent = false,
-  }) async => spoken.add((text, language, volume));
+  }) async {
+    spoken.add((text, language));
+    await waiting?.future;
+  }
 
   @override
   Future<void> stop() async {}
@@ -82,6 +91,8 @@ class ScriptedListening implements SpeechIn {
     required Duration patience,
   }) {
     timesListened++;
+    // Two screens must never listen at the same time.
+    expect(isListening, isFalse, reason: 'already listening');
     return (_waiting = Completer()).future;
   }
 

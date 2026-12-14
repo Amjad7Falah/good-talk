@@ -1,21 +1,24 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
 
 import '../core/app_scope.dart';
+import '../core/conversation/prepared_replies.dart';
+import '../core/conversation/welcome_controller.dart';
 import '../core/israel_time.dart';
 import '../core/models.dart';
 import '../core/theme.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'balanced_text.dart';
+import 'caregiver_called_screen.dart';
 import 'companion.dart';
+import 'companion_and_state.dart';
 import 'conversation_screen.dart';
+import 'fitting_text.dart';
 import 'resident_widgets.dart';
 import 'room.dart';
 import 'topic_drawing.dart';
 
 /// S-1: the screen a resident always comes back to (PRD 5).
-class ResidentHomeScreen extends StatelessWidget {
+class ResidentHomeScreen extends StatefulWidget {
   const ResidentHomeScreen({super.key, required this.residentId});
 
   static const route = '/resident-home';
@@ -28,152 +31,153 @@ class ResidentHomeScreen extends StatelessWidget {
   final String residentId;
 
   @override
+  State<ResidentHomeScreen> createState() => _ResidentHomeScreenState();
+}
+
+class _ResidentHomeScreenState extends State<ResidentHomeScreen> {
+  WelcomeController? _welcome;
+  bool _opening = false;
+
+  /// The companion speaks once, when the screen opens. Coming back from a
+  /// conversation or a call doesn't create the screen again (HOME-13).
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final scope = AppScope.read(context);
+    final resident = scope.store.residentById(widget.residentId);
+    if (_welcome != null || resident == null) return;
+    _welcome = WelcomeController(
+      resident: resident,
+      store: scope.store,
+      alerts: scope.alerts,
+      speechIn: scope.speechIn,
+      speechOut: scope.speechOut,
+      showCall: (call) {
+        if (mounted) openCaregiverCalled(context, resident, call: call);
+      },
+      openTopic: _open,
+    )..start();
+  }
+
+  @override
+  void dispose() {
+    _welcome
+      ?..close()
+      ..dispose();
+    super.dispose();
+  }
+
+  /// Opens one conversation, however many times a topic is tapped, and whether
+  /// it was tapped or said (HOME-4, HOME-14).
+  Future<void> _open(Topic topic, [String? sentence]) async {
+    final resident = AppScope.read(context).store
+        .residentById(widget.residentId);
+    if (_opening || !mounted || resident == null) return;
+    _opening = true;
+    _welcome!.stop();
+    final welcomed = _welcome!.takeOver(sentence);
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ConversationScreen(
+          resident: resident,
+          topic: topic,
+          welcomed: welcomed,
+        ),
+      ),
+    );
+    _opening = false;
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final store = AppScope.of(context).store;
-    final resident = store.residentById(residentId);
+    final scope = AppScope.of(context);
+    final store = scope.store;
+    final resident = store.residentById(widget.residentId);
     if (resident == null) return const Scaffold();
-    return ResidentLanguageScope(
-      language: resident.language,
-      builder: (context) => ResidentFrame(
-        resident: resident,
-        child: LayoutBuilder(
-          builder: (context, size) {
-            final choices = resident.hasValidConsent
-                ? _Topics(resident: resident)
-                : const _NotReady();
-            final room = Room(
-              companionShare: 0.8,
-              dayPart: IsraelTime.dayPart(store.now()),
-              companion: Companion(
-                mood: resident.hasValidConsent
-                    ? CompanionMood.idle
-                    : CompanionMood.asleep,
-              ),
-            );
-            // Wide screens: the companion and greeting beside the topics.
-            if (size.maxWidth > size.maxHeight * 1.5) {
-              return Row(
+    final welcome = _welcome!;
+    final ready = resident.hasValidConsent;
+    final dayPart = IsraelTime.dayPart(store.now());
+    return PopScope(
+      // Quiet at once, before the screen has finished sliding away.
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) welcome.close();
+      },
+      child: ResidentLanguageScope(
+        language: resident.language,
+        builder: (context) => ResidentFrame(
+          resident: resident,
+          onCall: welcome.stop,
+          child: LayoutBuilder(
+            builder: (context, size) {
+              final texts = AppLocalizations.of(context);
+              // The companion stands in the middle, above everything that can be
+              // pressed, in the same place as in a conversation.
+              final wide = size.maxWidth > size.maxHeight * 1.5;
+              final phone = MediaQuery.sizeOf(context).shortestSide < 600;
+              return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 24,
+                spacing: 14,
                 children: [
                   SizedBox(
-                    width: 300,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      spacing: 22,
-                      children: [
-                        Expanded(child: room),
-                        _Greeting(
-                          resident: resident,
-                          now: store.now(),
-                          textAlign: TextAlign.center,
+                    height:
+                        size.maxHeight * (wide ? 0.46 : (phone ? 0.4 : 0.44)),
+                    child: ready
+                        ? ListenableBuilder(
+                            listenable: welcome,
+                            builder: (context, _) => CompanionAndState(
+                              phase: welcome.phase,
+                              sounding: scope.speechOut.sounding,
+                              dayPart: dayPart,
+                              onWake: welcome.start,
+                              wakeWords: texts.touchToTalk(
+                                resident.addressForm.name,
+                              ),
+                            ),
+                          )
+                        : Room(
+                            dayPart: dayPart,
+                            companion: const Companion(
+                              mood: CompanionMood.asleep,
+                            ),
+                          ),
+                  ),
+                  // Always the same size, so the buttons never move.
+                  SizedBox(
+                    height: wide ? 92 : (phone ? 96 : 128),
+                    child: ListenableBuilder(
+                      listenable: welcome,
+                      builder: (context, _) => Semantics(
+                        liveRegion: true,
+                        child: FittingText(
+                          welcome.text.isNotEmpty
+                              ? welcome.text
+                              : PreparedReplies.greetingFor(
+                                  texts,
+                                  dayPart,
+                                  resident.nameToUse,
+                                ),
+                          largest: 50,
                         ),
-                      ],
+                      ),
                     ),
                   ),
-                  Expanded(child: choices),
+                  Expanded(
+                    child: ready ? _Topics(open: _open) : const _NotReady(),
+                  ),
                 ],
               );
-            }
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 26,
-              children: [
-                SizedBox(
-                  height: size.maxHeight * 0.26,
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: 24,
-                    children: [
-                      SizedBox(
-                        width: min(
-                          size.maxHeight * 0.26 * 1.16,
-                          size.maxWidth * 0.48,
-                        ),
-                        child: room,
-                      ),
-                      Expanded(
-                        child: Align(
-                          alignment: AlignmentDirectional.centerStart,
-                          child: _Greeting(
-                            resident: resident,
-                            now: store.now(),
-                            textAlign: TextAlign.start,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Expanded(child: choices),
-              ],
-            );
-          },
+            },
+          ),
         ),
       ),
     );
   }
 }
 
-class _Greeting extends StatelessWidget {
-  const _Greeting({
-    required this.resident,
-    required this.now,
-    required this.textAlign,
-  });
+class _Topics extends StatelessWidget {
+  const _Topics({required this.open});
 
-  final Resident resident;
-  final DateTime now;
-  final TextAlign textAlign;
-
-  @override
-  Widget build(BuildContext context) {
-    final texts = AppLocalizations.of(context);
-    final name = resident.nameToUse;
-    return Text(
-      switch (IsraelTime.dayPart(now)) {
-        DayPart.morning => texts.greetingMorning(name),
-        DayPart.afternoon => texts.greetingAfternoon(name),
-        DayPart.evening => texts.greetingEvening(name),
-        DayPart.night => texts.greetingNight(name),
-      },
-      textAlign: textAlign,
-      maxLines: 2,
-      overflow: TextOverflow.ellipsis,
-      style: const TextStyle(
-        fontSize: 46,
-        height: 1.15,
-        fontWeight: FontWeight.w700,
-        color: AppColors.ink,
-      ),
-    );
-  }
-}
-
-class _Topics extends StatefulWidget {
-  const _Topics({required this.resident});
-
-  final Resident resident;
-
-  @override
-  State<_Topics> createState() => _TopicsState();
-}
-
-class _TopicsState extends State<_Topics> {
-  bool _opening = false;
-
-  /// Opens one conversation, however many times a topic is tapped (HOME-4).
-  Future<void> _open(Topic topic) async {
-    if (_opening) return;
-    _opening = true;
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) =>
-            ConversationScreen(resident: widget.resident, topic: topic),
-      ),
-    );
-    _opening = false;
-  }
+  final void Function(Topic topic) open;
 
   @override
   Widget build(BuildContext context) {
@@ -190,7 +194,7 @@ class _TopicsState extends State<_Topics> {
           drawing: TopicDrawing(topic),
           label: label,
           background: color,
-          onTap: () => _open(topic),
+          onTap: () => open(topic),
         ),
       );
     }
@@ -205,9 +209,7 @@ class _TopicsState extends State<_Topics> {
 
     return LayoutBuilder(
       builder: (context, size) {
-        final twoRows =
-            size.maxHeight >= residentButtonHeightOf(context) * 2 + 14 ||
-            size.maxWidth < size.maxHeight * 2;
+        final twoRows = size.maxWidth < size.maxHeight * 2.4;
         return Column(
           spacing: 14,
           children: twoRows

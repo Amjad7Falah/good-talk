@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:good_talk/core/models.dart';
 import 'package:good_talk/core/theme.dart';
 import 'package:good_talk/resident/caregiver_called_screen.dart';
+import 'package:good_talk/resident/companion.dart';
 import 'package:good_talk/resident/resident_home_screen.dart';
 import 'package:good_talk/resident/resident_widgets.dart';
 
@@ -14,7 +14,7 @@ void main() {
   ) async {
     await TestApp().start(tester);
     await tester.openResident('מרים לוי');
-    expect(find.text(he.greetingMorning('מרים')), findsOneWidget);
+    expect(find.text(miriamsWelcome()), findsOneWidget);
   });
 
   testWidgets('HOME-US-5: Samira sees everything in Arabic, right to left', (
@@ -22,7 +22,10 @@ void main() {
   ) async {
     await TestApp().start(tester);
     await tester.openResident('سميرة خوري');
-    expect(find.text(ar.greetingMorning('سميرة')), findsOneWidget);
+    expect(
+      find.text(ar.sayGreetHome(ar.greetingMorning('سميرة'), 'feminine')),
+      findsOneWidget,
+    );
     expect(find.text(ar.topicPast), findsOneWidget);
     expect(find.text(ar.callCaregiver), findsOneWidget);
     expect(find.text(he.callCaregiver), findsNothing);
@@ -46,22 +49,6 @@ void main() {
     },
   );
 
-  testWidgets('HOME-US-4: Volume + raises the step and the next sentence', (
-    tester,
-  ) async {
-    final app = TestApp();
-    await app.start(tester);
-    await tester.openResident('מרים לוי');
-    await tester.tapText(he.volumeUp);
-    expect(find.bySemanticsLabel(he.volumeLevel(5)), findsOneWidget);
-    await tester.callCaregiver(he);
-    expect(app.speech.spoken.single, (
-      he.alertSentResident,
-      ResidentLanguage.hebrew,
-      1.0,
-    ));
-  });
-
   // NFR-7: 7 actions at most, large buttons and text, no scrolling, on every
   // tablet size in both directions. An overflow also fails these tests.
   for (final size in const [
@@ -79,7 +66,17 @@ void main() {
         await TestApp().start(tester, size: size);
         await tester.openResident(name);
         final buttons = find.byType(ResidentButton);
-        expect(buttons, findsNWidgets(7));
+        expect(buttons, findsNWidgets(5));
+        // The companion is in the middle, above every button.
+        final companion = tester.getRect(find.byType(Companion));
+        expect(companion.center.dx, closeTo(size.width / 2, 1));
+        for (final button in buttons.evaluate()) {
+          final box = button.renderObject! as RenderBox;
+          expect(
+            box.localToGlobal(Offset.zero).dy,
+            greaterThan(companion.bottom),
+          );
+        }
         expect(find.byType(Scrollable), findsNothing);
         for (final button in buttons.evaluate()) {
           expect(
@@ -142,6 +139,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(he.alertSentResident), findsOneWidget);
     expect(app.speech.spoken.map((sentence) => sentence.$1), [
+      miriamsWelcome(),
       he.alertPendingResident('feminine'),
       he.alertSentResident,
     ]);

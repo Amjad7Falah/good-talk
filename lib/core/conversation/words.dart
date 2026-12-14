@@ -1,3 +1,4 @@
+import '../models.dart';
 import '../text_match.dart';
 
 /// What a resident may talk about, from the most to the least important. The
@@ -31,7 +32,9 @@ class ConversationWords {
     required List<String> thanks,
     required List<String> yes,
     required List<String> no,
+    required List<String> refusal,
     required Map<Subject, List<String>> subjects,
+    required Map<Topic, TopicWords> topics,
   }) : farewell = PhraseList(farewell),
        areYouAPerson = PhraseList(areYouAPerson),
        yourName = PhraseList(yourName),
@@ -42,6 +45,14 @@ class ConversationWords {
        thanks = PhraseList(thanks),
        yes = PhraseList(yes),
        no = PhraseList(no),
+       refusal = PhraseList(refusal),
+       topics = {
+         for (final MapEntry(:key, :value) in topics.entries)
+           key: (
+             anywhere: PhraseList(value.anywhere),
+             alone: PhraseList(value.alone),
+           ),
+       },
        subjects = {
          for (final MapEntry(:key, :value) in subjects.entries)
            key: PhraseList(value),
@@ -59,5 +70,13 @@ class ConversationWords {
   /// Count only when they are the whole sentence.
   final PhraseList yes;
   final PhraseList no;
+
+  /// Turns the choice of a topic around, as in "not about the past".
+  final PhraseList refusal;
   final Map<Subject, PhraseList> subjects;
+  final Map<Topic, ({PhraseList anywhere, PhraseList alone})> topics;
 }
+
+/// What a resident may say to choose a topic on the home screen (HOME-14). The
+/// words in `alone` mean a topic only when they are the whole sentence.
+typedef TopicWords = ({List<String> anywhere, List<String> alone});

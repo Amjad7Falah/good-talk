@@ -11,7 +11,7 @@
 | Course | Developing Smart Mobile Apps with AI, Kinneret College, 2026-27 |
 | Lecturer | Khalid Zoabi |
 | Sprint | Sprint 01, due 15.12.2026 |
-| Version | 1.3, 14.12.2026 |
+| Version | 1.5, 15.12.2026 |
 | Status | Built in Sprint 01 |
 | Main PRD items | FR-6, FR-8 to FR-13, FR-20, FR-21; US-1, US-2, US-9; screen S-2 |
 
@@ -38,7 +38,7 @@ replies prepared in advance and the voice of the device, so a conversation never
 
 | User | Needs | Can | Cannot |
 | --- | --- | --- | --- |
-| Resident | Slow, clear, warm speech and large text | Talk, say goodbye, call a caregiver, change the volume | Type, change settings |
+| Resident | Slow, clear, warm speech and large text | Talk, say goodbye, call a caregiver | Type, change settings |
 | Staff, coordinator | To know when a resident last talked | See the conversation's time on the staff board | Hear or read the conversation |
 
 ## 5. Existing solutions and differentiation
@@ -88,7 +88,7 @@ mid-conversation, adjustable speaking pace, summaries, and conversations in Russ
 
 | ID | Requirement | Main PRD | Priority |
 | --- | --- | --- | --- |
-| CONV-1 | Tapping a topic opens this screen, and the companion speaks first, using the preferred name. | FR-6, FR-8 | Must |
+| CONV-1 | Tapping or saying a topic (feature 5) opens this screen, and the companion speaks first, using the preferred name. If it has just greeted the resident on the home screen, it goes straight to the topic without a second hello. | FR-6, FR-8 | Must |
 | CONV-2 | The greeting uses one profile detail: place of origin or occupation for Journey to the past, a hobby for Topics of interest, a favorite topic for Free chat. Listening ear asks how the resident feels and uses no detail. | FR-8 | Must |
 | CONV-3 | If the detail is missing, matches a topic to avoid or is blocked by the output filter (feature 2), the companion asks an open question instead. | FR-8 | Must |
 | CONV-4 | When the companion finishes speaking, the app starts listening by itself. No button is needed. | FR-9 | Must |
@@ -113,7 +113,7 @@ mid-conversation, adjustable speaking pace, summaries, and conversations in Russ
 
 | ID | User story | Acceptance criterion |
 | --- | --- | --- |
-| CONV-US-1 | As a resident, I want to start talking with one tap. | Given Miriam's home screen, when "Journey to the past" is tapped, then within 3 seconds the companion says her preferred name and mentions Haifa. |
+| CONV-US-1 | As a resident, I want to start talking with one tap. | Given Miriam's home screen, when "Journey to the past" is tapped, then within 3 seconds the companion mentions Haifa, without a second hello if it has just greeted her by name on the home screen. |
 | CONV-US-2 | As a resident, I want a patient answer when I ask again. | Given "What's your name?" was asked twice, when it is asked a third time, then the reply gives the name and has no phrase like "you already asked" or "as I said". |
 | CONV-US-3 | As a resident, I want the companion to respond to what I say. | Given a conversation about the past, when the resident says "I loved the sea", then the reply is about the sea. |
 | CONV-US-4 | As a resident who stopped talking, I want the conversation to end gently. | Given an open conversation, when two prompts in a row get no answer, then the companion says goodbye and the home screen appears. (CONV-13, Should) |
@@ -122,9 +122,9 @@ mid-conversation, adjustable speaking pace, summaries, and conversations in Russ
 
 **Main scenario**
 
-1. Miriam taps "Journey to the past".
-2. The companion says: "Hello Miriam, I hear you're from Haifa. What did you love
-   there?"
+1. The companion has just greeted Miriam on the home screen. She says or taps "Journey to the
+   past".
+2. The companion says: "I hear you're from Haifa. What did you love there?"
 3. Miriam says: "I loved the sea."
 4. The safety check returns OK.
 5. The companion says: "The sea sounds lovely. What did you like doing there?"
@@ -152,7 +152,7 @@ The lines are shown here in English. The app uses Hebrew and Arabic.
 
 ![S-2 wireframe](img/s2-conversation.png)
 
-**S-2 Conversation.** Four actions: Goodbye, Call a caregiver, Volume − and Volume +.
+**S-2 Conversation.** Two actions: Goodbye and Call a caregiver.
 
 - The companion is a small robot that looks like an old table radio, so it is clearly a machine.
   Its pose and one word show whether it is listening, thinking or speaking. Its mouth moves only

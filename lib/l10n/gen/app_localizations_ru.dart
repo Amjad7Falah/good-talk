@@ -83,17 +83,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get callCaregiver => 'Позвать на помощь';
 
   @override
-  String get volumeUp => 'Громче';
-
-  @override
-  String get volumeDown => 'Тише';
-
-  @override
-  String volumeLevel(int step) {
-    return 'Громкость $step из 5';
-  }
-
-  @override
   String get companionNotReady =>
       'Беседы пока не готовы. Можно попросить помощи у персонала.';
 
@@ -424,6 +413,61 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String sayOpenFree(String name, String form) {
     return 'Здравствуйте, $name, мне приятно говорить с вами. О чём вы хотите поговорить?';
+  }
+
+  @override
+  String sayGreetHome(String greeting, String form) {
+    return '$greeting, мне приятно говорить с вами. О чём вы хотите поговорить сегодня?';
+  }
+
+  @override
+  String sayChooseTopic(String form) {
+    return 'Приятно вас слышать. Поговорим о прошлом, о том, что вы любите, или просто поболтаем?';
+  }
+
+  @override
+  String sayTopicPlace(String detail, String form) {
+    return 'Я знаю, что ваш родной край: $detail. Что вы там любили?';
+  }
+
+  @override
+  String sayTopicWork(String detail, String form) {
+    return 'Я знаю о вашей профессии: $detail. Что вам в ней нравилось?';
+  }
+
+  @override
+  String sayTopicHobby(String detail, String form) {
+    return 'Я знаю о вашем увлечении: $detail. Что в нём самое приятное?';
+  }
+
+  @override
+  String sayTopicFavorite(String detail, String form) {
+    return 'Я знаю, что вам приятна тема: $detail. Что вы хотите рассказать?';
+  }
+
+  @override
+  String sayTopicPast(String form) {
+    return 'Мне приятно послушать о прошлых днях. Каким хорошим воспоминанием вы хотите поделиться?';
+  }
+
+  @override
+  String sayTopicInterests(String form) {
+    return 'Мне приятно узнать, что вы любите. Чем вам нравится заниматься?';
+  }
+
+  @override
+  String sayTopicListening(String form) {
+    return 'Я здесь ради вас. Как вы себя чувствуете сегодня?';
+  }
+
+  @override
+  String sayTopicFree(String form) {
+    return 'Я здесь ради вас. Что вы хотите мне рассказать?';
+  }
+
+  @override
+  String touchToTalk(String form) {
+    return 'Коснитесь меня, и поговорим';
   }
 
   @override

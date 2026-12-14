@@ -83,17 +83,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String get callCaregiver => 'קריאה למטפל';
 
   @override
-  String get volumeUp => 'הגברה';
-
-  @override
-  String get volumeDown => 'הנמכה';
-
-  @override
-  String volumeLevel(int step) {
-    return 'עוצמה $step מתוך 5';
-  }
-
-  @override
   String get companionNotReady =>
       'השיחות עדיין לא מוכנות. אפשר לבקש עזרה ממטפל.';
 
@@ -443,6 +432,97 @@ class AppLocalizationsHe extends AppLocalizations {
       'other': 'תרצה',
     });
     return 'שלום $name, נעים לי לדבר איתך. על מה $_temp0 לדבר?';
+  }
+
+  @override
+  String sayGreetHome(String greeting, String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'תרצי',
+      'other': 'תרצה',
+    });
+    return '$greeting, נעים לי לדבר איתך. על מה $_temp0 לדבר היום?';
+  }
+
+  @override
+  String sayChooseTopic(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'עלייך',
+      'other': 'עליך',
+    });
+    return 'נעים לי לשמוע אותך. נדבר על העבר, על דברים שאהובים $_temp0, או סתם נפטפט?';
+  }
+
+  @override
+  String sayTopicPlace(String detail, String form) {
+    return 'שמעתי שהגעת מ$detail. מה אהבת שם?';
+  }
+
+  @override
+  String sayTopicWork(String detail, String form) {
+    return 'שמעתי על העבודה שלך בתור $detail. מה אהבת בה?';
+  }
+
+  @override
+  String sayTopicHobby(String detail, String form) {
+    return 'שמעתי על התחביב שלך, $detail. מה הכי נעים בו?';
+  }
+
+  @override
+  String sayTopicFavorite(String detail, String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'תרצי',
+      'other': 'תרצה',
+    });
+    return 'שמעתי שנעים לך לדבר על $detail. מה $_temp0 לספר לי?';
+  }
+
+  @override
+  String sayTopicPast(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'תרצי',
+      'other': 'תרצה',
+    });
+    return 'נעים לי לשמוע על ימים שעברו. איזה זיכרון יפה $_temp0 לספר לי?';
+  }
+
+  @override
+  String sayTopicInterests(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'עלייך',
+      'other': 'עליך',
+    });
+    String _temp1 = intl.Intl.selectLogic(form, {
+      'feminine': 'את אוהבת',
+      'other': 'אתה אוהב',
+    });
+    return 'נעים לי לשמוע מה אהוב $_temp0. מה $_temp1 לעשות?';
+  }
+
+  @override
+  String sayTopicListening(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'את מרגישה',
+      'other': 'אתה מרגיש',
+    });
+    return 'אני כאן בשבילך. איך $_temp0 היום?';
+  }
+
+  @override
+  String sayTopicFree(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'תרצי',
+      'other': 'תרצה',
+    });
+    return 'אני כאן בשבילך. מה $_temp0 לספר לי?';
+  }
+
+  @override
+  String touchToTalk(String form) {
+    String _temp0 = intl.Intl.selectLogic(form, {
+      'feminine': 'געי בי ונדבר',
+      'other': 'גע בי ונדבר',
+    });
+    return '$_temp0';
   }
 
   @override

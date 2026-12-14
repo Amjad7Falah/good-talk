@@ -23,7 +23,7 @@ Future<void> main() async {
   // prepared replies and their own voice until there is a real backend.
   final player = createSoundPlayer();
   final server = player == null ? null : AiServer();
-  final device = DeviceSpeechOut();
+  final device = DeviceSpeechOut()..prepare();
   runApp(
     GoodTalkApp(
       store: store,

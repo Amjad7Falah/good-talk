@@ -67,7 +67,6 @@ void main() {
   test('PROF-US-6: everything is unchanged after a restart', () async {
     await store.saveResident(edited(miriam, {'preferredName': 'מירי'}));
     await store.startConversation(miriam, Topic.interests);
-    await store.changeVolume(-2);
     final restarted = AppStore(storage);
     await restarted.load();
     expect(
@@ -75,7 +74,6 @@ void main() {
       [for (final resident in store.residents) resident.toJson()],
     );
     expect(restarted.conversations.single.topic, Topic.interests);
-    expect(restarted.volumeStep, 2);
   });
 
   test('PROF-2: a profile that breaks the rules is not saved', () async {
@@ -118,21 +116,6 @@ void main() {
     expect(edited(miriam, {'preferredName': ''}).nameToUse, 'מרים');
     expect(edited(miriam, {'preferredName': 'מירי'}).nameToUse, 'מירי');
   });
-
-  test(
-    'HOME-6, HOME-7: volume has 5 steps, starts at 4 and is never silent',
-    () async {
-      expect(store.volumeStep, 4);
-      await store.changeVolume(1);
-      await store.changeVolume(1);
-      expect(store.volumeStep, 5);
-      for (var i = 0; i < 9; i++) {
-        await store.changeVolume(-1);
-      }
-      expect(store.volumeStep, 1);
-      expect(store.volume, greaterThan(0));
-    },
-  );
 
   test('HOME-1: the part of the day follows Israel time', () {
     // Winter is UTC+2 and summer is UTC+3.

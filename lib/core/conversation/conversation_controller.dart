@@ -12,6 +12,10 @@ import 'prepared_replies.dart';
 import 'reply_check.dart';
 import 'reply_source.dart';
 
+/// What was already said on the home screen: the companion's last words, and the
+/// sentence the resident answered with, if it still needs a reply.
+typedef Welcomed = ({String lastWords, String? sentence});
+
 enum ConversationPhase { starting, speaking, listening, thinking, noMicrophone }
 
 /// Runs one conversation: speak, listen, check, answer (PRD 1).
@@ -33,6 +37,7 @@ class ConversationController extends ChangeNotifier {
     required this.showCall,
     required this.leave,
     this.replySource,
+    this.welcomed,
     this.safety = const WordListSafetyCheck(),
   }) : _replies = PreparedReplies(resident: resident, topic: topic);
 
@@ -49,6 +54,9 @@ class ConversationController extends ChangeNotifier {
   final SpeechOut speechOut;
   final ReplySource? replySource;
   final SafetyCheck safety;
+
+  /// Null when this conversation should begin with a hello (HOME-15).
+  final Welcomed? welcomed;
 
   /// Opens S-3 for a call that was already made, and calls [resume] when the
   /// resident comes back from it.
@@ -84,6 +92,10 @@ class ConversationController extends ChangeNotifier {
 
   Future<void> start() async {
     final turn = ++_turn;
+    if (welcomed case final welcomed?) {
+      _text = _replies.remember(welcomed.lastWords);
+      _remember(byResident: false, text: welcomed.lastWords);
+    }
     final canListen = await speechIn.prepare();
     if (turn != _turn) return;
     if (!canListen) return _noMicrophone();
@@ -101,7 +113,13 @@ class ConversationController extends ChangeNotifier {
     // The screen was closed while saving.
     if (_closed) return _end(EndReason.goodbye);
     if (turn != _turn) return;
-    final greeting = _replies.greeting();
+    // Said on the home screen, and answered here like any other sentence.
+    if (welcomed?.sentence case final sentence?) {
+      final reply = await _respondTo(sentence);
+      if (reply != null && turn == _turn) await _talk(reply);
+      return;
+    }
+    final greeting = _replies.greeting(hello: welcomed == null);
     _remember(byResident: false, text: greeting);
     await _talk(greeting);
   }
@@ -241,12 +259,7 @@ class ConversationController extends ChangeNotifier {
     final safe = isSafeToSay(reply) ? reply : _replies.referral();
     _text = safe;
     _show(ConversationPhase.speaking);
-    await speechOut.speak(
-      safe,
-      language: resident.language,
-      volume: store.volume,
-      urgent: urgent,
-    );
+    await speechOut.speak(safe, language: resident.language, urgent: urgent);
   }
 
   Future<void> _noMicrophone() async {

@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import '../../l10n/gen/app_localizations.dart';
+import '../israel_time.dart';
 import '../models.dart';
 import '../safety/safety_check.dart';
 import '../text_match.dart';
@@ -48,35 +49,116 @@ class PreparedReplies {
   String get _name => resident.nameToUse;
 
   /// The first sentence, with one detail from the profile if it may be
-  /// mentioned (CONV-1 to CONV-3).
-  String greeting() {
+  /// mentioned (CONV-1 to CONV-3). Without [hello] it goes straight to the
+  /// topic, because the home screen has just greeted the resident (HOME-15).
+  String greeting({bool hello = true}) {
     String open() => switch (topic) {
-      Topic.past => _texts.sayOpenPast(_name, _form),
-      Topic.interests => _texts.sayOpenInterests(_name, _form),
-      Topic.listening => _texts.sayOpenListening(_name, _form),
-      Topic.free => _texts.sayOpenFree(_name, _form),
+      Topic.past =>
+        hello ? _texts.sayOpenPast(_name, _form) : _texts.sayTopicPast(_form),
+      Topic.interests =>
+        hello
+            ? _texts.sayOpenInterests(_name, _form)
+            : _texts.sayTopicInterests(_form),
+      Topic.listening =>
+        hello
+            ? _texts.sayOpenListening(_name, _form)
+            : _texts.sayTopicListening(_form),
+      Topic.free =>
+        hello ? _texts.sayOpenFree(_name, _form) : _texts.sayTopicFree(_form),
     };
     final details = switch (topic) {
       Topic.past => [
-        (resident.placeOfOrigin, _texts.sayGreetPlace),
-        (resident.occupation, _texts.sayGreetWork),
+        (resident.placeOfOrigin, _texts.sayGreetPlace, _texts.sayTopicPlace),
+        (resident.occupation, _texts.sayGreetWork, _texts.sayTopicWork),
       ],
       Topic.interests => [
-        for (final hobby in resident.hobbies) (hobby, _texts.sayGreetHobby),
+        for (final hobby in resident.hobbies)
+          (hobby, _texts.sayGreetHobby, _texts.sayTopicHobby),
       ],
-      Topic.listening => <(String, String Function(String, String, String))>[],
+      Topic.listening =>
+        <
+          (
+            String,
+            String Function(String, String, String),
+            String Function(String, String),
+          )
+        >[],
       Topic.free => [
         for (final favorite in resident.favoriteTopics)
-          (favorite, _texts.sayGreetFavorite),
+          (favorite, _texts.sayGreetFavorite, _texts.sayTopicFavorite),
       ],
     };
-    for (final (detail, sentence) in details) {
+    for (final (detail, withHello, withoutHello) in details) {
       if (_mayMention(detail)) {
-        return _last = sentence(_name, detail, _form);
+        return _last = hello
+            ? withHello(_name, detail, _form)
+            : withoutHello(detail, _form);
       }
     }
     return _last = open();
   }
+
+  /// What the companion says when the home screen opens (HOME-13). Always the
+  /// same words at the same time of day, so the AI server can use its sound
+  /// again.
+  String welcome(DayPart dayPart) =>
+      _last = _texts.sayGreetHome(greetingFor(_texts, dayPart, _name), _form);
+
+  static String greetingFor(
+    AppLocalizations texts,
+    DayPart dayPart,
+    String name,
+  ) => switch (dayPart) {
+    DayPart.morning => texts.greetingMorning(name),
+    DayPart.afternoon => texts.greetingAfternoon(name),
+    DayPart.evening => texts.greetingEvening(name),
+    DayPart.night => texts.greetingNight(name),
+  };
+
+  String chooseTopic() => _last = _texts.sayChooseTopic(_form);
+  String afterNo() => _last = _texts.sayAfterNo(_form);
+
+  /// The topic that the sentence asks for, or null when it names none, several,
+  /// or one that the resident doesn't want (HOME-14).
+  Topic? topicIn(String sentence) {
+    final words = _words.topics.entries;
+    final alone = words.where((words) => words.value.alone.isWhole(sentence));
+    if (alone.isNotEmpty) return alone.first.key;
+    if (_words.refusal.isIn(sentence)) return null;
+    final found = words.where((words) => words.value.anywhere.isIn(sentence));
+    return found.length == 1 ? found.single.key : null;
+  }
+
+  bool isRefusal(String sentence) => _words.no.isWhole(sentence);
+
+  /// An answer such as "yes", "hello" or "fine, thank you", after which there
+  /// is still nothing to talk about.
+  bool isSmallTalk(String sentence) {
+    if (_words.yes.isWhole(sentence)) return true;
+    if (wordsOf(sentence).length > 4 ||
+        _words.subjects[Subject.sad]!.isIn(sentence)) {
+      return false;
+    }
+    return _words.hello.isIn(sentence) ||
+        _words.thanks.isIn(sentence) ||
+        _words.howAreYou.isIn(sentence) ||
+        (_words.subjects[Subject.happy]!.isIn(sentence) &&
+            !_words.refusal.isIn(sentence) &&
+            !_negative.isIn(sentence));
+  }
+
+  /// "Not good" has the word "good" in it.
+  static final _negative = PhraseList([
+    '=לא',
+    '=מش',
+    '=مش',
+    '=ليس',
+    '=ليست',
+    '=لست',
+    '=لا',
+    '=ما',
+    '=مو',
+  ]);
 
   bool _mayMention(String detail) {
     if (detail.trim().isEmpty || !isSafeToSay(detail)) return false;
@@ -190,6 +272,15 @@ class PreparedReplies {
   }) {
     final f = form.name;
     return [
+      for (final dayPart in DayPart.values)
+        t.sayGreetHome(greetingFor(t, dayPart, name), f),
+      for (final next in [
+        t.sayTopicPlace,
+        t.sayTopicWork,
+        t.sayTopicHobby,
+        t.sayTopicFavorite,
+      ])
+        next(detail, f),
       for (final greet in [
         t.sayGreetPlace,
         t.sayGreetWork,
@@ -208,6 +299,11 @@ class PreparedReplies {
       for (final reply in [
         for (final subject in Subject.values) ..._forSubject(t, subject),
         for (final topic in Topic.values) ..._forTopic(t, topic),
+        t.sayChooseTopic,
+        t.sayTopicPast,
+        t.sayTopicInterests,
+        t.sayTopicListening,
+        t.sayTopicFree,
         t.sayProgram,
         t.sayMyName,
         t.sayIAmWell,

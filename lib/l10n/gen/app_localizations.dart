@@ -226,24 +226,6 @@ abstract class AppLocalizations {
   /// **'קריאה למטפל'**
   String get callCaregiver;
 
-  /// No description provided for @volumeUp.
-  ///
-  /// In he, this message translates to:
-  /// **'הגברה'**
-  String get volumeUp;
-
-  /// No description provided for @volumeDown.
-  ///
-  /// In he, this message translates to:
-  /// **'הנמכה'**
-  String get volumeDown;
-
-  /// No description provided for @volumeLevel.
-  ///
-  /// In he, this message translates to:
-  /// **'עוצמה {step} מתוך 5'**
-  String volumeLevel(int step);
-
   /// No description provided for @companionNotReady.
   ///
   /// In he, this message translates to:
@@ -825,6 +807,72 @@ abstract class AppLocalizations {
   /// In he, this message translates to:
   /// **'שלום {name}, נעים לי לדבר איתך. על מה {form, select, feminine{תרצי} other{תרצה}} לדבר?'**
   String sayOpenFree(String name, String form);
+
+  /// No description provided for @sayGreetHome.
+  ///
+  /// In he, this message translates to:
+  /// **'{greeting}, נעים לי לדבר איתך. על מה {form, select, feminine{תרצי} other{תרצה}} לדבר היום?'**
+  String sayGreetHome(String greeting, String form);
+
+  /// No description provided for @sayChooseTopic.
+  ///
+  /// In he, this message translates to:
+  /// **'נעים לי לשמוע אותך. נדבר על העבר, על דברים שאהובים {form, select, feminine{עלייך} other{עליך}}, או סתם נפטפט?'**
+  String sayChooseTopic(String form);
+
+  /// No description provided for @sayTopicPlace.
+  ///
+  /// In he, this message translates to:
+  /// **'שמעתי שהגעת מ{detail}. מה אהבת שם?'**
+  String sayTopicPlace(String detail, String form);
+
+  /// No description provided for @sayTopicWork.
+  ///
+  /// In he, this message translates to:
+  /// **'שמעתי על העבודה שלך בתור {detail}. מה אהבת בה?'**
+  String sayTopicWork(String detail, String form);
+
+  /// No description provided for @sayTopicHobby.
+  ///
+  /// In he, this message translates to:
+  /// **'שמעתי על התחביב שלך, {detail}. מה הכי נעים בו?'**
+  String sayTopicHobby(String detail, String form);
+
+  /// No description provided for @sayTopicFavorite.
+  ///
+  /// In he, this message translates to:
+  /// **'שמעתי שנעים לך לדבר על {detail}. מה {form, select, feminine{תרצי} other{תרצה}} לספר לי?'**
+  String sayTopicFavorite(String detail, String form);
+
+  /// No description provided for @sayTopicPast.
+  ///
+  /// In he, this message translates to:
+  /// **'נעים לי לשמוע על ימים שעברו. איזה זיכרון יפה {form, select, feminine{תרצי} other{תרצה}} לספר לי?'**
+  String sayTopicPast(String form);
+
+  /// No description provided for @sayTopicInterests.
+  ///
+  /// In he, this message translates to:
+  /// **'נעים לי לשמוע מה אהוב {form, select, feminine{עלייך} other{עליך}}. מה {form, select, feminine{את אוהבת} other{אתה אוהב}} לעשות?'**
+  String sayTopicInterests(String form);
+
+  /// No description provided for @sayTopicListening.
+  ///
+  /// In he, this message translates to:
+  /// **'אני כאן בשבילך. איך {form, select, feminine{את מרגישה} other{אתה מרגיש}} היום?'**
+  String sayTopicListening(String form);
+
+  /// No description provided for @sayTopicFree.
+  ///
+  /// In he, this message translates to:
+  /// **'אני כאן בשבילך. מה {form, select, feminine{תרצי} other{תרצה}} לספר לי?'**
+  String sayTopicFree(String form);
+
+  /// No description provided for @touchToTalk.
+  ///
+  /// In he, this message translates to:
+  /// **'{form, select, feminine{געי בי ונדבר} other{גע בי ונדבר}}'**
+  String touchToTalk(String form);
 
   /// No description provided for @saySea1.
   ///

@@ -16,16 +16,11 @@ class _BrowserPlayer implements SoundPlayer {
   void Function()? _stop;
 
   @override
-  Future<bool> play(
-    Uri address, {
-    required double volume,
-    void Function()? onStart,
-  }) async {
+  Future<bool> play(Uri address, {void Function()? onStart}) async {
     stop();
     final audio = web.HTMLAudioElement()
       // Sends the app's address along, which the server asks for.
       ..crossOrigin = 'anonymous'
-      ..volume = volume.clamp(0, 1).toDouble()
       ..src = address.toString();
     final began = Completer<bool>();
     final ended = Completer<void>();

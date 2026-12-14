@@ -15,9 +15,9 @@ class SpeechBubble extends StatelessWidget {
   /// The space the bubble itself takes around the words.
   static EdgeInsetsDirectional paddingFor({required bool beside}) =>
       EdgeInsetsDirectional.fromSTEB(
-        beside ? 26 + _tail : 26,
+        beside ? 48 + _tail : 26,
         beside ? 14 : 14 + _tail,
-        26,
+        beside ? 48 : 26,
         16,
       );
 

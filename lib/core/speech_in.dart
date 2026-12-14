@@ -84,14 +84,14 @@ class DeviceSpeechIn implements SpeechIn {
   }) async {
     final started = DateTime.now();
     var failures = 0;
-    _stopped = false;
+    final call = ++_call;
     while (true) {
       final left = patience - DateTime.now().difference(started);
-      if (_stopped || left <= Duration.zero) {
+      if (call != _call || left <= Duration.zero) {
         return const Hearing(HearingResult.silence);
       }
       final hearing = await _listenOnce(language, left);
-      if (_stopped) return const Hearing(HearingResult.silence);
+      if (call != _call) return const Hearing(HearingResult.silence);
       switch (hearing.result) {
         case HearingResult.silence:
           // Recognition gives up after a few quiet seconds. Keep listening.
@@ -105,7 +105,9 @@ class DeviceSpeechIn implements SpeechIn {
     }
   }
 
-  bool _stopped = false;
+  /// Changes when listening is stopped or starts again, so that an earlier call
+  /// never goes on next to a newer one.
+  int _call = 0;
 
   Future<Hearing> _listenOnce(ResidentLanguage language, Duration patience) {
     final session = _session = _Session(
@@ -143,7 +145,7 @@ class DeviceSpeechIn implements SpeechIn {
 
   @override
   Future<void> stop() async {
-    _stopped = true;
+    _call++;
     _session?.finish(HearingResult.silence);
   }
 }

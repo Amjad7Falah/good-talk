@@ -4,7 +4,7 @@ A voice companion for nursing-home residents, built with Flutter and Dart. A res
 large, simple screen and talks aloud with the companion in Hebrew or Arabic; staff have a board
 with calls for help and a list of residents.
 
-![The home screen, the companion speaking, and the companion listening](docs/screenshots/resident.png)
+![The home screen, and the companion speaking](docs/screenshots/resident.png)
 
 Course project by Amjad Falah and Adam Fraira. Developing Smart Mobile Apps with AI,
 Kinneret College, 2026-27.
@@ -60,7 +60,8 @@ products, so use made-up details only.
 ## Try it
 
 1. Choose **המכשיר של הדייר** (Resident's device), then **מרים לוי**.
-2. Tap a topic, such as **מסע אל העבר** (Journey to the past), and allow the microphone. Answer
+2. Allow the microphone. The companion greets Miriam and asks what she would like to talk about.
+   Say **מסע אל העבר** (Journey to the past), or tap it. Answer
    aloud when the companion puts its hand to its ear. Try "אהבתי את הים" (I loved the sea), then "כואב לי בחזה"
    (my chest hurts), which calls a caregiver.
 3. Go home and tap **קריאה למטפל** (Call a caregiver). The screen shows the real status.

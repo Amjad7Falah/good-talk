@@ -24,7 +24,7 @@ void main() {
     await app.start(tester);
     await tester.tapText(he.startResident);
     await tester.tapText('מרים לוי');
-    expect(find.text(he.greetingNight('מרים')), findsOneWidget);
+    expect(find.text(miriamsWelcome(he.greetingNight('מרים'))), findsOneWidget);
     expect(window(tester), DayPart.night);
     await tester.tapText(he.topicPast);
     expect(window(tester), DayPart.night);

@@ -5,11 +5,7 @@ import 'sound_player_none.dart'
 abstract interface class SoundPlayer {
   /// Completes when the sound has ended or was stopped. Returns false when it
   /// never began. Calls [onStart] when it can first be heard.
-  Future<bool> play(
-    Uri address, {
-    required double volume,
-    void Function()? onStart,
-  });
+  Future<bool> play(Uri address, {void Function()? onStart});
 
   void stop();
 }

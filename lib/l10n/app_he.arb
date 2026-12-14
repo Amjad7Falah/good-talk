@@ -59,16 +59,6 @@
   "topicListening": "אוזן קשבת",
   "topicFree": "שיחה חופשית",
   "callCaregiver": "קריאה למטפל",
-  "volumeUp": "הגברה",
-  "volumeDown": "הנמכה",
-  "volumeLevel": "עוצמה {step} מתוך 5",
-  "@volumeLevel": {
-    "placeholders": {
-      "step": {
-        "type": "int"
-      }
-    }
-  },
   "companionNotReady": "השיחות עדיין לא מוכנות. אפשר לבקש עזרה ממטפל.",
   "alertPendingResident": "{form, select, feminine{הקריאה עדיין לא נשלחה. לחצי בבקשה על כפתור הקריאה שליד המיטה.} other{הקריאה עדיין לא נשלחה. לחץ בבקשה על כפתור הקריאה שליד המיטה.}}",
   "@alertPendingResident": {
@@ -302,6 +292,109 @@
       "name": {
         "type": "String"
       },
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayGreetHome": "{greeting}, נעים לי לדבר איתך. על מה {form, select, feminine{תרצי} other{תרצה}} לדבר היום?",
+  "@sayGreetHome": {
+    "placeholders": {
+      "greeting": {
+        "type": "String"
+      },
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayChooseTopic": "נעים לי לשמוע אותך. נדבר על העבר, על דברים שאהובים {form, select, feminine{עלייך} other{עליך}}, או סתם נפטפט?",
+  "@sayChooseTopic": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayTopicPlace": "שמעתי שהגעת מ{detail}. מה אהבת שם?",
+  "@sayTopicPlace": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      },
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayTopicWork": "שמעתי על העבודה שלך בתור {detail}. מה אהבת בה?",
+  "@sayTopicWork": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      },
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayTopicHobby": "שמעתי על התחביב שלך, {detail}. מה הכי נעים בו?",
+  "@sayTopicHobby": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      },
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayTopicFavorite": "שמעתי שנעים לך לדבר על {detail}. מה {form, select, feminine{תרצי} other{תרצה}} לספר לי?",
+  "@sayTopicFavorite": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      },
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayTopicPast": "נעים לי לשמוע על ימים שעברו. איזה זיכרון יפה {form, select, feminine{תרצי} other{תרצה}} לספר לי?",
+  "@sayTopicPast": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayTopicInterests": "נעים לי לשמוע מה אהוב {form, select, feminine{עלייך} other{עליך}}. מה {form, select, feminine{את אוהבת} other{אתה אוהב}} לעשות?",
+  "@sayTopicInterests": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayTopicListening": "אני כאן בשבילך. איך {form, select, feminine{את מרגישה} other{אתה מרגיש}} היום?",
+  "@sayTopicListening": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "sayTopicFree": "אני כאן בשבילך. מה {form, select, feminine{תרצי} other{תרצה}} לספר לי?",
+  "@sayTopicFree": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "touchToTalk": "{form, select, feminine{געי בי ונדבר} other{גע בי ונדבר}}",
+  "@touchToTalk": {
+    "placeholders": {
       "form": {
         "type": "String"
       }

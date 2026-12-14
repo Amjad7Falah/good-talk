@@ -13,34 +13,24 @@ class ConsentRequiredException implements Exception {}
 /// Thrown when a profile that breaks the rules in PRD 4 is saved.
 class InvalidProfileException implements Exception {}
 
-/// Residents, conversations and the companion's volume, saved on the device.
+/// Residents and conversations, saved on the device.
 /// Alerts are in `AlertService`.
 class AppStore extends ChangeNotifier {
   AppStore(this._storage, {DateTime Function()? clock})
     : _clock = clock ?? DateTime.now;
 
-  static const minVolumeStep = 1;
-  static const maxVolumeStep = 5;
-  static const defaultVolumeStep = 4;
-
   static const _residentsKey = 'residents';
   static const _conversationsKey = 'conversations';
-  static const _volumeKey = 'volumeStep';
 
   final KeyValueStorage _storage;
   final DateTime Function() _clock;
 
   List<Resident> _residents = const [];
   List<Conversation> _conversations = const [];
-  int _volumeStep = defaultVolumeStep;
 
   List<Resident> get residents => List.unmodifiable(_residents);
   List<Conversation> get conversations => List.unmodifiable(_conversations);
-  int get volumeStep => _volumeStep;
   DateTime now() => _clock();
-
-  /// From 0.2 to 1.0, so the lowest step can still be heard (HOME-6).
-  double get volume => _volumeStep / maxVolumeStep;
 
   Future<void> load() async {
     final residents = await _storage.read(_residentsKey);
@@ -50,9 +40,6 @@ class AppStore extends ChangeNotifier {
       await _storage.read(_conversationsKey) ?? '[]',
       Conversation.fromJson,
     );
-    _volumeStep =
-        int.tryParse(await _storage.read(_volumeKey) ?? '') ??
-        defaultVolumeStep;
     notifyListeners();
   }
 
@@ -60,7 +47,6 @@ class AppStore extends ChangeNotifier {
   Future<void> reset() async {
     await _setResidents(sampleResidents());
     await _setConversations(const []);
-    await _setVolumeStep(defaultVolumeStep);
   }
 
   Resident? residentById(String id) =>
@@ -121,9 +107,6 @@ class AppStore extends ChangeNotifier {
     return latest;
   }
 
-  Future<void> changeVolume(int steps) =>
-      _setVolumeStep((_volumeStep + steps).clamp(minVolumeStep, maxVolumeStep));
-
   Future<void> _setResidents(List<Resident> residents) async {
     await _storage.write(
       _residentsKey,
@@ -140,17 +123,6 @@ class AppStore extends ChangeNotifier {
     );
     _conversations = conversations;
     notifyListeners();
-  }
-
-  /// The volume changes at once, even if saving it fails.
-  Future<void> _setVolumeStep(int step) async {
-    _volumeStep = step;
-    notifyListeners();
-    try {
-      await _storage.write(_volumeKey, '$step');
-    } on Exception catch (error) {
-      debugPrint('Volume not saved: ${error.runtimeType}');
-    }
   }
 }
 

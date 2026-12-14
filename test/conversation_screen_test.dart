@@ -39,18 +39,22 @@ void main() {
 
   EndReason? endReason(TestApp app) => app.store.conversations.single.endReason;
 
-  testWidgets('CONV-US-1: one tap, and the companion greets by name', (
-    tester,
-  ) async {
-    final app = await talk(tester);
-    final greeting = he.sayGreetPlace('מרים', 'חיפה', f);
-    expect(find.text(greeting), findsOneWidget);
-    expect(app.speech.spoken.single.$1, greeting);
-    // CONV-4: it listens by itself.
-    expect(find.text(he.conversationListening), findsOneWidget);
-    expect(app.listening.isListening, isTrue);
-    expect(app.store.conversations.single.topic, Topic.past);
-  });
+  testWidgets(
+    'CONV-US-1, HOME-15: one tap, and it goes on without another hello',
+    (tester) async {
+      final app = await talk(tester);
+      final opening = he.sayTopicPlace('חיפה', f);
+      expect(find.text(opening), findsOneWidget);
+      expect(app.speech.spoken.map((sentence) => sentence.$1), [
+        miriamsWelcome(),
+        opening,
+      ]);
+      // CONV-4: it listens by itself.
+      expect(find.text(he.conversationListening), findsOneWidget);
+      expect(app.listening.isListening, isTrue);
+      expect(app.store.conversations.single.topic, Topic.past);
+    },
+  );
 
   testWidgets('CONV-US-3, CONV-US-2, CONV-12: the main scenario', (
     tester,
@@ -82,8 +86,11 @@ void main() {
     tester,
   ) async {
     final app = await talk(tester, resident: 'سميرة خوري', topic: ar.topicPast);
-    final greeting = ar.sayGreetPlace('سميرة', 'الناصرة', f);
-    expect(app.speech.spoken.single.$2, ResidentLanguage.arabic);
+    final greeting = ar.sayTopicPlace('الناصرة', f);
+    expect(app.speech.spoken.map((sentence) => sentence.$2), [
+      ResidentLanguage.arabic,
+      ResidentLanguage.arabic,
+    ]);
     expect(
       Directionality.of(tester.element(find.text(greeting))),
       TextDirection.rtl,
@@ -190,7 +197,7 @@ void main() {
     final app = await talk(tester);
     await tester.tapText(he.demo);
     expect(find.text(he.startStaff), findsOneWidget);
-    expect(app.speech.spoken, hasLength(1));
+    expect(app.speech.spoken, hasLength(2));
     expect(app.listening.isListening, isFalse);
     expect(endReason(app), EndReason.goodbye);
   });
@@ -371,7 +378,7 @@ void main() {
       ) async {
         await talk(tester, resident: name, topic: topic, size: size);
         final buttons = find.byType(ResidentButton);
-        expect(buttons, findsNWidgets(4));
+        expect(buttons, findsNWidgets(2));
         expect(find.byType(Scrollable), findsNothing);
         for (final button in buttons.evaluate()) {
           expect(
@@ -382,8 +389,8 @@ void main() {
         final shown = tester.widget<Text>(
           find.text(
             name == 'מרים לוי'
-                ? he.sayGreetFavorite('מרים', 'הים', f)
-                : ar.sayGreetFavorite('سميرة', 'الموسيقى', f),
+                ? he.sayTopicFavorite('הים', f)
+                : ar.sayTopicFavorite('الموسيقى', f),
           ),
         );
         expect(shown.style!.fontSize, greaterThanOrEqualTo(residentTextSize));

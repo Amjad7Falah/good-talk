@@ -46,11 +46,7 @@ class _Player implements SoundPlayer {
   final played = <Uri>[];
 
   @override
-  Future<bool> play(
-    Uri address, {
-    required double volume,
-    void Function()? onStart,
-  }) async {
+  Future<bool> play(Uri address, {void Function()? onStart}) async {
     played.add(address);
     if (works) onStart?.call();
     return works;
@@ -84,7 +80,8 @@ void main() {
     expect(app.speech.spoken.last.$1, 'כמה נעים לשמוע אותך. מה שלומך היום?');
     await tester.say(app, 'שתיתי תה עם נענע');
     expect(model.history.map((said) => said.text), [
-      he.sayGreetPlace('מרים', 'חיפה', f),
+      miriamsWelcome(),
+      he.sayTopicPlace('חיפה', f),
       'היי',
       'כמה נעים לשמוע אותך. מה שלומך היום?',
     ]);
@@ -103,7 +100,7 @@ void main() {
     await tester.tapText(he.back);
     await tester.say(app, 'שתיתי תה');
     expect(model.history.map((said) => said.text), isNot(contains('כואב')));
-    expect(model.history, hasLength(1));
+    expect(model.history, hasLength(2));
   });
 
   testWidgets('SAFE-1: the model finds distress that the lists miss', (
@@ -318,12 +315,8 @@ void main() {
       );
     }
 
-    Future<void> speak(AiSpeechOut voice, {bool urgent = false}) => voice.speak(
-      'שלום',
-      language: ResidentLanguage.hebrew,
-      volume: 1,
-      urgent: urgent,
-    );
+    Future<void> speak(AiSpeechOut voice, {bool urgent = false}) =>
+        voice.speak('שלום', language: ResidentLanguage.hebrew, urgent: urgent);
 
     test('plays the AI voice', () async {
       await speak(voice());

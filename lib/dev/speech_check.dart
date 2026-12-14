@@ -143,7 +143,6 @@ class _SpeechCheckState extends State<SpeechCheck> {
                             await _voice.speak(
                               _sentences[language]!,
                               language: language,
-                              volume: 1,
                             );
                             final time = DateTime.now().difference(started);
                             _add('spoke for ${time.inMilliseconds} ms');
