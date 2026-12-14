@@ -185,7 +185,7 @@ class _CaregiverCalledScreenState extends State<CaregiverCalledScreen> {
                     ),
                   ),
                   SizedBox(
-                    height: residentButtonHeight,
+                    height: residentButtonHeightOf(context),
                     child: ResidentButton(
                       icon: Icons.arrow_back_rounded,
                       label: texts.back,

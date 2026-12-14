@@ -32,6 +32,11 @@ const residentTextSize = 28.0;
 /// The smallest height of a resident's button: 2.5 cm (NFR-7).
 double get residentButtonHeight => 2.5 / 2.54 * _unitsPerInch;
 
+/// The same on tablets. On a phone, which is only for development, the buttons
+/// are lower so that the sentence still has room.
+double residentButtonHeightOf(BuildContext context) =>
+    MediaQuery.sizeOf(context).shortestSide < 600 ? 88 : residentButtonHeight;
+
 /// Flutter's units in one inch. A browser can't know the real size of its
 /// screen, so there the result must be checked with a ruler.
 double get _unitsPerInch {

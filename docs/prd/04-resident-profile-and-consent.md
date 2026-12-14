@@ -11,7 +11,7 @@
 | Course | Developing Smart Mobile Apps with AI, Kinneret College, 2026-27 |
 | Lecturer | Khalid Zoabi |
 | Sprint | Sprint 01, due 15.12.2026 |
-| Version | 1.1, 14.12.2026 |
+| Version | 1.2, 14.12.2026 |
 | Status | Built in Sprint 01 |
 | Main PRD items | FR-1, FR-2; US-8; screen S-12 |
 
@@ -173,7 +173,7 @@ uses made-up residents only.
 
 ## 12. Platforms and device capabilities
 
-Runs in Chrome (the Android version builds but is not confirmed to work yet), on a phone, tablet or computer screen. It needs local storage,
+Runs in Chrome and on Android (opened on a virtual phone only), on a phone, tablet or computer screen. It needs local storage,
 and no permissions. Browser data is kept for each browser separately. An iPad version is planned
 but not tested yet.
 

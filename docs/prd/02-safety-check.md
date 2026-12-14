@@ -11,7 +11,7 @@
 | Course | Developing Smart Mobile Apps with AI, Kinneret College, 2026-27 |
 | Lecturer | Khalid Zoabi |
 | Sprint | Sprint 01, due 15.12.2026 |
-| Version | 1.2, 14.12.2026 |
+| Version | 1.3, 14.12.2026 |
 | Status | Built in Sprint 01 |
 | Main PRD items | FR-16, FR-17; US-4, US-5 |
 
@@ -202,7 +202,7 @@ the server described in PRD 1.
 
 ## 12. Platforms and device capabilities
 
-Runs in Chrome (the Android version builds but is not confirmed to work yet), with no permissions of its own. It depends on the microphone
+Runs in Chrome and on Android (opened on a virtual phone only), with no permissions of its own. It depends on the microphone
 and speech recognition in feature 1. An iPad version is planned but not tested yet.
 
 ## 13. Non-functional requirements

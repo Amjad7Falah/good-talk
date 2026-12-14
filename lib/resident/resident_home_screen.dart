@@ -187,7 +187,7 @@ class _TopicsState extends State<_Topics> {
     return LayoutBuilder(
       builder: (context, size) {
         final twoRows =
-            size.maxHeight >= residentButtonHeight * 2 + 14 ||
+            size.maxHeight >= residentButtonHeightOf(context) * 2 + 14 ||
             size.maxWidth < size.maxHeight * 2;
         return Column(
           spacing: 14,

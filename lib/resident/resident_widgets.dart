@@ -166,7 +166,10 @@ class ResidentFrame extends StatelessWidget {
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, size) {
-            final button = min(residentButtonHeight, size.maxHeight * 0.2);
+            final button = min(
+              residentButtonHeightOf(context),
+              size.maxHeight * 0.2,
+            );
             return Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(20, 4, 20, 20),
               child: Column(

@@ -11,7 +11,7 @@
 | Course | Developing Smart Mobile Apps with AI, Kinneret College, 2026-27 |
 | Lecturer | Khalid Zoabi |
 | Sprint | Sprint 01, due 15.12.2026 |
-| Version | 1.1, 14.12.2026 |
+| Version | 1.2, 14.12.2026 |
 | Status | Built in Sprint 01 |
 | Main PRD items | FR-5, FR-6, FR-32; US-1; screen S-1 |
 
@@ -132,7 +132,9 @@ A test with older adults comes later, after consent and approvals.
 use.
 
 - Text is at least 28 pt, with contrast of at least 7:1.
-- Buttons are at least 2.5 cm, each with an icon and words.
+- Buttons are at least 2.5 cm, each with a picture and words. They look like the keys of an old
+  radio and sink when pressed.
+- The companion, a small robot, stands beside the greeting.
 - "Call a caregiver" is red, and in the same place on S-1 and S-2.
 - It is designed for a tablet, 10.2 to 13 inches, in both orientations.
 
@@ -152,7 +154,7 @@ No external service is used.
 
 ## 12. Platforms and device capabilities
 
-Runs in Chrome (the Android version builds but is not confirmed to work yet), with no permissions of its own. Browsers can't know a screen's
+Runs in Chrome and on Android (opened on a virtual phone only), with no permissions of its own. Browsers can't know a screen's
 exact physical size, so button size is checked by measuring on the test devices. An iPad version
 is planned but not tested yet.
 

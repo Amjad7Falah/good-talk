@@ -337,7 +337,20 @@ void main() {
         topic: topic,
         size: const Size(412, 860),
       );
-      expect(find.byType(SpeechBubble), findsOneWidget);
+      final bubble = find.byType(SpeechBubble);
+      final sentence = tester.widget<Text>(
+        find.descendant(of: bubble, matching: find.byType(Text)),
+      );
+      final words =
+          TextPainter(
+            text: TextSpan(text: sentence.data, style: sentence.style),
+            textDirection: TextDirection.rtl,
+          )..layout(
+            maxWidth: SpeechBubble.paddingFor(beside: false)
+                .deflateSize(tester.getSize(bubble))
+                .width,
+          );
+      expect(tester.getSize(bubble).height, greaterThan(words.height));
     });
   }
 

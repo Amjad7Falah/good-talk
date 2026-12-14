@@ -11,7 +11,7 @@
 | Course | Developing Smart Mobile Apps with AI, Kinneret College, 2026-27 |
 | Lecturer | Khalid Zoabi |
 | Sprint | Sprint 01, due 15.12.2026 |
-| Version | 1.1, 14.12.2026 |
+| Version | 1.2, 14.12.2026 |
 | Status | Built in Sprint 01 |
 | Main PRD items | FR-19, FR-23; US-4, US-7; screens S-11 and S-14 |
 
@@ -140,7 +140,7 @@ sprint.
 | Residents | Name, room, last conversation, marks | Open a profile, change the sort |
 | Below the alerts | | "Handled alerts" |
 
-**S-11 Coordinator's board.** It has a dark blue title bar, so the two are easy to tell apart.
+**S-11 Coordinator's board.** It has a dark green title bar, so the two are easy to tell apart.
 
 | Area | Contents | Actions |
 | --- | --- | --- |
@@ -168,7 +168,7 @@ Times are saved in UTC. No external service is used.
 
 ## 12. Platforms and device capabilities
 
-Runs in Chrome. The Android version builds but is not confirmed to work yet. It needs local storage, and no permissions. An iPad version is
+Runs in Chrome and on Android, where it was opened on a virtual phone only. It needs local storage, and no permissions. An iPad version is
 planned but not tested yet.
 
 ## 13. Non-functional requirements

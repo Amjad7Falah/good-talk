@@ -1,7 +1,10 @@
 # Good Talk (שיחה טובה)
 
 A voice companion for nursing-home residents, built with Flutter and Dart. A resident has a
-large, simple screen and talks aloud with the companion in Hebrew or Arabic; staff have a board with calls for help and a list of residents.
+large, simple screen and talks aloud with the companion in Hebrew or Arabic; staff have a board
+with calls for help and a list of residents.
+
+![The home screen, the companion speaking, and the companion listening](docs/screenshots/resident.png)
 
 Course project by Amjad Falah and Adam Fraira. Developing Smart Mobile Apps with AI,
 Kinneret College, 2026-27.
@@ -21,7 +24,14 @@ flutter run -d chrome --web-port=5000
 ```
 
 Keep the same port each time, because the browser saves data separately for each address. Use
-Chrome: the Android version builds, but it is not confirmed to work yet.
+Chrome for the AI replies and the natural voice.
+
+The app also runs on Android, with prepared replies and the voice of the device. It was tried on a
+virtual phone only. The release version is much faster there than the debug one:
+
+```bash
+flutter run --release -d <device-id>   # ids: flutter devices
+```
 
 Talking needs a microphone, internet, and a Hebrew or Arabic voice on the device. Without a
 voice, the sentences still appear in large text. Speech recognition may send audio to Google.
@@ -51,7 +61,7 @@ products, so use made-up details only.
 
 1. Choose **המכשיר של הדייר** (Resident's device), then **מרים לוי**.
 2. Tap a topic, such as **מסע אל העבר** (Journey to the past), and allow the microphone. Answer
-   aloud when the circle turns green. Try "אהבתי את הים" (I loved the sea), then "כואב לי בחזה"
+   aloud when the companion puts its hand to its ear. Try "אהבתי את הים" (I loved the sea), then "כואב לי בחזה"
    (my chest hurts), which calls a caregiver.
 3. Go home and tap **קריאה למטפל** (Call a caregiver). The screen shows the real status.
 4. Tap **הדגמה** (Demo), choose **צוות** (Staff), and answer the call with **בדרך** (On my way).

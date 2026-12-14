@@ -11,7 +11,7 @@
 | Course | Developing Smart Mobile Apps with AI, Kinneret College, 2026-27 |
 | Lecturer | Khalid Zoabi |
 | Sprint | Sprint 01, due 15.12.2026 |
-| Version | 1.2, 14.12.2026 |
+| Version | 1.3, 14.12.2026 |
 | Status | Built in Sprint 01 |
 | Main PRD items | FR-6, FR-8 to FR-13, FR-20, FR-21; US-1, US-2, US-9; screen S-2 |
 
@@ -154,7 +154,11 @@ The lines are shown here in English. The app uses Hebrew and Arabic.
 
 **S-2 Conversation.** Four actions: Goodbye, Call a caregiver, Volume − and Volume +.
 
-- A large circle and one word show whether the companion is listening, thinking or speaking.
+- The companion is a small robot that looks like an old table radio, so it is clearly a machine.
+  Its pose and one word show whether it is listening, thinking or speaking. Its mouth moves only
+  while the voice can be heard.
+- What it says appears in a speech bubble that points at it.
+- When the device is set to show less movement, the robot stands still.
 - Text is at least 28 pt. Buttons are at least 2.5 cm, with an icon and a word.
 - "Call a caregiver" is in the same place as on the home screen.
 - Single taps only, with no scrolling.
@@ -194,7 +198,9 @@ because the sprint uses made-up residents. The app itself never saves audio.
 | Internet | Speech recognition in Chrome | The conversation ends gently |
 | The AI server and a Gemini key | AI replies and the natural voice (in a browser on the same computer only) | Prepared replies and the voice of the device |
 
-Runs in Chrome. The Android version builds but is not confirmed to work yet. The iPad version is planned but can't be tested yet, because
+Runs in Chrome and on Android, where it was opened on a virtual phone only: the companion
+spoke and the microphone opened, but nobody has talked to it there yet. On Android it uses the
+prepared replies and the voice of the device. The iPad version is planned but can't be tested yet, because
 the team has no Mac.
 
 ## 13. Non-functional requirements

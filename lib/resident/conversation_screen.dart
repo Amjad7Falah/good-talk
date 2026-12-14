@@ -147,7 +147,10 @@ class _Conversation extends StatelessWidget {
                   spacing: 14,
                   children: [
                     Expanded(child: companion),
-                    SizedBox(height: residentButtonHeight, child: goodbye),
+                    SizedBox(
+                      height: residentButtonHeightOf(context),
+                      child: goodbye,
+                    ),
                   ],
                 ),
               ),
@@ -161,7 +164,7 @@ class _Conversation extends StatelessWidget {
           children: [
             SizedBox(height: size.maxHeight * 0.44, child: companion),
             Expanded(child: sentence(beside: false)),
-            SizedBox(height: residentButtonHeight, child: goodbye),
+            SizedBox(height: residentButtonHeightOf(context), child: goodbye),
           ],
         );
       },
@@ -169,12 +172,13 @@ class _Conversation extends StatelessWidget {
   }
 }
 
-/// The sentence in the largest size that fits, never below the smallest text a
-/// resident may see (NFR-7).
+/// The sentence in the largest size that fits. On a tablet it is never below the
+/// smallest text a resident may see (NFR-7); phones are only for development.
 class _FittingText extends StatelessWidget {
   const _FittingText(this.text);
 
   static const _sizes = [54.0, 50.0, 46.0, 42.0, 38.0, 34.0, 31.0];
+  static const _phoneSizes = [28.0, 25.0, 22.0, 19.0];
 
   final String text;
 
@@ -188,7 +192,9 @@ class _FittingText extends StatelessWidget {
         color: AppColors.ink,
       );
       final defaults = DefaultTextStyle.of(context).style;
-      final fitting = _sizes.firstWhere((fontSize) {
+      final phone = MediaQuery.sizeOf(context).shortestSide < 600;
+      final sizes = [..._sizes, if (phone) ..._phoneSizes];
+      final fitting = sizes.firstWhere((fontSize) {
         final painter = TextPainter(
           text: TextSpan(text: text, style: defaults.merge(style(fontSize))),
           textDirection: Directionality.of(context),
@@ -197,7 +203,7 @@ class _FittingText extends StatelessWidget {
         final fits = painter.height <= size.maxHeight;
         painter.dispose();
         return fits;
-      }, orElse: () => residentTextSize);
+      }, orElse: () => phone ? _phoneSizes.last : residentTextSize);
       return Text(text, textAlign: TextAlign.center, style: style(fitting));
     },
   );
