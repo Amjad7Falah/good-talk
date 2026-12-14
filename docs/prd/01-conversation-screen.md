@@ -172,7 +172,7 @@ because the sprint uses made-up residents. The app itself never saves audio.
 | Speaker and an installed voice | Speaking aloud | Large text only |
 | Internet | Speech recognition in Chrome | The conversation ends gently |
 
-Runs on Android and in Chrome. The iPad version is planned but can't be tested yet, because
+Runs in Chrome. The Android version builds but is not confirmed to work yet. The iPad version is planned but can't be tested yet, because
 the team has no Mac.
 
 ## 13. Non-functional requirements

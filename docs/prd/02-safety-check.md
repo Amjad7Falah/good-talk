@@ -184,7 +184,7 @@ No external service is used. The check runs on the device, so it needs no intern
 
 ## 12. Platforms and device capabilities
 
-Runs on Android and in Chrome, with no permissions of its own. It depends on the microphone
+Runs in Chrome (the Android version builds but is not confirmed to work yet), with no permissions of its own. It depends on the microphone
 and speech recognition in feature 1. An iPad version is planned but not tested yet.
 
 ## 13. Non-functional requirements

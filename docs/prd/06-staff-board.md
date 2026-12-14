@@ -168,7 +168,7 @@ Times are saved in UTC. No external service is used.
 
 ## 12. Platforms and device capabilities
 
-Runs on Android and in Chrome. It needs local storage, and no permissions. An iPad version is
+Runs in Chrome. The Android version builds but is not confirmed to work yet. It needs local storage, and no permissions. An iPad version is
 planned but not tested yet.
 
 ## 13. Non-functional requirements

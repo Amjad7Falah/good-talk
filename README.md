@@ -13,7 +13,7 @@ Kinneret College, 2026-27.
 ## Run it
 
 You need [Flutter](https://docs.flutter.dev/get-started/install) 3.47 or newer, and Google
-Chrome or an Android device.
+Chrome.
 
 ```bash
 flutter pub get

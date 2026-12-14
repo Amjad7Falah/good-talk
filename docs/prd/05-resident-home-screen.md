@@ -152,7 +152,7 @@ No external service is used.
 
 ## 12. Platforms and device capabilities
 
-Runs on Android and in Chrome, with no permissions of its own. Browsers can't know a screen's
+Runs in Chrome (the Android version builds but is not confirmed to work yet), with no permissions of its own. Browsers can't know a screen's
 exact physical size, so button size is checked by measuring on the test devices. An iPad version
 is planned but not tested yet.
 

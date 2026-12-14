@@ -173,7 +173,7 @@ uses made-up residents only.
 
 ## 12. Platforms and device capabilities
 
-Runs on Android and in Chrome, on a phone, tablet or computer screen. It needs local storage,
+Runs in Chrome (the Android version builds but is not confirmed to work yet), on a phone, tablet or computer screen. It needs local storage,
 and no permissions. Browser data is kept for each browser separately. An iPad version is planned
 but not tested yet.
 
