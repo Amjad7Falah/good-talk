@@ -286,6 +286,30 @@ abstract class AppLocalizations {
   /// **'לוח הצוות'**
   String get staffBoard;
 
+  /// No description provided for @coordinatorBoard.
+  ///
+  /// In he, this message translates to:
+  /// **'לוח הרכז'**
+  String get coordinatorBoard;
+
+  /// No description provided for @profilesAndConsent.
+  ///
+  /// In he, this message translates to:
+  /// **'פרופילים והסכמות'**
+  String get profilesAndConsent;
+
+  /// No description provided for @countNoConsent.
+  ///
+  /// In he, this message translates to:
+  /// **'ללא הסכמה'**
+  String get countNoConsent;
+
+  /// No description provided for @countNotToday.
+  ///
+  /// In he, this message translates to:
+  /// **'לא שוחחו היום'**
+  String get countNotToday;
+
   /// No description provided for @openAlerts.
   ///
   /// In he, this message translates to:

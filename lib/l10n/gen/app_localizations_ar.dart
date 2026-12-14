@@ -125,6 +125,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get staffBoard => 'لوحة الطاقم';
 
   @override
+  String get coordinatorBoard => 'لوحة المركّز';
+
+  @override
+  String get profilesAndConsent => 'الملفات والموافقات';
+
+  @override
+  String get countNoConsent => 'بدون موافقة';
+
+  @override
+  String get countNotToday => 'لم يتحدثوا اليوم';
+
+  @override
   String get openAlerts => 'النداءات المفتوحة';
 
   @override

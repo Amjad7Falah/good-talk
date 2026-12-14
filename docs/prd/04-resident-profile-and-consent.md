@@ -124,7 +124,7 @@ deleting a resident's data with an audit record, and Russian.
 
 **Main scenario**
 
-1. The coordinator opens the staff board and taps "Add resident".
+1. The coordinator opens their board and taps "Add resident".
 2. They fill in the required fields and the life story.
 3. They record the signed consent.
 4. They tap Save, and the resident appears on the board.

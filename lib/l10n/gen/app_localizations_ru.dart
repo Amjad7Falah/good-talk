@@ -128,6 +128,18 @@ class AppLocalizationsRu extends AppLocalizations {
   String get staffBoard => 'Панель персонала';
 
   @override
+  String get coordinatorBoard => 'Панель координатора';
+
+  @override
+  String get profilesAndConsent => 'Профили и согласия';
+
+  @override
+  String get countNoConsent => 'Без согласия';
+
+  @override
+  String get countNotToday => 'Не беседовали сегодня';
+
+  @override
   String get openAlerts => 'Открытые вызовы';
 
   @override

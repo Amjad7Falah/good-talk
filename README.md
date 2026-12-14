@@ -29,7 +29,8 @@ Run the tests with `flutter test`.
 1. Choose **המכשיר של הדייר** (Resident's device), then **מרים לוי**.
 2. Tap **קריאה למטפל** (Call a caregiver). The screen shows the real status of the call.
 3. Tap **הדגמה** (Demo), choose **צוות** (Staff), and answer the call with **בדרך** (On my way).
-4. Choose **רכז** (Coordinator) to add a resident or edit a profile and consent.
+4. Choose **רכז** (Coordinator) for a separate board, where you can see whose consent is
+   missing, add a resident, or edit a profile and consent.
 
 ## Features in Sprint 01
 

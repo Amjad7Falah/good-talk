@@ -19,7 +19,8 @@
 
 One screen that shows staff who needs help now and who hasn't talked for a while. Open alerts
 are at the top, with two steps to answer them. Below is a list of all residents with the time
-of their last conversation.
+of their last conversation. The coordinator has their own version, built for managing profiles
+and consent.
 
 **Value:** a busy caregiver understands the situation at a glance.
 
@@ -37,7 +38,7 @@ staff phone, with live updates and notifications.
 | User | Needs | Can | Cannot |
 | --- | --- | --- | --- |
 | Staff | To see what's urgent, quickly | See alerts and residents, answer alerts, view a profile | Add or edit residents, read conversations |
-| Coordinator | The same, and to manage profiles | Everything staff can, and add or edit residents | Read conversations |
+| Coordinator | To manage profiles and see whose consent is missing | See and answer alerts, add and edit residents | Read conversations |
 
 There is no login this sprint. The role is chosen on the start screen for demonstration, and
 this is not a security measure.
@@ -69,6 +70,7 @@ This is our own design assessment, not a market study.
 | Resident list with room and last conversation | Must |
 | Sorting by last conversation | Must |
 | Opening a profile, and adding a resident (coordinator) | Must |
+| A separate coordinator board for profiles and consent | Must |
 | A list of handled alerts | Should |
 
 **Later:** secure login, notifications, sending an unanswered alert again after 3 minutes,
@@ -85,13 +87,15 @@ device status (connected or not), conversation summaries, and who handled each a
 | BOARD-3 | "On my way" changes a `Sent` alert to `Acknowledged` and saves the time. | FR-19 | Must |
 | BOARD-4 | "Handled" changes an `Acknowledged` alert to `Handled`, saves the time and removes it from the open alerts. | FR-19 | Must |
 | BOARD-5 | The list shows every resident's name, room and last conversation. With none, it says "Hasn't talked yet". | FR-23 | Must |
-| BOARD-6 | The list can be sorted from the longest time without a conversation to the most recent, and by name. Residents who haven't talked yet come first in the first sort. | US-7 | Must |
-| BOARD-7 | Residents with no conversation since yesterday are marked in words and with an icon. | US-7 | Must |
+| BOARD-6 | On the staff board, the list can be sorted from the longest time without a conversation to the most recent, and by name. Residents who haven't talked yet come first in the first sort. | US-7 | Must |
+| BOARD-7 | On the staff board, residents with no conversation since yesterday are marked in words and with an icon. | US-7 | Must |
 | BOARD-8 | Residents without valid consent are marked "No consent". | FR-2 | Must |
 | BOARD-9 | Tapping a resident opens their profile. | Section 10 | Must |
 | BOARD-10 | "Add resident" appears only in the Coordinator role. | Section 4 | Must |
 | BOARD-11 | Times are shown in Israel time. | Section 11 | Must |
 | BOARD-12 | Handled alerts can be viewed in a separate list, newest first. | Section 10 | Should |
+| BOARD-13 | The coordinator's board shows three counts: all residents, residents without consent, and residents who haven't talked today. | Section 4 | Must |
+| BOARD-14 | The coordinator's board shows every resident's consent status, with those without consent first. | FR-2 | Must |
 
 ## 9. User stories and use scenarios
 
@@ -102,6 +106,7 @@ device status (connected or not), conversation summaries, and who handled each a
 | BOARD-US-3 | As a staff member, I want to close an alert. | Given an `Acknowledged` alert, when "Handled" is tapped, then it leaves the open alerts and appears among the handled ones. |
 | BOARD-US-4 | As a staff member, I want to see who hasn't talked today. | Given a resident with no conversation since yesterday, when the board opens, then the date of their last conversation is shown, and the list can be sorted from oldest to newest. |
 | BOARD-US-5 | As a coordinator, I want to add a resident from the board. | Given the Coordinator role, then "Add resident" is shown. Given the Staff role, then it is not. |
+| BOARD-US-6 | As a coordinator, I want to see whose consent is missing. | Given Yosef has no consent, when the coordinator's board opens, then he is first, marked "No consent", and the count of residents without consent is 1. |
 
 **Main scenario**
 
@@ -127,13 +132,22 @@ device status (connected or not), conversation summaries, and who handled each a
 The wireframe shows the full product. Device status ("device offline") is not part of this
 sprint.
 
-**S-11 Staff board**
+**S-11 Staff board**, for staff
 
 | Area | Contents | Actions |
 | --- | --- | --- |
 | Open alerts | Alert cards, most urgent first | "On my way", "Handled" |
 | Residents | Name, room, last conversation, marks | Open a profile, change the sort |
-| Bottom | | "Add resident" (coordinator), "Handled alerts" |
+| Below the alerts | | "Handled alerts" |
+
+**S-11 Coordinator's board.** It has a dark blue title bar, so the two are easy to tell apart.
+
+| Area | Contents | Actions |
+| --- | --- | --- |
+| Open alerts | The same cards as on the staff board, shown only when there are any | "On my way", "Handled" |
+| Counts | Residents, without consent, haven't talked today | |
+| Profiles and consent | A card for each resident: name, room, consent, last conversation | "Add resident", edit a profile |
+| Bottom | | "Handled alerts" |
 
 **S-14 Alerts.** This sprint it shows handled alerts only. Open alerts are answered on S-11.
 

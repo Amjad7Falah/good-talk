@@ -87,6 +87,47 @@ void main() {
     expect(find.text(he.withdrawConsent), findsNothing);
   });
 
+  testWidgets('BOARD-13, BOARD-14: the coordinator sees consent at a glance', (
+    tester,
+  ) async {
+    final app = TestApp();
+    await app.start(tester);
+    await app.store.startConversation(miriam, Topic.past);
+    await tester.tapText(he.startCoordinator);
+
+    Finder count(String label, String number) => find.descendant(
+      of: find.ancestor(
+        of: find.text(label),
+        matching: find.byType(MergeSemantics),
+      ),
+      matching: find.text(number),
+    );
+    expect(count(he.residents, '3'), findsOneWidget);
+    expect(count(he.countNoConsent, '1'), findsOneWidget);
+    expect(count(he.countNotToday, '2'), findsOneWidget);
+
+    expect(find.text(he.noConsent), findsOneWidget);
+    expect(find.text(he.consentValid), findsNWidgets(2));
+    double top(String name) => tester.getTopLeft(find.textContaining(name)).dy;
+    expect(top('יוסף'), lessThanOrEqualTo(top('מרים')));
+    expect(top('יוסף'), lessThan(top('سميرة')));
+  });
+
+  testWidgets('BOARD-1, BOARD-3: the coordinator can answer alerts too', (
+    tester,
+  ) async {
+    final app = TestApp();
+    await app.start(tester);
+    await app.alerts.callForHelp(miriam, quote: 'כואב לי בחזה');
+    await tester.tapText(he.startCoordinator);
+    expect(
+      tester.getTopLeft(find.text('"כואב לי בחזה"')).dy,
+      lessThan(tester.getTopLeft(find.text(he.countNoConsent)).dy),
+    );
+    await tester.tapText(he.onMyWay);
+    expect(app.alerts.all.single.status, AlertStatus.acknowledged);
+  });
+
   testWidgets(
     'PROF-US-2, PROF-US-3: missing fields, then saved without consent',
     (tester) async {
@@ -110,7 +151,7 @@ void main() {
       expect(added.fullName, 'רחל כהן');
       expect(added.hobbies, ['סריגה', 'קריאה']);
       expect(added.hasValidConsent, isFalse);
-      expect(find.text(he.staffBoard), findsOneWidget);
+      expect(find.text(he.coordinatorBoard), findsOneWidget);
     },
   );
 
@@ -180,7 +221,7 @@ void main() {
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     await tester.tapText(he.leave);
-    expect(find.text(he.staffBoard), findsOneWidget);
+    expect(find.text(he.coordinatorBoard), findsOneWidget);
     expect(app.store.residentById(miriam)!.room, '12');
   });
 

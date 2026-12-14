@@ -7,12 +7,14 @@ import '../l10n/gen/app_localizations.dart';
 /// Returns to the start screen (HOME-12). It exists only while the app has no
 /// login or device pairing, and is not part of the resident's design.
 class DemoButton extends StatelessWidget {
-  const DemoButton({super.key});
+  const DemoButton({super.key, this.color = AppColors.softInk});
+
+  final Color color;
 
   @override
   Widget build(BuildContext context) => TextButton.icon(
     style: TextButton.styleFrom(
-      foregroundColor: AppColors.softInk,
+      foregroundColor: color,
       visualDensity: VisualDensity.compact,
     ),
     onPressed: () {

@@ -129,6 +129,18 @@ class AppLocalizationsHe extends AppLocalizations {
   String get staffBoard => 'לוח הצוות';
 
   @override
+  String get coordinatorBoard => 'לוח הרכז';
+
+  @override
+  String get profilesAndConsent => 'פרופילים והסכמות';
+
+  @override
+  String get countNoConsent => 'ללא הסכמה';
+
+  @override
+  String get countNotToday => 'לא שוחחו היום';
+
+  @override
   String get openAlerts => 'קריאות פתוחות';
 
   @override

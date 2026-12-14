@@ -12,11 +12,10 @@ import 'staff_role.dart';
 
 enum _Sort { lastConversation, name }
 
-/// S-11: who needs help now, and who hasn't talked for a while (PRD 6).
+/// S-11 for staff: who needs help now, and who hasn't talked for a while (PRD 6).
+/// The coordinator has their own version, `CoordinatorBoardScreen`.
 class StaffBoardScreen extends StatefulWidget {
-  const StaffBoardScreen({super.key, required this.role});
-
-  final StaffRole role;
+  const StaffBoardScreen({super.key});
 
   @override
   State<StaffBoardScreen> createState() => _StaffBoardScreenState();
@@ -25,10 +24,10 @@ class StaffBoardScreen extends StatefulWidget {
 class _StaffBoardScreenState extends State<StaffBoardScreen> {
   var _sort = _Sort.lastConversation;
 
-  void _openProfile(Resident? resident) => Navigator.of(context).push(
+  void _openProfile(Resident resident) => Navigator.of(context).push(
     MaterialPageRoute<void>(
       builder: (_) =>
-          ResidentProfileScreen(role: widget.role, residentId: resident?.id),
+          ResidentProfileScreen(role: StaffRole.staff, residentId: resident.id),
     ),
   );
 
@@ -126,14 +125,6 @@ class _StaffBoardScreenState extends State<StaffBoardScreen> {
                     onTap: () => _openProfile(resident),
                   ),
                 ),
-              if (widget.role.canEditProfiles) ...[
-                const SizedBox(height: 8),
-                FilledButton.icon(
-                  onPressed: () => _openProfile(null),
-                  icon: const Icon(Icons.person_add_alt_1_rounded),
-                  label: Text(texts.addResident),
-                ),
-              ],
             ],
           ),
         ),

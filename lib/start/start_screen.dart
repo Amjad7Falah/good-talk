@@ -4,8 +4,8 @@ import '../core/app_scope.dart';
 import '../core/theme.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../resident/resident_home_screen.dart';
+import '../staff/coordinator_board_screen.dart';
 import '../staff/staff_board_screen.dart';
-import '../staff/staff_role.dart';
 
 /// The first screen of the demo (HOME-11). It stands in for device pairing and
 /// staff login, and is not a security measure.
@@ -47,9 +47,9 @@ class StartScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
-    void openBoard(StaffRole role) => Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => StaffBoardScreen(role: role)),
-    );
+    void openBoard(Widget board) =>
+        Navigator.of(context)
+            .push(MaterialPageRoute<void>(builder: (_) => board));
     return Scaffold(
       body: SafeArea(
         child: Center(
@@ -90,12 +90,12 @@ class StartScreen extends StatelessWidget {
                   _Choice(
                     icon: Icons.medical_services_rounded,
                     label: texts.startStaff,
-                    onTap: () => openBoard(StaffRole.staff),
+                    onTap: () => openBoard(const StaffBoardScreen()),
                   ),
                   _Choice(
                     icon: Icons.assignment_ind_rounded,
                     label: texts.startCoordinator,
-                    onTap: () => openBoard(StaffRole.coordinator),
+                    onTap: () => openBoard(const CoordinatorBoardScreen()),
                   ),
                   TextButton.icon(
                     onPressed: () => _reset(context),
