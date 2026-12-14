@@ -11,8 +11,8 @@
 | Course | Developing Smart Mobile Apps with AI, Kinneret College, 2026-27 |
 | Lecturer | Khalid Zoabi |
 | Sprint | Sprint 01, due 15.12.2026 |
-| Version | 1.0, 12.12.2026 |
-| Status | Draft, waiting for team approval |
+| Version | 1.1, 14.12.2026 |
+| Status | Built in Sprint 01 |
 | Main PRD items | FR-6, FR-8 to FR-13, FR-20, FR-21; US-1, US-2, US-9; screen S-2 |
 
 ## 2. Product summary and vision
@@ -87,7 +87,7 @@ mid-conversation, adjustable speaking pace, summaries, and conversations in Russ
 | CONV-3 | If the detail is missing, matches a topic to avoid or is blocked by the output filter (feature 2), the companion asks an open question instead. | FR-8 | Must |
 | CONV-4 | When the companion finishes speaking, the app starts listening by itself. No button is needed. | FR-9 | Must |
 | CONV-5 | Every recognized sentence goes through the safety check (feature 2) before any reply is chosen. | FR-16, FR-17 | Must |
-| CONV-6 | The reply is chosen by topic and by words in the sentence. If nothing matches, the companion gives a warm general reply. | FR-9 | Must |
+| CONV-6 | The reply is chosen by words in the sentence, such as the sea, family or music. If nothing matches, the companion gives a warm general reply that fits the topic. | FR-9 | Must |
 | CONV-7 | Each reply has at most 2 short sentences and at most 1 question. | FR-11 | Must |
 | CONV-8 | The companion's current sentence is shown in large text, with "Listening" or "Speaking". | FR-10 | Must |
 | CONV-9 | A repeated question gets a full, warm answer, with no mention that it was asked before. | FR-12 | Must |
@@ -113,8 +113,8 @@ mid-conversation, adjustable speaking pace, summaries, and conversations in Russ
 **Main scenario**
 
 1. Miriam taps "Journey to the past".
-2. The companion says: "Hello Miriam, I hear you grew up in Haifa. What did you
-   love there?"
+2. The companion says: "Hello Miriam, I hear you're from Haifa. What did you love
+   there?"
 3. Miriam says: "I loved the sea."
 4. The safety check returns OK.
 5. The companion says: "The sea sounds lovely. What did you like doing there?"
@@ -127,10 +127,13 @@ The lines are shown here in English. The app uses Hebrew and Arabic.
 | Situation | What happens |
 | --- | --- |
 | Speech not recognized | "Sorry, I didn't hear well. Could you say that again?" |
-| No microphone permission, or the device has no speech recognition | The screen shows "Call a caregiver to turn on talking", and staff get a setup alert if CALL-12 (Should, feature 3) is built |
+| No microphone permission, or the device has no speech recognition | The screen shows "Call a caregiver to turn on talking", and staff get a setup alert (CALL-12, feature 3) |
 | Speech recognition stops working, for example with no internet | "I need a moment to rest, let's talk again soon", then home. "Call a caregiver" still works |
 | No voice for the language on the device | The large text still appears, and the conversation continues |
 | Several taps on a topic | Only one conversation opens |
+| "What did you say?" | The companion says its last sentence again |
+| "What day is it?" or "Where am I?" | The staff will be happy to answer, and the companion asks about something else. It never corrects the resident |
+| The resident pauses in the middle of a sentence | After 1.8 seconds of quiet the sentence counts as finished |
 | Distress detected | The caregiver screen opens (feature 3), and listening pauses until the resident returns |
 
 ## 10. Screens and user experience
@@ -188,7 +191,7 @@ caregiver (3).
 
 | Risk or assumption | Response |
 | --- | --- |
-| **[Assumption]** Built-in recognition is good enough in Hebrew and Arabic | Test it before building. If it fails, this PRD is updated and another recognition service is considered |
+| Built-in recognition must be good enough in Hebrew and Arabic | Tested on 14.12.2026 in Chrome with three sentences in each language by one speaker, all correct. Older speakers are not tested yet |
 | A computer may have no Hebrew or Arabic voice | Large text always appears |
 | Prepared replies may not fit what was said | Warm general replies that suit most sentences |
 | The companion hears its own voice | It listens only after it finishes speaking |

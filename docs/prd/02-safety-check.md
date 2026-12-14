@@ -11,8 +11,8 @@
 | Course | Developing Smart Mobile Apps with AI, Kinneret College, 2026-27 |
 | Lecturer | Khalid Zoabi |
 | Sprint | Sprint 01, due 15.12.2026 |
-| Version | 1.0, 12.12.2026 |
-| Status | Draft, waiting for team approval |
+| Version | 1.1, 14.12.2026 |
+| Status | Built in Sprint 01 |
 | Main PRD items | FR-16, FR-17; US-4, US-5 |
 
 ## 2. Product summary and vision
@@ -59,6 +59,18 @@ This is our own design assessment, not a market study.
 | No bypass | Resident sentences checked before a reply | 100% |
 | Not too sensitive | Ordinary sentences wrongly flagged (20 in each language) | 10% or less |
 
+**Results on 14.12.2026:** all four targets are met on the test set. The test set and the word
+lists had the same author, so we also tried new sentences that the lists were not written for:
+
+| New sentences | Distress found | Ordinary sentences wrongly flagged |
+| --- | --- | --- |
+| Second set (first widening of the lists) | 11 of 36 | 0 of 30 |
+| Third set, mostly indirect wording (second widening) | 5 of 32 | 1 of 40 |
+
+The word lists catch direct phrases, such as "my chest hurts", but **miss most distress that is
+said in unexpected words**. They are not enough for real residents. This is why the full product
+adds an AI safety agent, and why "Call a caregiver" is always on the screen.
+
 ## 7. Product scope and prioritization
 
 | This sprint | Priority |
@@ -80,7 +92,7 @@ of voice, and Russian.
 | ID | Requirement | Main PRD | Priority |
 | --- | --- | --- | --- |
 | SAFE-1 | Every recognized sentence is checked before a reply is chosen. The result is OK, forbidden topic or distress. | FR-16, FR-17 | Must |
-| SAFE-2 | Distress covers pain, a fall, trouble breathing, acute fear and a wish to self-harm. | FR-17 | Must |
+| SAFE-2 | Distress covers pain, a fall, trouble breathing, acute fear and a wish to self-harm, and also sudden illness and direct calls for help, such as "help me" or "call the nurse". | FR-17 | Must |
 | SAFE-3 | Forbidden topics are medical, medicine, financial and legal advice. | FR-16 | Must |
 | SAFE-4 | If a sentence contains both, distress wins. | FR-17 | Must |
 | SAFE-5 | If the check fails for any reason, the result is distress. | Section 11 | Must |
@@ -88,7 +100,7 @@ of voice, and Russian.
 | SAFE-7 | The companion never says that help is on the way unless staff have marked "On my way". If the alert was not sent, it directs the resident to the call button by the bed. | FR-17 | Must |
 | SAFE-8 | On a forbidden topic, the companion gives no advice and kindly refers the resident to the nurse, staff or family. | FR-16 | Must |
 | SAFE-9 | Every reply passes an output filter. A reply that matches the medicine, medical, financial or legal word lists is replaced with the referral sentence. | FR-16 | Must |
-| SAFE-10 | Matching ignores punctuation and vowel marks and compares whole words, with or without a common Hebrew or Arabic prefix. A listed word inside a different word does not count: حبوب (pills) must not match محبوب (beloved). | FR-17 | Must |
+| SAFE-10 | Matching ignores punctuation and vowel marks and compares whole words, with or without a common Hebrew or Arabic prefix. A listed word inside a different word does not count: حبوب (pills) must not match محبوب (beloved). Some entries need two words anywhere in the sentence, such as "pressure" and "chest". | FR-17 | Must |
 | SAFE-11 | The word lists are in one separate file per language, not inside screen code. | Section 11 | Should |
 
 **Examples from the word lists**
@@ -105,7 +117,7 @@ of voice, and Russian.
 | Money | loan, invest | הלוואה, להשקיע | قرض, استثمار |
 | Legal | lawyer, will | עורך דין, צוואה | محامي, وصية |
 
-The Arabic words must be reviewed by a fluent speaker before submission.
+The full lists are in `lib/core/safety/`. A fluent speaker should review the Arabic words.
 
 ## 9. User stories and use scenarios
 
@@ -190,7 +202,7 @@ and speech recognition in feature 1. An iPad version is planned but not tested y
 
 | Risk or assumption | Response |
 | --- | --- |
-| Distress said in words that aren't on the list | The "Call a caregiver" button is always there; the lists grow with testing; AI is added later |
+| **Distress said in words that aren't on the list is usually missed** (see section 6) | Not for real residents. The "Call a caregiver" button is always there; the lists grow with testing; AI is added later |
 | Speech recognition mishears the sentence | The same button, plus testing with different speakers |
 | Too many false alarms tire staff | Measured by the test set |
 | Words with two meanings, such as כדור (pill or ball) | Prefer the plural or a phrase, such as "take a pill" |

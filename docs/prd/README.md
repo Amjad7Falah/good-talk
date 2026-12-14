@@ -54,5 +54,5 @@ resident's language; staff screens are in Hebrew.
 | Samira Khoury | Arabic | 9 | Yes | Arabic |
 | Yosef Dahan | Hebrew | 7 | No | No consent, no conversation |
 
-**Build order.** 4 → 5 → 3 → 1 → 2 → 6. Speech recognition in Hebrew and Arabic is tested
-before feature 1 is built.
+**Build order.** 4 → 5 → 3 → 6 → 2 → 1. Speech recognition in Hebrew and Arabic was tested
+before feature 1 was built.

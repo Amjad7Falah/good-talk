@@ -11,8 +11,8 @@
 | Course | Developing Smart Mobile Apps with AI, Kinneret College, 2026-27 |
 | Lecturer | Khalid Zoabi |
 | Sprint | Sprint 01, due 15.12.2026 |
-| Version | 1.0, 12.12.2026 |
-| Status | Draft, waiting for team approval |
+| Version | 1.1, 14.12.2026 |
+| Status | Built in Sprint 01 |
 | Main PRD items | FR-5, FR-6, FR-32; US-1; screen S-1 |
 
 ## 2. Product summary and vision
