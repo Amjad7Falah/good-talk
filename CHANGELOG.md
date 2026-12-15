@@ -2,6 +2,14 @@
 
 Newest first. Each entry names the PRD requirements it touches.
 
+## 2026-12-15: A faster safety check
+
+**Fixed**
+- The word-list safety check (FR-16, FR-17, SAFE-10) split a sentence again for every part of every
+  "all parts anywhere" entry. A 67-word sentence took 26 to 99 ms, close to the 100 ms limit, and the
+  timing test failed when the computer was busy. The sentence is now split once: 2 to 6 ms. What is
+  found has not changed.
+
 ## 2026-12-15: Project notes and the PRD in the repository
 
 **Added**

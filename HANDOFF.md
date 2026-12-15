@@ -327,6 +327,19 @@ resident) and `safety.md` (help, staff or chat). There is no memory agent yet.
 
 ## Testing record
 
+### 2026-12-15: Check before submitting, and a faster safety check
+
+| Check | Result |
+| --- | --- |
+| `dart format`, `flutter analyze` | Clean |
+| `flutter test` | 198 of 198 passed (11 minutes, with the emulator running) |
+| Safety check speed, 67-word Arabic sentence | 26 to 99 ms before, 2 to 6 ms after; one sentence about 3 ms |
+| Repository and its whole history | No keys, no ID numbers, one author with GitHub's private address |
+| App on the Pixel 8 emulator (release build) | Opens on the start screen |
+
+Not tested: the safety lists on new sentences after the change (the same tests pass, and the matching
+logic is the same); a real phone; the AI server from Android (it only accepts the browser).
+
 ### 2026-12-15: A spoken welcome on the home screen
 
 | Check | Result |

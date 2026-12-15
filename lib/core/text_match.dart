@@ -17,6 +17,8 @@ const _prefixes = [
 final _marks = RegExp('[֑-ֽֿ-ׇؐ-ًؚ-ٰٟـء]');
 final _insideWord = RegExp('["\'׳״]');
 final _notWord = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
+final _alef = RegExp('[أإآٱ]');
+final _yeh = RegExp('[ىئ]');
 
 /// Splits a sentence into words that can be compared. Vowel marks and
 /// punctuation are dropped, and Arabic letters that people and speech
@@ -25,8 +27,8 @@ List<String> wordsOf(String text) => text
     .toLowerCase()
     .replaceAll(_marks, '')
     .replaceAll(_insideWord, '')
-    .replaceAll(RegExp('[أإآٱ]'), 'ا')
-    .replaceAll(RegExp('[ىئ]'), 'ي')
+    .replaceAll(_alef, 'ا')
+    .replaceAll(_yeh, 'ي')
     .replaceAll('ؤ', 'و')
     .replaceAll('ة', 'ه')
     .split(_notWord)
@@ -56,13 +58,17 @@ class PhraseList {
   final List<({List<String> words, bool exact})> _phrases;
   final List<List<PhraseList>> _together;
 
-  bool isIn(String sentence) =>
-      _hasPhrase(sentence) ||
-      _together.any((parts) => parts.every((part) => part.isIn(sentence)));
+  bool isIn(String sentence) => _isIn(_Words(sentence));
 
-  bool _hasPhrase(String sentence) {
-    final words = wordsOf(sentence);
-    final forms = [for (final word in words) _formsOf(word)];
+  // The sentence is split once and shared by every entry and part, so a long
+  // sentence stays fast however many entries the list has.
+  bool _isIn(_Words sentence) =>
+      _hasPhrase(sentence) ||
+      _together.any((parts) => parts.every((part) => part._isIn(sentence)));
+
+  bool _hasPhrase(_Words sentence) {
+    final words = sentence.words;
+    final forms = sentence.forms;
     return _phrases.any((phrase) {
       for (
         var start = 0;
@@ -86,6 +92,16 @@ class PhraseList {
     final words = wordsOf(sentence).join(' ');
     return _phrases.any((phrase) => phrase.words.join(' ') == words);
   }
+}
+
+/// A sentence split into words, with the forms of each word without prefixes.
+class _Words {
+  _Words(String sentence) : words = wordsOf(sentence) {
+    forms = [for (final word in words) _formsOf(word)];
+  }
+
+  final List<String> words;
+  late final List<Set<String>> forms;
 }
 
 /// Whether two texts have a word in common, with or without prefixes.
