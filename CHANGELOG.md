@@ -1,0 +1,165 @@
+# Changelog
+
+Newest first. Each entry names the PRD requirements it touches.
+
+## 2026-12-15: Project notes and the PRD in the repository
+
+**Added**
+- `CLAUDE.md`, `HANDOFF.md`, `CHANGELOG.md` and the main PRD (`docs/PRD-good-talk-v1.2-EN.pdf`) are
+  in the repository, so the whole team works from the same notes.
+
+**Changed**
+- The PRD in the repository has the students' ID numbers removed. No requirement changed.
+
+## 2026-12-15: A spoken welcome on the home screen
+
+**Added**
+- S-1: the companion greets the resident, asks what to talk about, and listens (HOME-13 to HOME-18,
+  FR-6, FR-8). The resident can say a topic in Hebrew or Arabic. Any other sentence opens a free chat
+  that answers it.
+- A touch on the companion starts the welcome again after a silence.
+- Every sentence on S-1 goes through the safety check first (FR-16, FR-17).
+- `test/welcome_test.dart` and `test/home_words_test.dart`.
+
+**Changed**
+- A conversation that follows the welcome goes on without a second hello (CONV-1).
+- PRDs 1 and 5.
+
+**Fixed**
+- The welcome could be silent in Chrome with the device's voice: the browser's voices weren't loaded
+  yet. The app now waits up to 3 seconds for them, and tries a refused sentence once more.
+- "Not so good" got a happy prepared reply, because "good" is in it.
+- Listening that was stopped could start again next to a newer one.
+
+## 2026-12-15: A room for the companion
+
+**Added**
+- The robot stands on a windowsill on the start, home and conversation screens. The window shows
+  the hills of the Galilee, and the sky follows the real time of day in Israel, like the greeting.
+- Drawings for the four states of a call on S-3 (FR-17, US-12). The background turns from pink to
+  calm green only after staff answered.
+- A door sign with the room number on every staff row, alert and resident list.
+- Tests: the view matches the greeting, the colors of S-3, balanced lines, and the longest names.
+
+**Changed**
+- The speech bubble always has the same size, so nothing moves between sentences. Larger words,
+  and lines of about the same length (FR-8, NFR-7).
+- One style for buttons, fields and dialogs on the staff screens.
+- S-1: the robot stands in the middle above the greeting and the topics, in front of three or five
+  arched windows.
+- PRDs 1 and 5: the new home screen, and no volume buttons.
+
+**Removed**
+- Volume − and Volume + (FR-32, HOME-6, HOME-7). The companion speaks at full volume, and the
+  device's own buttons change it.
+
+## 2026-12-14: New look, and a talking companion
+
+**Added**
+- The companion is now a small robot built like an old table radio (FR-8, FR-9). It speaks,
+  listens, thinks, sleeps and blinks. Its mouth moves only while the voice can be heard.
+- Drawings for the four topics, a speech bubble, the Rubik font (bundled), and app icons.
+- README: a picture of the resident's screens, and how to run on Android.
+
+**Changed**
+- New colors on every screen, buttons shaped like radio keys (NFR-7), and plainer staff boards.
+- Phones get lower buttons, so the sentence still fits. Tablets keep 2.5 cm.
+- PRDs 1 to 6: the companion, and that the app opens on Android.
+
+**Fixed**
+- The app opens on the Android emulator. The earlier white screen was seen only with the slow
+  debug build.
+
+## 2026-12-14: AI replies and a natural voice
+
+**Added**
+- Replies from Google Gemini that fit what was said, and a natural AI voice (FR-9 to FR-12). The
+  prepared replies and the voice of the device stay as a backup.
+- The model also judges every sentence that the word lists let through, and can call a caregiver
+  or refer to staff (FR-16, FR-17). It can't cancel what the word lists decided.
+- `functions/server.py`: a small local server that holds the AI key (NFR-3), with the first
+  versioned prompts in `functions/prompts/`.
+- Checks in code on every AI reply, "Thinking" on the conversation screen, and a live check with
+  difficult sentences, `test/safety/live_ai_check.dart`.
+
+**Fixed**
+- A greeting such as "hey" got an unrelated reply. It now gets a greeting, also without AI.
+
+**Changed**
+- PRD 1 and PRD 2: the AI model, what it receives, its limits and the new safety results.
+
+## 2026-12-14: Conversation screen and safety check
+
+**Added**
+- Spoken conversations in Hebrew and Arabic, with prepared replies that fit what the resident
+  says (FR-6, FR-8 to FR-13, FR-20, FR-21). The topic buttons open them.
+- A safety check on every sentence, an output filter on everything said, and a safety test set
+  (FR-16, FR-17).
+- A setup alert when the microphone is missing or not allowed.
+- 60 sentences for the companion, also in Russian for later.
+
+**Fixed**
+- In browsers, a sentence that came right after an interrupted one was not spoken.
+- S-3 stops speaking when it starts to close, so it can't cut off the conversation.
+
+**Changed**
+- All six PRDs match the app. PRD 2 reports what the word lists miss.
+
+## 2026-12-14: A separate board for the coordinator
+
+**Added**
+- The coordinator's own board: counts, each resident's consent status with missing consent
+  first, and "Add resident" at the top (FR-1, FR-2, FR-23). Alerts still come first.
+
+**Changed**
+- The staff board is now only for staff, and no longer has the coordinator's controls.
+- PRD 6: BOARD-13, BOARD-14 and BOARD-US-6 were added, with a description of the new board.
+
+## 2026-12-13: First four features
+
+**Added**
+- Resident profile and consent, with three made-up residents (FR-1, FR-2).
+- Resident home screen in Hebrew and Arabic, with volume and a start screen (FR-5, FR-32).
+  The topic buttons wait for the conversation screen (FR-6).
+- Call a caregiver, with one alert per event and its real status (FR-17, FR-18).
+- Staff board with alerts, residents and handled alerts (FR-19, FR-23).
+- A speech test for developers, and microphone permissions on Android and iOS.
+- Tests for the user stories of these features.
+
+**Changed**
+- PRD 1: the gentle ending after silence is a Should. PRD 2: word matching is simpler, and the
+  main scenario was added. PRD 3: edge cases were added. PRD 4: a wireframe was added.
+
+## 2026-12-12: Sprint 01 PRDs
+
+Documents only; no requirement is implemented yet.
+
+**Added**
+- Six feature PRDs in `docs/prd/`, with PDF copies: conversation screen, safety check, call a
+  caregiver, resident profile and consent, resident home screen, and staff board. They cover
+  parts of FR-1, FR-2, FR-5, FR-6, FR-8 to FR-13, FR-16 to FR-23 and FR-32.
+- An overview with responsibilities and the decisions all six share.
+- `tool/prd_pdf`: exports the PRDs to PDF.
+
+**Changed**
+- `HANDOFF.md`: where Sprint 01 differs from the main PRD.
+
+## 2026-12-12: Project setup
+
+Groundwork only; no PRD requirement is complete yet.
+
+**Added**
+- Flutter project `good_talk` for Android, web and iOS.
+- Localization in Hebrew, Arabic and Russian, with text direction following the language
+  (groundwork for FR-22 and NFR-7).
+- A placeholder screen showing the app name.
+- Tests for text direction and for matching keys in every language file.
+- `.gitignore` rules for secrets, Firebase and Cloud Functions files.
+- `HANDOFF.md`, `CHANGELOG.md` and `README.md`.
+
+**Changed**
+- Development runs on Android and in Chrome as well as iPad, because the team has no Mac.
+  The PRD says iPadOS only; see "Differences from the PRD" in `HANDOFF.md`.
+- `CLAUDE.md`: placeholders filled in or moved to the open questions in `HANDOFF.md`.
+- The planned backend language is Python.
+- The PRD moved to `docs/PRD-good-talk-v1.2-EN.pdf`.
