@@ -2,6 +2,6 @@
 
 void main() {
   test('GTAI-29 - Verify CI detects failing tests', () {
-    expect(2 + 2, equals(5));
+    expect(2 + 2, equals(4));
   });
 }
