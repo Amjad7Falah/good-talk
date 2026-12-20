@@ -81,3 +81,38 @@ products, so use made-up details only.
 | Safety check | Working, with word lists and an AI model as a second layer |
 
 Each feature has its own PRD in [docs/prd/](docs/prd/README.md).
+
+## Development Workflow and Git Conventions
+
+### Branch Naming
+- The main branch contains the shared project code.
+- Create a separate branch for each Jira work item.
+- Use the naming format: GTAI-<issue-number>-<short-description>.
+- Example: GTAI-29-github-actions.
+
+### Commit Conventions
+- Include the Jira issue key in every commit message.
+- Write a clear description of the change.
+- Mark AI-assisted contributions with [ai-assisted].
+
+### Pull Request Process
+1. Create a dedicated branch from main.
+2. Implement and test the changes.
+3. Push the branch to GitHub.
+4. Open a pull request referencing the Jira issue.
+5. Request a code review from the other team member.
+6. Verify that all required CI checks pass.
+7. Merge only after human approval.
+
+### Quality Checks
+Run the following commands before submitting changes:
+
+- flutter pub get
+- flutter analyze
+- flutter test --coverage
+
+### Security Guidelines
+- Never commit API keys, passwords or access tokens.
+- Store sensitive configuration in ignored environment files.
+- Use fictional resident information during development.
+- Review staged files before committing.
