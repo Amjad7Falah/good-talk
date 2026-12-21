@@ -1,0 +1,110 @@
+[
+  {
+    "language": "ar-IL",
+    "condition": "Normal",
+    "reference": "أريد أن أشرب كوباً من الماء",
+    "transcript": "اريد ان اشرب كوب من الماء",
+    "wordEdits": 4,
+    "referenceWords": 6,
+    "werPercent": 66.7,
+    "speechEndToResultMs": null,
+    "manualEndToResultMs": 571,
+    "listeningToResultMs": 3052
+  },
+  {
+    "language": "ar-IL",
+    "condition": "Normal",
+    "reference": "أنا أحب الجلوس في الحديقة",
+    "transcript": "انا احب الجلوس في الحديقه",
+    "wordEdits": 3,
+    "referenceWords": 5,
+    "werPercent": 60,
+    "speechEndToResultMs": null,
+    "manualEndToResultMs": 480,
+    "listeningToResultMs": 3132
+  },
+  {
+    "language": "ar-IL",
+    "condition": "Normal",
+    "reference": "أحب الاستماع إلى الموسيقى القديمة",
+    "transcript": "احب الاستماع الى الموسيقى القديمه",
+    "wordEdits": 3,
+    "referenceWords": 5,
+    "werPercent": 60,
+    "speechEndToResultMs": null,
+    "manualEndToResultMs": 401,
+    "listeningToResultMs": 3856
+  },
+  {
+    "language": "he-IL",
+    "condition": "Normal",
+    "reference": "אני רוצה לשתות כוס מים",
+    "transcript": "אני רוצה לשתות כוס מים",
+    "wordEdits": 0,
+    "referenceWords": 5,
+    "werPercent": 0,
+    "speechEndToResultMs": null,
+    "manualEndToResultMs": 698,
+    "listeningToResultMs": 5382
+  },
+  {
+    "language": "he-IL",
+    "condition": "Normal",
+    "reference": "אני אוהב לשבת בגינה",
+    "transcript": "אני אוהב לשבת בגינה",
+    "wordEdits": 0,
+    "referenceWords": 4,
+    "werPercent": 0,
+    "speechEndToResultMs": null,
+    "manualEndToResultMs": 546,
+    "listeningToResultMs": 3833
+  },
+  {
+    "language": "he-IL",
+    "condition": "Normal",
+    "reference": "אני אוהב לשמוע מוזיקה ישנה",
+    "transcript": "אני אוהב לשמוע מוזיקה ישנה",
+    "wordEdits": 0,
+    "referenceWords": 5,
+    "werPercent": 0,
+    "speechEndToResultMs": null,
+    "manualEndToResultMs": 481,
+    "listeningToResultMs": 3554
+  },
+  {
+    "language": "ru-RU",
+    "condition": "Normal",
+    "reference": "Я хочу выпить стакан воды",
+    "transcript": "Я хочу выпить стакан воды",
+    "wordEdits": 0,
+    "referenceWords": 5,
+    "werPercent": 0,
+    "speechEndToResultMs": 47,
+    "manualEndToResultMs": 132,
+    "listeningToResultMs": 4396
+  },
+  {
+    "language": "ru-RU",
+    "condition": "Normal",
+    "reference": "Я люблю сидеть в саду",
+    "transcript": "Я люблю сидеть в саду",
+    "wordEdits": 0,
+    "referenceWords": 5,
+    "werPercent": 0,
+    "speechEndToResultMs": null,
+    "manualEndToResultMs": 255,
+    "listeningToResultMs": 4847
+  },
+  {
+    "language": "ru-RU",
+    "condition": "Normal",
+    "reference": "Я люблю слушать старую музыку",
+    "transcript": "Я люблю слушать старую музыку",
+    "wordEdits": 0,
+    "referenceWords": 5,
+    "werPercent": 0,
+    "speechEndToResultMs": 115,
+    "manualEndToResultMs": null,
+    "listeningToResultMs": 5063
+  }
+]

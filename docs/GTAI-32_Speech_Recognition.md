@@ -52,3 +52,31 @@ On the target Android tablet, log speech end, final transcript and reply start s
 - [MDN – SpeechRecognition](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition)
 - [Microsoft – Speech language support](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support)
 - [Microsoft – Speech recognition and silence timeouts](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-recognize-speech)
+
+## Nine normal-speed speech trials
+
+On 21 December 2026, six of nine browser transcripts matched the reference exactly. The tester read Arabic and Hebrew phrases and used synthetic Russian playback. Each phrase was tested once per language. No residents participated.
+
+| Language | Phrase | Edits / words | WER | Click ms | Browser ms |
+| --- | --- | --- | --- | --- | --- |
+| Arabic | Water | 4 / 6 | 66.7% | 571 | — |
+| Arabic | Garden | 3 / 5 | 60% | 480 | — |
+| Arabic | Music | 3 / 5 | 60% | 401 | — |
+| Hebrew | Water | 0 / 5 | 0% | 698 | — |
+| Hebrew | Garden | 0 / 4 | 0% | 546 | — |
+| Hebrew | Music | 0 / 5 | 0% | 481 | — |
+| Russian | Water | 0 / 5 | 0% | 132 | 47 |
+| Russian | Garden | 0 / 5 | 0% | 255 | — |
+| Russian | Music | 0 / 5 | 0% | — | 115 |
+
+Mean click-to-transcript delay was 484 ms for Arabic (3 trials), 575 ms for Hebrew (3) and 193.5 ms for Russian (2). The tester marked the end by clicking Finished speaking. Reaction time affects these estimates.
+
+The browser supplied speech-end timestamps only for Russian water and music. Their delays were 47 and 115 ms. Dashes mean unavailable. Neither timing measures the AI reply. Different input sources and missing values prevent a fair speed ranking.
+
+Arabic had 10 edits across 16 reference words, giving 62.5% pooled word error rate. Averaging the three phrase percentages equally gives 62.2%. Spelling differences such as أريد versus اريد contributed to the count. Hebrew and Russian had zero edits in these samples.
+
+Keep the prototype for further testing. Repeat with controlled pauses on Android before selecting a provider. Azure was reviewed through documentation only. These results cannot establish performance for older residents.
+
+[Raw trial data](GTAI-32_timing_v2.json) · The export also includes listening-to-result time, which includes the speech itself.
+
+AI assistance · ChatGPT helped prepare the timing page, check the calculations and draft this follow-up.
