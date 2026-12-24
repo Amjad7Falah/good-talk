@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:good_talk/core/demo_accounts.dart';
 import 'package:good_talk/core/israel_time.dart';
 import 'package:good_talk/core/models.dart';
 
@@ -14,7 +15,7 @@ void main() {
     final app = TestApp();
     await app.start(tester);
     await app.alerts.callForHelp(miriam, quote: 'כואב לי בחזה');
-    await tester.tapText(he.startStaff);
+    await tester.signIn(DemoStaffAccounts.caregiver);
     expect(find.text('"כואב לי בחזה"'), findsOneWidget);
     // Once in the alert and once in the resident list.
     expect(find.text('מרים לוי'), findsNWidgets(2));
@@ -31,7 +32,7 @@ void main() {
       final app = TestApp();
       await app.start(tester);
       await app.alerts.callForHelp(miriam);
-      await tester.tapText(he.startStaff);
+      await tester.signIn(DemoStaffAccounts.caregiver);
       await tester.tapText(he.onMyWay);
       expect(app.alerts.all.single.status, AlertStatus.acknowledged);
       await tester.tapText(he.handledAction);
@@ -53,7 +54,7 @@ void main() {
     await app.store.startConversation(samira, Topic.past);
     app.now = morning;
     await app.store.startConversation(miriam, Topic.past);
-    await tester.tapText(he.startStaff);
+    await tester.signIn(DemoStaffAccounts.caregiver);
 
     expect(find.text(he.notToday), findsOneWidget);
     expect(find.text(he.neverTalked), findsOneWidget);
@@ -83,7 +84,7 @@ void main() {
     tester,
   ) async {
     await TestApp().start(tester);
-    await tester.tapText(he.startStaff);
+    await tester.signIn(DemoStaffAccounts.caregiver);
     expect(find.text(he.addResident), findsNothing);
     await tester.tapText('מרים לוי');
     expect(find.text('חיפה'), findsOneWidget);
@@ -98,7 +99,7 @@ void main() {
     final app = TestApp();
     await app.start(tester);
     await app.store.startConversation(miriam, Topic.past);
-    await tester.tapText(he.startCoordinator);
+    await tester.signIn(DemoStaffAccounts.coordinator);
 
     Finder count(String label, String number) => find.descendant(
       of: find.ancestor(
@@ -124,7 +125,7 @@ void main() {
     final app = TestApp();
     await app.start(tester);
     await app.alerts.callForHelp(miriam, quote: 'כואב לי בחזה');
-    await tester.tapText(he.startCoordinator);
+    await tester.signIn(DemoStaffAccounts.coordinator);
     expect(
       tester.getTopLeft(find.text('"כואב לי בחזה"')).dy,
       lessThan(tester.getTopLeft(find.text(he.countNoConsent)).dy),
@@ -138,7 +139,7 @@ void main() {
     (tester) async {
       final app = TestApp();
       await app.start(tester);
-      await tester.tapText(he.startCoordinator);
+      await tester.signIn(DemoStaffAccounts.coordinator);
       await tester.tapText(he.addResident);
 
       await tester.enterText(field('${he.firstName} *'), 'רחל');
@@ -165,7 +166,7 @@ void main() {
   ) async {
     final app = TestApp();
     await app.start(tester);
-    await tester.tapText(he.startCoordinator);
+    await tester.signIn(DemoStaffAccounts.coordinator);
     await tester.tapText(he.addResident);
     await tester.enterText(field('${he.firstName} *'), 'רחל');
     await tester.enterText(field('${he.lastName} *'), 'כהן');
@@ -195,7 +196,7 @@ void main() {
   testWidgets('PROF-7: the coordinator withdraws consent', (tester) async {
     final app = TestApp();
     await app.start(tester);
-    await tester.tapText(he.startCoordinator);
+    await tester.signIn(DemoStaffAccounts.coordinator);
     await tester.tapText('מרים לוי');
     await tester.tapText(he.withdrawConsent);
     await tester.tap(
@@ -215,7 +216,7 @@ void main() {
   testWidgets('PROF-11: unsaved changes ask before leaving', (tester) async {
     final app = TestApp();
     await app.start(tester);
-    await tester.tapText(he.startCoordinator);
+    await tester.signIn(DemoStaffAccounts.coordinator);
     await tester.tapText('מרים לוי');
     await tester.enterText(field('${he.room} *'), '99');
     await tester.tap(find.byType(BackButton));
@@ -235,7 +236,7 @@ void main() {
   ) async {
     final app = TestApp();
     await app.start(tester);
-    await tester.tapText(he.startCoordinator);
+    await tester.signIn(DemoStaffAccounts.coordinator);
     await tester.tapText('מרים לוי');
     await tester.enterText(field('${he.room} *'), '99');
     app.storage.failing = true;
@@ -261,7 +262,7 @@ void main() {
     final app = TestApp();
     await app.start(tester, size: const Size(360, 740));
     await app.alerts.callForHelp(miriam, quote: 'כואב לי בחזה');
-    await tester.tapText(he.startCoordinator);
+    await tester.signIn(DemoStaffAccounts.coordinator);
     await tester.tapText(he.addResident);
     expect(find.text(he.newResident), findsOneWidget);
   });

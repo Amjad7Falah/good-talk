@@ -196,7 +196,7 @@ void main() {
   ) async {
     final app = await talk(tester);
     await tester.tapText(he.demo);
-    expect(find.text(he.startStaff), findsOneWidget);
+    expect(find.text(he.staffSignIn), findsOneWidget);
     expect(app.speech.spoken, hasLength(2));
     expect(app.listening.isListening, isFalse);
     expect(endReason(app), EndReason.goodbye);

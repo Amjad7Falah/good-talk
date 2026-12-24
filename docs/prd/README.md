@@ -56,3 +56,13 @@ resident's language; staff screens are in Hebrew.
 
 **Build order.** 4 → 5 → 3 → 6 → 2 → 1. Speech recognition in Hebrew and Arabic was tested
 before feature 1 was built.
+
+## Sprint 02: feature PRDs
+
+| # | Feature | Responsible for specification and development | Main PRD items | Jira |
+| --- | --- | --- | --- | --- |
+| 7 | [Staff sign-in and roles](07-staff-sign-in.md) | Amjad Falah | FR-34, NFR-4 | GTAI-11 |
+
+Feature 7 changes "Getting around" above: the start screen offers **Resident's device** and
+**Staff sign-in**, and the role of the account decides which board opens. The sign-in is a demo
+with fictional accounts checked on the device, not security.

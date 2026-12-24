@@ -5,6 +5,7 @@ import 'app_store.dart';
 import 'conversation/reply_source.dart';
 import 'speech.dart';
 import 'speech_in.dart';
+import 'staff_auth.dart';
 
 /// Gives every screen the shared data and services, and rebuilds the screens
 /// that use them when the data changes.
@@ -15,14 +16,18 @@ class AppScope extends InheritedNotifier<Listenable> {
     required this.alerts,
     required this.speechOut,
     required this.speechIn,
+    required this.auth,
     this.replySource,
     required super.child,
-  }) : super(notifier: Listenable.merge([store, alerts]));
+  }) : super(notifier: Listenable.merge([store, alerts, auth]));
 
   final AppStore store;
   final AlertService alerts;
   final SpeechOut speechOut;
   final SpeechIn speechIn;
+
+  /// Who is signed in on the staff screens, if anyone.
+  final AuthService auth;
 
   /// Null when there is no AI model; the prepared replies are used then.
   final ReplySource? replySource;

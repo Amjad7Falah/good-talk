@@ -7,18 +7,19 @@ import '../core/app_scope.dart';
 import '../core/app_store.dart';
 import '../core/israel_time.dart';
 import '../core/models.dart';
+import '../core/staff_auth.dart';
 import '../core/theme.dart';
 import '../l10n/gen/app_localizations.dart';
-import 'staff_role.dart';
+import 'staff_access.dart';
 
 /// S-12: a resident's details, life story and consent (PRD 4).
 ///
-/// The coordinator can edit. Staff see the same details without any controls
-/// (PROF-8).
+/// The coordinator can edit. Caregivers see the same details without any
+/// controls (PROF-8). Who may edit comes from the signed-in account, not from
+/// the screen that opened this one (GTAI-11); only a coordinator may add a
+/// resident.
 class ResidentProfileScreen extends StatelessWidget {
-  const ResidentProfileScreen({super.key, required this.role, this.residentId});
-
-  final StaffRole role;
+  const ResidentProfileScreen({super.key, this.residentId});
 
   /// Null when adding a new resident.
   final String? residentId;
@@ -26,12 +27,17 @@ class ResidentProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final id = residentId;
-    final resident = id == null
-        ? null
-        : AppScope.of(context).store.residentById(id);
-    if (role.canEditProfiles) return _ProfileForm(original: resident);
-    if (resident == null) return const Scaffold();
-    return _ProfileView(resident: resident);
+    final scope = AppScope.of(context);
+    final resident = id == null ? null : scope.store.residentById(id);
+    final role = scope.auth.current?.role;
+    return StaffOnly(
+      allowed: id == null ? const {StaffRole.coordinator} : StaffOnly.anyRole,
+      child: role != null && role.canEditProfiles
+          ? _ProfileForm(original: resident)
+          : resident == null
+          ? const Scaffold()
+          : _ProfileView(resident: resident),
+    );
   }
 }
 

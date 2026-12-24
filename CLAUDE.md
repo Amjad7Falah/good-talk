@@ -238,6 +238,8 @@ twice. Keep each to two or three lines: the trap, and what to do instead.
 - **Tests don't use the real font.** Check new sentences and labels in a screenshot too.
 - **Never edit `lib/l10n/gen/`.** It's generated: edit the ARB files, then run
   `flutter gen-l10n`.
+- **After `flutter build web`, check that `lib/l10n/gen/` isn't empty.** Once (24.12.2026) it was left
+  empty and git showed the files as deleted. `flutter gen-l10n` brings them back.
 
 ## Commands
 

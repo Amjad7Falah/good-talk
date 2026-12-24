@@ -6,9 +6,11 @@ import 'package:good_talk/app.dart';
 import 'package:good_talk/core/alert_service.dart';
 import 'package:good_talk/core/app_store.dart';
 import 'package:good_talk/core/conversation/reply_source.dart';
+import 'package:good_talk/core/demo_accounts.dart';
 import 'package:good_talk/core/models.dart';
 import 'package:good_talk/core/speech.dart';
 import 'package:good_talk/core/speech_in.dart';
+import 'package:good_talk/core/staff_auth.dart';
 import 'package:good_talk/core/storage.dart';
 import 'package:good_talk/l10n/gen/app_localizations.dart';
 import 'package:good_talk/l10n/gen/app_localizations_ar.dart';
@@ -113,6 +115,7 @@ class TestApp {
   DateTime now = morning;
   late final store = AppStore(storage, clock: () => now);
   late final alerts = AlertService(storage, clock: () => now);
+  final auth = AuthService(const DemoStaffAccounts());
 
   Future<void> start(
     WidgetTester tester, {
@@ -136,6 +139,7 @@ class TestApp {
         alerts: alerts,
         speechOut: speech,
         speechIn: listening,
+        auth: auth,
         replySource: replySource,
         locale: locale,
       ),
@@ -158,6 +162,23 @@ extension Steps on WidgetTester {
     await ensureVisible(find.text(text).first);
     await pumpAndSettle();
     await tap(find.text(text).first);
+    await pumpAndSettle();
+  }
+
+  /// Signs in from the start screen with a fictional demo account.
+  Future<void> signIn(
+    StaffAccount account, {
+    String password = DemoStaffAccounts.password,
+  }) async {
+    await tapText(he.staffSignIn);
+    await enterSignIn(account.email, password);
+  }
+
+  /// Fills in the sign-in screen that is showing, and taps "Sign in".
+  Future<void> enterSignIn(String email, String password) async {
+    await enterText(find.widgetWithText(TextFormField, he.email), email);
+    await enterText(find.widgetWithText(TextFormField, he.password), password);
+    await tap(find.widgetWithText(FilledButton, he.signIn));
     await pumpAndSettle();
   }
 
