@@ -50,7 +50,3 @@ existing tests in `test/staff_screens_test.dart` now sign in first.
 - Managing staff users (FR-26).
 - Checks on a server. Today the device decides, which anyone with the code can get around.
 - "Reset demo data" on the start screen is still open to anyone.
-
-## Documentation
-
-An AI assistant helped with the implementation and this report.
