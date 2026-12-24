@@ -5,15 +5,14 @@ import '../core/israel_time.dart';
 import '../core/models.dart';
 import '../core/theme.dart';
 import '../l10n/gen/app_localizations.dart';
-import '../start/demo_button.dart';
 import 'alert_card.dart';
 import 'door_sign.dart';
 import 'resident_profile_screen.dart';
-import 'staff_role.dart';
+import 'staff_access.dart';
 
 enum _Sort { lastConversation, name }
 
-/// S-11 for staff: who needs help now, and who hasn't talked for a while (PRD 6).
+/// S-11 for caregivers: who needs help now, and who hasn't talked for a while (PRD 6).
 /// The coordinator has their own version, `CoordinatorBoardScreen`.
 class StaffBoardScreen extends StatefulWidget {
   const StaffBoardScreen({super.key});
@@ -27,8 +26,7 @@ class _StaffBoardScreenState extends State<StaffBoardScreen> {
 
   void _openProfile(Resident resident) => Navigator.of(context).push(
     MaterialPageRoute<void>(
-      builder: (_) =>
-          ResidentProfileScreen(role: StaffRole.staff, residentId: resident.id),
+      builder: (_) => ResidentProfileScreen(residentId: resident.id),
     ),
   );
 
@@ -49,93 +47,96 @@ class _StaffBoardScreenState extends State<StaffBoardScreen> {
         return first.compareTo(second);
       });
 
-    return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        title: Text(texts.staffBoard),
-        actions: const [DemoButton(), SizedBox(width: 8)],
-      ),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 820),
-          child: ListView(
-            padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 32),
-            children: [
-              _Heading(texts.openAlerts),
-              if (openAlerts.isEmpty)
-                Text(
-                  texts.noOpenAlerts,
-                  style: const TextStyle(
-                    fontSize: 17,
-                    color: AppColors.softInk,
-                  ),
-                ),
-              for (final alert in openAlerts)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: AlertCard(alert: alert),
-                ),
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: TextButton.icon(
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => const HandledAlertsScreen(),
+    return StaffOnly(
+      allowed: StaffOnly.anyRole,
+      child: Scaffold(
+        appBar: AppBar(
+          automaticallyImplyLeading: false,
+          title: Text(texts.staffBoard),
+          actions: const [SignOutButton(), SizedBox(width: 8)],
+        ),
+        body: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 820),
+            child: ListView(
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 32),
+              children: [
+                _Heading(texts.openAlerts),
+                if (openAlerts.isEmpty)
+                  Text(
+                    texts.noOpenAlerts,
+                    style: const TextStyle(
+                      fontSize: 17,
+                      color: AppColors.softInk,
                     ),
                   ),
-                  icon: const Icon(Icons.history_rounded),
-                  label: Text(texts.handledAlerts),
-                ),
-              ),
-              const SizedBox(height: 12),
-              Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 12,
-                children: [
-                  _Heading(texts.residents),
-                  SegmentedButton<_Sort>(
-                    segments: [
-                      ButtonSegment(
-                        value: _Sort.lastConversation,
-                        label: Text(texts.sortLastConversation),
-                      ),
-                      ButtonSegment(
-                        value: _Sort.name,
-                        label: Text(texts.sortName),
-                      ),
-                    ],
-                    selected: {_sort},
-                    onSelectionChanged: (choice) =>
-                        setState(() => _sort = choice.single),
+                for (final alert in openAlerts)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: AlertCard(alert: alert),
                   ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              if (residents.isEmpty) Text(texts.noResidents),
-              // One list, longest silence first: the order is what matters.
-              if (residents.isNotEmpty)
-                Card(
-                  clipBehavior: Clip.antiAlias,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      for (final (index, resident) in residents.indexed) ...[
-                        if (index > 0)
-                          const Divider(height: 1, color: AppColors.line),
-                        _ResidentRow(
-                          resident: resident,
-                          lastConversation: store.lastConversationAt(
-                            resident.id,
-                          ),
-                          now: store.now(),
-                          onTap: () => _openProfile(resident),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const HandledAlertsScreen(),
+                      ),
+                    ),
+                    icon: const Icon(Icons.history_rounded),
+                    label: Text(texts.handledAlerts),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 12,
+                  children: [
+                    _Heading(texts.residents),
+                    SegmentedButton<_Sort>(
+                      segments: [
+                        ButtonSegment(
+                          value: _Sort.lastConversation,
+                          label: Text(texts.sortLastConversation),
+                        ),
+                        ButtonSegment(
+                          value: _Sort.name,
+                          label: Text(texts.sortName),
                         ),
                       ],
-                    ],
-                  ),
+                      selected: {_sort},
+                      onSelectionChanged: (choice) =>
+                          setState(() => _sort = choice.single),
+                    ),
+                  ],
                 ),
-            ],
+                const SizedBox(height: 12),
+                if (residents.isEmpty) Text(texts.noResidents),
+                // One list, longest silence first: the order is what matters.
+                if (residents.isNotEmpty)
+                  Card(
+                    clipBehavior: Clip.antiAlias,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (final (index, resident) in residents.indexed) ...[
+                          if (index > 0)
+                            const Divider(height: 1, color: AppColors.line),
+                          _ResidentRow(
+                            resident: resident,
+                            lastConversation: store.lastConversationAt(
+                              resident.id,
+                            ),
+                            now: store.now(),
+                            onTap: () => _openProfile(resident),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ),

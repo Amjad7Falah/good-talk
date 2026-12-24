@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:good_talk/core/demo_accounts.dart';
 import 'package:good_talk/core/models.dart';
 
 import 'helpers.dart';
@@ -25,9 +26,9 @@ void main() {
       );
       await app.alerts.callForHelp(yosef, quote: 'כואב לי מאוד ' * 12);
       await tester.pumpAndSettle();
-      for (final board in [he.startStaff, he.startCoordinator]) {
-        await tester.tapText(board);
-        await tester.tapText(he.demo);
+      for (final account in DemoStaffAccounts.all) {
+        await tester.signIn(account);
+        await tester.tapText(he.signOut);
       }
       await tester.tapText(he.startResident);
       await tester.tapText(app.store.residentById(yosef)!.fullName);

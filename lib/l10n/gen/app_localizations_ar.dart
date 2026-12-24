@@ -22,10 +22,34 @@ class AppLocalizationsAr extends AppLocalizations {
   String get startResident => 'جهاز المقيم';
 
   @override
-  String get startStaff => 'الطاقم';
+  String get staffSignIn => 'دخول الطاقم';
 
   @override
-  String get startCoordinator => 'المركّز';
+  String get email => 'البريد الإلكتروني';
+
+  @override
+  String get password => 'كلمة المرور';
+
+  @override
+  String get signIn => 'دخول';
+
+  @override
+  String get signOut => 'خروج';
+
+  @override
+  String get invalidEmail => 'عنوان البريد الإلكتروني غير صالح';
+
+  @override
+  String get wrongCredentials => 'البريد الإلكتروني أو كلمة المرور غير صحيحة';
+
+  @override
+  String get signInFailed => 'تعذّر تسجيل الدخول الآن. حاولوا مرة أخرى.';
+
+  @override
+  String get noAccess => 'ليست لديك صلاحية لهذه الشاشة';
+
+  @override
+  String get demoSignInNotice => 'دخول تجريبي بحسابات وهمية فقط. وهو غير آمن.';
 
   @override
   String get resetData => 'إعادة ضبط بيانات العرض';

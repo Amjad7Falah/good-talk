@@ -6,6 +6,7 @@ import '../core/models.dart';
 import '../core/theme.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'door_sign.dart';
+import 'staff_access.dart';
 
 /// One alert, with the next step staff can take (BOARD-2 to BOARD-4).
 class AlertCard extends StatelessWidget {
@@ -144,26 +145,29 @@ class HandledAlertsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
     final handled = AppScope.of(context).alerts.handled;
-    return Scaffold(
-      appBar: AppBar(title: Text(texts.handledAlerts)),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 820),
-          child: handled.isEmpty
-              ? Text(
-                  texts.noHandledAlerts,
-                  style: const TextStyle(fontSize: 18),
-                )
-              : ListView(
-                  padding: const EdgeInsets.all(16),
-                  children: [
-                    for (final alert in handled)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 12),
-                        child: AlertCard(alert: alert),
-                      ),
-                  ],
-                ),
+    return StaffOnly(
+      allowed: StaffOnly.anyRole,
+      child: Scaffold(
+        appBar: AppBar(title: Text(texts.handledAlerts)),
+        body: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 820),
+            child: handled.isEmpty
+                ? Text(
+                    texts.noHandledAlerts,
+                    style: const TextStyle(fontSize: 18),
+                  )
+                : ListView(
+                    padding: const EdgeInsets.all(16),
+                    children: [
+                      for (final alert in handled)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: AlertCard(alert: alert),
+                        ),
+                    ],
+                  ),
+          ),
         ),
       ),
     );

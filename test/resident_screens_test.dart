@@ -176,7 +176,7 @@ void main() {
     await TestApp().start(tester);
     await tester.openResident('מרים לוי');
     await tester.tapText(he.demo);
-    expect(find.text(he.startCoordinator), findsOneWidget);
+    expect(find.text(he.staffSignIn), findsOneWidget);
   });
 
   test('NFR-7: text contrast is at least 7:1', () {

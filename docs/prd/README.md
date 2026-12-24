@@ -12,6 +12,7 @@
 | 4 | [Resident profile and consent](04-resident-profile-and-consent.md) | Adam Fraira | FR-1, FR-2 |
 | 5 | [Resident home screen](05-resident-home-screen.md) | Adam Fraira | FR-5, FR-6, FR-32 |
 | 6 | [Staff board](06-staff-board.md) | Adam Fraira | FR-19, FR-23 |
+| 7 | [Staff sign-in and roles](07-staff-sign-in.md) | Amjad Falah | FR-34, NFR-4 (Jira GTAI-11) |
 
 ## Decisions all six share
 
@@ -56,3 +57,9 @@ resident's language; staff screens are in Hebrew.
 
 **Build order.** 4 → 5 → 3 → 6 → 2 → 1. Speech recognition in Hebrew and Arabic was tested
 before feature 1 was built.
+
+## Feature 7 and the start screen
+
+Feature 7 changes "Getting around" above: the start screen offers **Resident's device** and
+**Staff sign-in**, and the role of the account decides which board opens. The sign-in is a demo
+with fictional accounts checked on the device, not security.

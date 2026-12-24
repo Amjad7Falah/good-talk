@@ -22,10 +22,35 @@ class AppLocalizationsRu extends AppLocalizations {
   String get startResident => 'Устройство жильца';
 
   @override
-  String get startStaff => 'Персонал';
+  String get staffSignIn => 'Вход для персонала';
 
   @override
-  String get startCoordinator => 'Координатор';
+  String get email => 'Эл. почта';
+
+  @override
+  String get password => 'Пароль';
+
+  @override
+  String get signIn => 'Войти';
+
+  @override
+  String get signOut => 'Выйти';
+
+  @override
+  String get invalidEmail => 'Неверный адрес эл. почты';
+
+  @override
+  String get wrongCredentials => 'Неверная эл. почта или пароль';
+
+  @override
+  String get signInFailed => 'Сейчас войти не удалось. Попробуйте ещё раз.';
+
+  @override
+  String get noAccess => 'У вас нет доступа к этому экрану';
+
+  @override
+  String get demoSignInNotice =>
+      'Демо-вход только с вымышленными учётными записями. Он не защищён.';
 
   @override
   String get resetData => 'Сбросить демоданные';

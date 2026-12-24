@@ -22,10 +22,35 @@ class AppLocalizationsHe extends AppLocalizations {
   String get startResident => 'המכשיר של הדייר';
 
   @override
-  String get startStaff => 'צוות';
+  String get staffSignIn => 'כניסת צוות';
 
   @override
-  String get startCoordinator => 'רכז';
+  String get email => 'אימייל';
+
+  @override
+  String get password => 'סיסמה';
+
+  @override
+  String get signIn => 'כניסה';
+
+  @override
+  String get signOut => 'יציאה';
+
+  @override
+  String get invalidEmail => 'כתובת האימייל אינה תקינה';
+
+  @override
+  String get wrongCredentials => 'האימייל או הסיסמה שגויים';
+
+  @override
+  String get signInFailed => 'לא ניתן להתחבר כרגע. נסו שוב.';
+
+  @override
+  String get noAccess => 'אין לך הרשאה למסך הזה';
+
+  @override
+  String get demoSignInNotice =>
+      'כניסת הדגמה עם חשבונות בדויים בלבד. היא אינה מאובטחת.';
 
   @override
   String get resetData => 'איפוס נתוני ההדגמה';

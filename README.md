@@ -65,9 +65,20 @@ products, so use made-up details only.
    aloud when the companion puts its hand to its ear. Try "אהבתי את הים" (I loved the sea), then "כואב לי בחזה"
    (my chest hurts), which calls a caregiver.
 3. Go home and tap **קריאה למטפל** (Call a caregiver). The screen shows the real status.
-4. Tap **הדגמה** (Demo), choose **צוות** (Staff), and answer the call with **בדרך** (On my way).
-5. Choose **רכז** (Coordinator) for a separate board, where you can see whose consent is
-   missing, add a resident, or edit a profile and consent.
+4. Tap **הדגמה** (Demo), choose **כניסת צוות** (Staff sign-in) and sign in as the caregiver. Answer the
+   call with **בדרך** (On my way), then tap **יציאה** (Sign out).
+5. Sign in as the coordinator for a separate board, where you can see whose consent is missing, add a
+   resident, or edit a profile and consent.
+
+Demo staff accounts (fictional; password `GoodTalk-Demo-2026` for both):
+
+| Role | Email |
+| --- | --- |
+| Caregiver | `caregiver@goodtalk.example` |
+| Coordinator | `coordinator@goodtalk.example` |
+
+**The sign-in is a demo, not security.** The accounts are checked on the device and are public here.
+Real staff accounts need Firebase Authentication and server checks (see `HANDOFF.md`).
 
 ## Features in Sprint 01
 
@@ -77,6 +88,7 @@ products, so use made-up details only.
 | Resident home screen | Working |
 | Call a caregiver | Working |
 | Staff board | Working |
+| Staff sign-in and roles (GTAI-11) | Demo only: fictional accounts checked on the device |
 | Conversation screen | Working in Chrome, with AI replies and voice, or prepared ones without the AI server |
 | Safety check | Working, with word lists and an AI model as a second layer |
 

@@ -1,10 +1,10 @@
 # Handoff
 
-Last updated: 2026-12-14
+Last updated: 2026-12-24
 
 ## State right now
 
-**Sprint 01, due Tuesday 15.12.2026 at 23:59.** Six features, each with its own PRD in
+**Sprint 01 was due on 15.12.2026.** Six features, each with its own PRD in
 [docs/prd/](docs/prd/README.md).
 
 | # | Feature | State |
@@ -20,11 +20,14 @@ Last updated: 2026-12-14
 proof of concept: a speak-reply-speak loop, with STT and TTS services compared in Hebrew
 and Arabic.
 
-**Git:** `main` is on GitHub, public: https://github.com/Amjad7Falah/good-talk. The main PRD is
-deliberately not committed (see Follow-ups).
+**Git:** `main` is on GitHub, public: https://github.com/Amjad7Falah/good-talk. The main PRD
+there has no ID numbers (see Decisions).
 
-**Next step:** try the AI conversation with a real microphone in each language, then submit on
-Moodle.
+**In progress (branch `GTAI-11-staff-authentication`):** staff sign-in and roles, demo only. Feature PRD 7:
+[docs/prd/07-staff-sign-in.md](docs/prd/07-staff-sign-in.md). See "Staff login" under How it works.
+
+**Next step:** plan the next sprint. Suggested, not yet approved: the Firebase server, staff login, and
+the volume buttons back on the resident screens (FR-32 is a Must). The PRD stays unchanged in this course.
 
 ## Working on another computer
 
@@ -46,6 +49,8 @@ Moodle.
 | AI vendors must not train on our data (NFR-6) | Gemini's free plan may use what it receives | **Not allowed for real residents.** Needs a paid plan or another vendor before the pilot |
 | A separate safety agent runs before the conversation agent (section 11) | The word lists run first. Then one model judges the sentence and writes the reply in one answer | Faster, and half the requests. The app acts on the judgment before anything is said |
 | A failed safety agent means distress (section 11) | Only for the word lists. If the AI model fails, their result stands | Otherwise every sentence would raise an alert when the internet is slow |
+| Staff sign in with email, password and a verification code, and the server enforces roles (FR-34, section 4, NFR-4) | Email and password only, checked on the device against two fictional demo accounts; the session is kept in memory | No server yet (GTAI-11). **Demo only, not security**: the accounts and password are public in the README and the code. Firebase Authentication and server checks are needed before any real staff member signs in |
+| Feature PRDs 04, 05 and 06 and `docs/prd/README.md`: the start screen offers Resident's device, Staff and Coordinator, with no login (HOME-11, section 6 of PRDs 04 and 06) | The start screen offers Resident's device and Staff sign-in; the account's role decides the board. Staff boards show "Sign out" in place of "Demo" (HOME-12 still holds on the resident screens) | GTAI-11. The Sprint 01 feature PRDs were submitted and stay unchanged |
 | Data, permissions and consent are enforced on a server (section 4, FR-2) | Sprint 01 keeps data on the device, with roles chosen on a start screen and consent checked in the app code | No server yet. Not secure, so made-up residents only |
 | No conversation content on the device (section 12) | Sprint 01 saves one thing: the sentence that caused a distress alert | The staff board needs it, and there is no server |
 | "Sent" means the server confirmed the alert (US-12) | In Sprint 01 it means the alert is on the staff board of the same device | Nothing reaches another device yet |
@@ -76,6 +81,7 @@ What this means in practice:
 | 2026-12-13 | Amjad and Adam work on the same computer, and all six features are built there. Commits use the name set in git on this computer (Amjad's). To commit Adam's own work, Adam sets their name in git first. | Amjad's choice: no need to say who is working each time |
 | 2026-12-15 | `CLAUDE.md`, `HANDOFF.md`, `CHANGELOG.md` and the main PRD are now in the public repository, so Adam's Claude can work from them on his own computer. The PRD in the repository has the two ID numbers removed (taken out of the file, not covered). The original with the numbers stays only on this computer as `docs/PRD-good-talk-v1.2-EN.with-ids.pdf`, ignored through `.git/info/exclude`. Nothing private goes in these files: no ID numbers, keys, emails or paths with the Windows user name. | Amjad's request |
 | 2026-12-14 | The coordinator keeps a separate role and gets their own board, for profiles and consent | Amjad's choice: the two boards looked the same |
+| 2026-12-24 | Staff sign in with one demo account per role, and the account's role decides the board (GTAI-11). The session isn't saved, so a reload signs out. No verification code: on the device it would add no security | Course task GTAI-11; the real login comes with Firebase |
 | 2026-12-12 | App ID prefix `com.goodtalk` | Neutral placeholder. Hard to change after a store release. |
 
 | 2026-12-14 | Google Gemini for replies and voice in Sprint 01 | Amjad's choice: the device's voice sounded artificial and prepared replies didn't fit |
@@ -114,6 +120,13 @@ What this means in practice:
 - [ ] Before any real resident: test the safety check on sentences its authors didn't write, and
       move it to a server with a vendor that doesn't train on our data.
 - [ ] Gemini's free plan allows about 30 spoken sentences a day. A paid plan removes that limit.
+- [ ] Staff login: replace the demo accounts with Firebase Authentication, add the verification code
+      (FR-34), check roles in the security rules, and let the coordinator manage staff users (FR-26).
+- [ ] Staff login: limit repeated wrong passwords, and count typing as activity for the 15-minute limit.
+      Today an idle sign-out replaces a half-filled profile form with the sign-in screen, and what was
+      typed is lost without the PROF-11 question. On an iPad, typing on the screen keyboard doesn't
+      reset the timer.
+- [ ] Decide whether "Reset demo data" on the start screen should need a coordinator.
 - [ ] `flutter_tts` warns that a future Flutter version will need an update for Android.
 - [ ] Have fluent speakers review all Arabic and Russian texts in `lib/l10n/`, and the Arabic
       word lists in `lib/core/safety/` and `lib/core/conversation/`.
@@ -192,10 +205,33 @@ What this means in practice:
 - The welcome asks one question and not "How are you?" (FR-11). "Not so good" would also raise a
   distress alert each time.
 
+### Staff login (GTAI-11, FR-34)
+
+**Demo only, not security.** Accounts are checked on the device, and anyone can read them in the code.
+
+- "Staff sign-in" on the start screen opens `/staff` (`StaffHomeScreen`). With nobody signed in, the
+  sign-in screen (`LoginScreen`) shows; after sign-in the board for the account's role appears in its
+  place.
+- `AuthService` (`lib/core/staff_auth.dart`) holds the signed-in `StaffAccount` (id, email, role) in
+  memory. It checks credentials through `StaffAccounts`; the demo has `DemoStaffAccounts`, and a
+  Firebase version can take its place without changing the screens.
+- Demo accounts (fictional, `.example` addresses): `caregiver@goodtalk.example` and
+  `coordinator@goodtalk.example`, password `GoodTalk-Demo-2026`.
+- `StaffOnly` (`lib/staff/staff_access.dart`) wraps every staff screen: the staff board and handled
+  alerts (both roles), the coordinator board and the new resident form (coordinator only), and a
+  profile (both roles; only a coordinator gets the form). Nobody signed in shows the sign-in screen;
+  the wrong role shows "no access".
+- Named routes `/`, `/staff` and `/coordinator`, so an address typed in the browser is checked too. An
+  unknown address shows the start screen.
+- "Sign out" pops to the start screen, then clears the session. `IdleSignOut` signs out after 15
+  minutes without a touch; typing alone doesn't count as a touch.
+- The resident's device needs no sign-in (FR-3), and "Reset demo data" on the start screen is still
+  open to anyone.
+
 ### Staff board and roles (feature 6)
 
-- `StaffRole` is chosen on the start screen. It decides what is shown and is not security.
-- Staff open `StaffBoardScreen`: calls and who hasn't talked. The coordinator opens
+- The role comes from the signed-in account (see Staff login). On the device only: not security.
+- Caregivers see `StaffBoardScreen`: calls and who hasn't talked. The coordinator opens
   `CoordinatorBoardScreen`: counts, consent status and editing profiles. Both show the same
   alert cards first, because the coordinator can answer alerts too.
 
@@ -249,9 +285,10 @@ What this means in practice:
 
 ## Permission matrix
 
-Planned, from PRD section 4. None of it is enforced yet. The server must enforce it.
+Planned, from PRD section 4. Since GTAI-11 the app checks the staff columns on the device, from the
+signed-in demo account; that is not security. The server must enforce all of it.
 
-| Action | Resident's iPad | Staff | Coordinator |
+| Action | Resident's iPad | Staff (caregiver) | Coordinator |
 | --- | --- | --- | --- |
 | Hold a conversation, call a caregiver | Own only | No | No |
 | See resident list, device status, alerts | No | Yes | Yes |
@@ -312,6 +349,8 @@ resident) and `safety.md` (help, staff or chat). There is no memory agent yet.
 | `lib/resident/companion.dart`, `speech_bubble.dart`, `topic_drawing.dart` | The robot, its speech bubble, the topic drawings |
 | `lib/resident/room.dart`, `call_drawing.dart`, `balanced_text.dart` | The window and wall, the drawings on S-3, even lines |
 | `lib/staff/door_sign.dart` | The room number sign and the small state marks |
+| `lib/core/staff_auth.dart`, `demo_accounts.dart` | Roles, the signed-in session, the fictional demo accounts |
+| `lib/staff/login_screen.dart`, `staff_access.dart` | Sign-in screen; the role guard, sign-out and the idle limit |
 | `assets/fonts/` | Rubik and its license |
 | `tool/app_icon/` | Draws the app icons from the robot |
 | `lib/start/` | Start screen, choosing a resident, the "Demo" button |
@@ -326,6 +365,18 @@ resident) and `safety.md` (help, staff or chat). There is no memory agent yet.
 | `test/` | Tests named after the user stories and requirements in the PRDs |
 
 ## Testing record
+
+### 2026-12-24: Staff sign-in and roles (GTAI-11)
+
+| Check | Result |
+| --- | --- |
+| `dart format`, `flutter analyze` | Clean |
+| `flutter test --coverage` | 221 of 221 passed (23 new in `test/staff_auth_test.dart`). Lines covered: 89.5% of `lib/`; `staff_auth.dart` and `demo_accounts.dart` 100%, `staff_access.dart` 89%, `login_screen.dart` 97% |
+| Chrome (web build, headless screenshots) | The start screen shows "Staff sign-in"; `/#/staff` and `/#/coordinator` with nobody signed in show the sign-in screen, right to left |
+
+Not tested: signing in by hand in Chrome (the widget tests type and tap through it); Android and iPad;
+a screen reader reading the error message; Arabic and Russian texts reviewed by fluent speakers. No
+real authentication provider exists to test against.
 
 ### 2026-12-15: Check before submitting, and a faster safety check
 

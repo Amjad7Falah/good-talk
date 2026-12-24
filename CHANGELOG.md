@@ -2,6 +2,36 @@
 
 Newest first. Each entry names the PRD requirements it touches.
 
+## 2026-12-24: Staff sign-in and roles (GTAI-11)
+
+**Demo only.** The accounts are fictional and checked on the device, with no authentication provider.
+This is not security; see `HANDOFF.md`, Staff login.
+
+**Added**
+- A staff sign-in screen with email and password (FR-34). Empty fields, an email without its shape and
+  a wrong email or password each get their own message; a wrong email and a wrong password get the
+  same one, so the screen doesn't show which emails have accounts.
+- `AuthService`: who is signed in, kept in memory only. Two fictional demo accounts, a caregiver and a
+  coordinator (`DemoStaffAccounts`).
+- `StaffOnly`: every staff screen checks the signed-in role itself, so opening it directly (a pushed
+  route, an address in the browser) is checked like a button (section 4, NFR-4).
+- Named routes `/staff` and `/coordinator`; an unknown address leads to the start screen.
+- "Sign out" on the staff boards: ends the session and returns to the start screen.
+- Sign-out after 15 minutes without a touch (FR-34, NFR-4).
+- `test/staff_auth_test.dart`: sign-in, roles, opening screens directly, sign-out and the idle limit.
+- Feature PRD 7, `docs/prd/07-staff-sign-in.md` (AUTH-1 to AUTH-16), with its PDF, the S-10 wireframe,
+  listed with the Sprint 01 features in `docs/prd/README.md`. PRDs 1 to 6 are unchanged.
+
+**Changed**
+- The start screen has one "Staff sign-in" button in place of "Staff" and "Coordinator". The role of
+  the account decides which board opens.
+- The profile screen (S-12) takes the role from the signed-in account, not from the screen that
+  opened it. Only a coordinator can open the new resident form.
+- `StaffRole.staff` is now `StaffRole.caregiver`, and moved to `lib/core/staff_auth.dart`.
+- The staff tests sign in first (`signIn` in `test/helpers.dart`).
+
+**Not done:** the verification code in FR-34, managing staff users (FR-26), and checks on a server.
+
 ## 2026-12-15: A faster safety check
 
 **Fixed**

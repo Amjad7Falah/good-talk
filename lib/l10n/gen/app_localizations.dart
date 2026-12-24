@@ -124,17 +124,65 @@ abstract class AppLocalizations {
   /// **'המכשיר של הדייר'**
   String get startResident;
 
-  /// No description provided for @startStaff.
+  /// No description provided for @staffSignIn.
   ///
   /// In he, this message translates to:
-  /// **'צוות'**
-  String get startStaff;
+  /// **'כניסת צוות'**
+  String get staffSignIn;
 
-  /// No description provided for @startCoordinator.
+  /// No description provided for @email.
   ///
   /// In he, this message translates to:
-  /// **'רכז'**
-  String get startCoordinator;
+  /// **'אימייל'**
+  String get email;
+
+  /// No description provided for @password.
+  ///
+  /// In he, this message translates to:
+  /// **'סיסמה'**
+  String get password;
+
+  /// No description provided for @signIn.
+  ///
+  /// In he, this message translates to:
+  /// **'כניסה'**
+  String get signIn;
+
+  /// No description provided for @signOut.
+  ///
+  /// In he, this message translates to:
+  /// **'יציאה'**
+  String get signOut;
+
+  /// No description provided for @invalidEmail.
+  ///
+  /// In he, this message translates to:
+  /// **'כתובת האימייל אינה תקינה'**
+  String get invalidEmail;
+
+  /// No description provided for @wrongCredentials.
+  ///
+  /// In he, this message translates to:
+  /// **'האימייל או הסיסמה שגויים'**
+  String get wrongCredentials;
+
+  /// No description provided for @signInFailed.
+  ///
+  /// In he, this message translates to:
+  /// **'לא ניתן להתחבר כרגע. נסו שוב.'**
+  String get signInFailed;
+
+  /// No description provided for @noAccess.
+  ///
+  /// In he, this message translates to:
+  /// **'אין לך הרשאה למסך הזה'**
+  String get noAccess;
+
+  /// No description provided for @demoSignInNotice.
+  ///
+  /// In he, this message translates to:
+  /// **'כניסת הדגמה עם חשבונות בדויים בלבד. היא אינה מאובטחת.'**
+  String get demoSignInNotice;
 
   /// No description provided for @resetData.
   ///

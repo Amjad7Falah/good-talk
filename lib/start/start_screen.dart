@@ -8,12 +8,12 @@ import '../l10n/gen/app_localizations.dart';
 import '../resident/companion.dart';
 import '../resident/resident_home_screen.dart';
 import '../resident/room.dart';
-import '../staff/coordinator_board_screen.dart';
 import '../staff/door_sign.dart';
-import '../staff/staff_board_screen.dart';
+import '../staff/staff_access.dart';
 
-/// The first screen of the demo (HOME-11). It stands in for device pairing and
-/// staff login, and is not a security measure.
+/// The first screen of the demo (HOME-11). It stands in for device pairing.
+/// Staff sign in from here (GTAI-11); the role of the account decides which
+/// board opens.
 class StartScreen extends StatelessWidget {
   const StartScreen({super.key});
 
@@ -52,9 +52,6 @@ class StartScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
-    void openBoard(Widget board) =>
-        Navigator.of(context)
-            .push(MaterialPageRoute<void>(builder: (_) => board));
     final room = Room(
       dayPart: IsraelTime.dayPart(AppScope.of(context).store.now()),
       companion: const Companion(mood: CompanionMood.idle),
@@ -95,14 +92,10 @@ class StartScreen extends StatelessWidget {
                 ),
               ),
               _Choice(
-                icon: Icons.medical_services_rounded,
-                label: texts.startStaff,
-                onTap: () => openBoard(const StaffBoardScreen()),
-              ),
-              _Choice(
-                icon: Icons.assignment_ind_rounded,
-                label: texts.startCoordinator,
-                onTap: () => openBoard(const CoordinatorBoardScreen()),
+                icon: Icons.badge_rounded,
+                label: texts.staffSignIn,
+                onTap: () =>
+                    Navigator.of(context).pushNamed(StaffHomeScreen.route),
               ),
               TextButton.icon(
                 onPressed: () => _reset(context),
