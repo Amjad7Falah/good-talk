@@ -10,7 +10,7 @@
 | Team | Amjad Falah, Adam Fraira |
 | Course | Developing Smart Mobile Apps with AI, Kinneret College, 2026-27 |
 | Lecturer | Khalid Zoabi |
-| Sprint | Sprint 02 |
+| Sprint | Sprint 01 |
 | Jira | GTAI-11 |
 | Version | 1.0, 24.12.2026 |
 | Status | Built; waiting for code review |
@@ -32,7 +32,7 @@ and staff accounts managed by the coordinator.
 
 ## 3. Problem and need
 
-- In Sprint 01 anyone could tap "Staff" or "Coordinator" on the start screen, so the role was a
+- Before this feature, anyone could tap "Staff" or "Coordinator" on the start screen, so the role was a
   choice, not a fact about the person.
 - Profiles hold personal details and consent records. Only the coordinator may change them
   (main PRD, section 4).
@@ -53,7 +53,7 @@ This is our own design assessment, not a market study.
 
 | Alternative | What's missing for us | What we do |
 | --- | --- | --- |
-| A role chosen on the start screen (Sprint 01) | No identity, anyone can be the coordinator | The role comes from the account that signed in |
+| A role chosen on the start screen (features 5 and 6) | No identity, anyone can be the coordinator | The role comes from the account that signed in |
 | One shared password for the ward | No roles, can't tell who did what | One account per person, each with a role |
 | A full identity provider now | Needs a backend we don't have yet | A replaceable account check: the screens stay when Firebase arrives |
 
@@ -88,7 +88,7 @@ passwords, and recording who handled each alert.
 
 | ID | Requirement | Main PRD | Priority |
 | --- | --- | --- | --- |
-| AUTH-1 | The start screen offers "Resident's device" and "Staff sign-in". The second replaces the Staff and Coordinator choices of Sprint 01 (HOME-11). | FR-34 | Must |
+| AUTH-1 | The start screen offers "Resident's device" and "Staff sign-in". The second replaces the Staff and Coordinator choices of feature 5 (HOME-11). | FR-34 | Must |
 | AUTH-2 | The sign-in screen asks for an email and a password. Both fields read left to right in every language, and the password is hidden. | FR-34 | Must |
 | AUTH-3 | An empty field is marked "Required field". An email without the shape name@domain is marked as invalid. Nothing is checked until both are correct. | FR-34 | Must |
 | AUTH-4 | A wrong email or a wrong password shows the same message, "Email or password is incorrect", so the screen doesn't show which emails have accounts. The password field is cleared. | NFR-4 | Must |
@@ -201,7 +201,7 @@ screen (feature 5).
 | --- | --- |
 | **The demo sign-in looks secure but isn't** | Stated on the sign-in screen, in the README, `HANDOFF.md`, `CHANGELOG.md` and the GTAI-11 report |
 | Anyone with the code can get around a check on the device | Firebase Authentication and server rules before any real use |
-| Sprint 01 PRDs describe the old start screen | Recorded in `HANDOFF.md` under "Differences from the PRD"; those PRDs stay as submitted |
+| PRDs 4 to 6 describe the old start screen | Recorded in `HANDOFF.md` under "Differences from the PRD"; those PRDs stay as submitted |
 | An idle sign-out loses a half-filled form | A follow-up in `HANDOFF.md` |
 | "Reset demo data" on the start screen is open to anyone | A follow-up in `HANDOFF.md` |
 

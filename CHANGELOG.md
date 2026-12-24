@@ -20,7 +20,7 @@ This is not security; see `HANDOFF.md`, Staff login.
 - Sign-out after 15 minutes without a touch (FR-34, NFR-4).
 - `test/staff_auth_test.dart`: sign-in, roles, opening screens directly, sign-out and the idle limit.
 - Feature PRD 7, `docs/prd/07-staff-sign-in.md` (AUTH-1 to AUTH-16), with its PDF, the S-10 wireframe,
-  and a Sprint 02 section in `docs/prd/README.md`. The Sprint 01 PRDs are unchanged.
+  listed with the Sprint 01 features in `docs/prd/README.md`. PRDs 1 to 6 are unchanged.
 
 **Changed**
 - The start screen has one "Staff sign-in" button in place of "Staff" and "Coordinator". The role of
