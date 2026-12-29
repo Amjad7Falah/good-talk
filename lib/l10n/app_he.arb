@@ -35,6 +35,28 @@
   "userRemoved": "איש הצוות הוסר",
   "roleChanged": "התפקיד עודכן",
   "lastCoordinator": "צריך להישאר לפחות רכז/ת אחד/ת",
+  "deleteResident": "מחיקת הדייר",
+  "deleteResidentQuestion": "למחוק את כל הנתונים של {name}? הפרופיל, ההסכמה, השיחות והקריאות יימחקו. אי אפשר לבטל את המחיקה.",
+  "@deleteResidentQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteForever": "מחיקה",
+  "residentDeleted": "נתוני הדייר נמחקו",
+  "deletionRecord": "יומן מחיקות",
+  "noDeletions": "עדיין לא נמחקו נתונים",
+  "deletionEntry": "נמחקו נתוני דייר על ידי {name}",
+  "@deletionEntry": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteNotAllowed": "רק רכז/ת יכול/ה למחוק דייר",
   "invalidEmail": "כתובת האימייל אינה תקינה",
   "wrongCredentials": "האימייל או הסיסמה שגויים",
   "signInFailed": "לא ניתן להתחבר כרגע. נסו שוב.",

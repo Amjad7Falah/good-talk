@@ -23,11 +23,14 @@ and Arabic.
 **Git:** `main` is on GitHub, public: https://github.com/Amjad7Falah/good-talk. The main PRD
 there has no ID numbers (see Decisions).
 
-**In progress (branch `GTAI-11-staff-authentication`):** staff sign-in and roles, demo only. Feature PRD 7:
+**Merged (PR #6, GTAI-11):** staff sign-in and roles, demo only. Feature PRD 7:
 [docs/prd/07-staff-sign-in.md](docs/prd/07-staff-sign-in.md). See "Staff login" under How it works.
 
 **In review (branch `staff-management`):** staff management (FR-26), feature PRD 8. GTAI-11 (PR #6)
 is merged into `main`.
+
+**In review (branch `resident-deletion`, built on `staff-management`):** deleting a resident's data
+(FR-27), feature PRD 9. See "Deleting a resident" under How it works.
 
 **Next step:** plan the next sprint. Suggested, not yet approved: the Firebase server, staff login, and
 the volume buttons back on the resident screens (FR-32 is a Must). The PRD stays unchanged in this course.
@@ -84,6 +87,7 @@ What this means in practice:
 | 2026-12-13 | Amjad and Adam work on the same computer, and all six features are built there. Commits use the name set in git on this computer (Amjad's). To commit Adam's own work, Adam sets their name in git first. | Amjad's choice: no need to say who is working each time |
 | 2026-12-15 | `CLAUDE.md`, `HANDOFF.md`, `CHANGELOG.md` and the main PRD are now in the public repository, so Adam's Claude can work from them on his own computer. The PRD in the repository has the two ID numbers removed (taken out of the file, not covered). The original with the numbers stays only on this computer as `docs/PRD-good-talk-v1.2-EN.with-ids.pdf`, ignored through `.git/info/exclude`. Nothing private goes in these files: no ID numbers, keys, emails or paths with the Windows user name. | Amjad's request |
 | 2026-12-14 | The coordinator keeps a separate role and gets their own board, for profiles and consent | Amjad's choice: the two boards looked the same |
+| 2026-12-29 | Deleting a resident (FR-27) also deletes their alerts, and "Reset demo data" clears the deletion record | Alerts can quote what the resident said; the reset starts the demo from nothing |
 | 2026-12-24 | Staff sign in with one demo account per role, and the account's role decides the board (GTAI-11). The session isn't saved, so a reload signs out. No verification code: on the device it would add no security | Course task GTAI-11; the real login comes with Firebase |
 | 2026-12-12 | App ID prefix `com.goodtalk` | Neutral placeholder. Hard to change after a store release. |
 
@@ -92,8 +96,6 @@ What this means in practice:
 ## Open questions
 
 **For the team**
-- Should deleting a resident (FR-27) also delete their alerts? Alerts can quote the
-  resident, but FR-27 doesn't list them. Suggested: yes.
 - Coordinators may view a full transcript after a safety event, but no requirement or
   screen covers it. Suggested: open it from the alert on S-14 and log every view.
 - Is the split of work between Amjad and Adam final?
@@ -126,6 +128,8 @@ What this means in practice:
 - [ ] Staff login: replace the demo accounts and the saved staff users with Firebase Authentication, add
       the verification code (FR-34), check roles in the security rules, and send invitation emails
       instead of first passwords. Write staff changes to the AuditLog.
+- [ ] Deleting a resident: on the server, delete the data and write the AuditLog in one operation, unpair
+      the iPad, delete memory items and summaries once they exist, and keep the AuditLog 24 months.
 - [ ] Staff login: limit repeated wrong passwords, and count typing as activity for the 15-minute limit.
       Today an idle sign-out replaces a half-filled profile form with the sign-in screen, and what was
       typed is lost without the PROF-11 question. On an iPad, typing on the screen keyboard doesn't
@@ -165,6 +169,26 @@ What this means in practice:
 - `AppStore.startConversation` is the only way to start a conversation, and it refuses
   without valid consent.
 - Times are saved in UTC. `IsraelTime` converts them for display.
+
+### Deleting a resident (FR-27, feature 9)
+
+- The coordinator's profile form has "Delete resident" below "Save". After a question that names
+  the resident, `deleteResident` (`lib/core/resident_deletion.dart`) runs. Caregivers see no button.
+- `deleteResident` checks the **saved** staff user's role through `StaffDirectory`, not the session.
+  Then, in this order: `AppStore.recordDeletion` writes the AuditLog entry, `AlertService.removeForResident`
+  deletes every alert of the resident, and `AppStore.removeResidentData` deletes the conversations and
+  then the profile with its consent.
+- The record comes first, so if it fails nothing is deleted. Every step can be run again and the record
+  is written once, so a deletion that failed halfway is finished by trying again. The profile goes last,
+  so until then the resident is still listed.
+- `removeForResident` goes through the alerts' save queue, then reads the saved alerts back and throws
+  if any of the resident's is still there, because a failed alert save is otherwise only retried quietly.
+  It goes by the saved alerts as well as memory, so trying again saves again at once.
+- The AuditLog is saved under `auditLog`: id, action, residentId, byUserId, byName, at (UTC). No name,
+  room or story. "Deletion record" on the coordinator board lists it (`/deletion-record`, coordinator only).
+- Nothing else holds resident data: the start screen saves no pairing, and the local AI server keeps
+  only recent sentences for speech, in memory. Memory items and summaries don't exist yet; when they do,
+  `deleteResident` must delete them too.
 
 ### Calling a caregiver (feature 3)
 
@@ -316,7 +340,8 @@ Developers see technical logs only, with no identifiable conversation content.
 
 ## Data model
 
-Planned, from PRD section 11. Nothing is stored yet.
+Planned, from PRD section 11. This sprint residents, consent, family, conversations (without what was
+said), alerts, staff users and the AuditLog are stored on the device; the rest is not stored yet.
 
 | Entity | Main fields | Kept for |
 | --- | --- | --- |
@@ -329,7 +354,7 @@ Planned, from PRD section 11. Nothing is stored yet.
 | Alert | Type, quote, time, status, handled by | 12 months |
 | Device | ID, pairing date, last seen, version | Until re-paired |
 | StaffUser | Name, email, role | Until removed |
-| AuditLog | Who, what, on whom, when | 24 months |
+| AuditLog | Who, what, on whom, when | 24 months. Since feature 9 resident deletions are saved on the device under `auditLog`; "Reset demo data" clears them |
 
 ## Agents and prompts
 
@@ -363,6 +388,7 @@ resident) and `safety.md` (help, staff or chat). There is no memory agent yet.
 | `lib/core/staff_auth.dart`, `demo_accounts.dart` | Roles, the signed-in session, the fictional demo accounts |
 | `lib/staff/login_screen.dart`, `staff_access.dart` | Sign-in screen; the role guard, sign-out and the idle limit |
 | `lib/core/staff_directory.dart`, `lib/staff/staff_management_screen.dart` | Saved staff users and their rules; S-15 Staff management |
+| `lib/core/resident_deletion.dart`, `lib/staff/deletion_record_screen.dart` | Deleting everything about a resident; the deletion record |
 | `assets/fonts/` | Rubik and its license |
 | `tool/app_icon/` | Draws the app icons from the robot |
 | `lib/start/` | Start screen, choosing a resident, the "Demo" button |
@@ -377,6 +403,18 @@ resident) and `safety.md` (help, staff or chat). There is no memory agent yet.
 | `test/` | Tests named after the user stories and requirements in the PRDs |
 
 ## Testing record
+
+### 2026-12-29: Deleting a resident (FR-27)
+
+| Check | Result |
+| --- | --- |
+| `flutter analyze` | No issues |
+| `flutter test --coverage` | 260 of 260 passed (17 new in `test/resident_deletion_test.dart`). Lines covered: 89.1% of `lib/`; `resident_deletion.dart` and `deletion_record_screen.dart` 100% |
+| Nothing left behind | After a deletion no saved value contains the resident's name, a sentence she said, or (outside the AuditLog) her id |
+| Failures | The record failing deletes nothing; a failure halfway (alerts or profile) is finished by trying again at once, with one record |
+| By hand in Chrome (web build, Hebrew) | Coordinator deletes Miriam after the question; the board shows 2 residents and "Resident's data deleted"; the deletion record shows who and when, without her name |
+
+Not tested: Android and iPad; Arabic and Russian texts reviewed by fluent speakers.
 
 ### 2026-12-24: Staff management (FR-26)
 

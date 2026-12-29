@@ -323,6 +323,54 @@ class Alert {
   };
 }
 
+/// One line of the AuditLog (main PRD, NFR-4, FR-27): who did what, on which
+/// record, and when.
+///
+/// It keeps ids only. A deleted resident's name, room and story are not kept
+/// here, so nothing identifying survives the deletion (PRD 9).
+class AuditEntry {
+  const AuditEntry({
+    required this.id,
+    required this.action,
+    required this.residentId,
+    required this.byUserId,
+    required this.byName,
+    required this.at,
+  });
+
+  factory AuditEntry.fromJson(Map<String, dynamic> json) => AuditEntry(
+    id: json['id'] as String,
+    action: AuditAction.values.byName(json['action'] as String),
+    residentId: json['residentId'] as String,
+    byUserId: json['byUserId'] as String,
+    byName: json['byName'] as String,
+    at: DateTime.parse(json['at'] as String),
+  );
+
+  final String id;
+  final AuditAction action;
+  final String residentId;
+
+  /// The staff user who did it, and their name at the time, so the record
+  /// stays readable after that user is removed.
+  final String byUserId;
+  final String byName;
+
+  /// UTC.
+  final DateTime at;
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'action': action.name,
+    'residentId': residentId,
+    'byUserId': byUserId,
+    'byName': byName,
+    'at': at.toIso8601String(),
+  };
+}
+
+enum AuditAction { residentDeleted }
+
 DateTime? _date(Object? value) =>
     value == null ? null : DateTime.parse(value as String);
 

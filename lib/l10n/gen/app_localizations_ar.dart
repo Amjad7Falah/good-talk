@@ -87,6 +87,34 @@ class AppLocalizationsAr extends AppLocalizations {
   String get lastCoordinator => 'يجب أن يبقى منسّق واحد على الأقل';
 
   @override
+  String get deleteResident => 'حذف المقيم';
+
+  @override
+  String deleteResidentQuestion(String name) {
+    return 'حذف جميع بيانات $name؟ سيتم حذف الملف والموافقة والمحادثات والنداءات. لا يمكن التراجع عن الحذف.';
+  }
+
+  @override
+  String get deleteForever => 'حذف';
+
+  @override
+  String get residentDeleted => 'تم حذف بيانات المقيم';
+
+  @override
+  String get deletionRecord => 'سجل الحذف';
+
+  @override
+  String get noDeletions => 'لم تُحذف أي بيانات بعد';
+
+  @override
+  String deletionEntry(String name) {
+    return 'حذف بيانات مقيم: $name';
+  }
+
+  @override
+  String get deleteNotAllowed => 'المنسّق فقط يمكنه حذف مقيم';
+
+  @override
   String get invalidEmail => 'عنوان البريد الإلكتروني غير صالح';
 
   @override

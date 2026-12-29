@@ -11,6 +11,7 @@ import 'core/staff_directory.dart';
 import 'core/theme.dart';
 import 'l10n/gen/app_localizations.dart';
 import 'staff/coordinator_board_screen.dart';
+import 'staff/deletion_record_screen.dart';
 import 'staff/staff_access.dart';
 import 'staff/staff_management_screen.dart';
 import 'start/start_screen.dart';
@@ -65,6 +66,7 @@ class GoodTalkApp extends StatelessWidget {
           StaffHomeScreen.route: (_) => const StaffHomeScreen(),
           CoordinatorBoardScreen.route: (_) => const CoordinatorBoardScreen(),
           StaffManagementScreen.route: (_) => const StaffManagementScreen(),
+          DeletionRecordScreen.route: (_) => const DeletionRecordScreen(),
         },
         // An unknown address leads to the start screen, not to an error.
         onUnknownRoute: (_) =>

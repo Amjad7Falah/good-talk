@@ -7,7 +7,9 @@ import '../core/app_scope.dart';
 import '../core/app_store.dart';
 import '../core/israel_time.dart';
 import '../core/models.dart';
+import '../core/resident_deletion.dart';
 import '../core/staff_auth.dart';
+import '../core/staff_directory.dart';
 import '../core/theme.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'staff_access.dart';
@@ -17,7 +19,7 @@ import 'staff_access.dart';
 /// The coordinator can edit. Caregivers see the same details without any
 /// controls (PROF-8). Who may edit comes from the signed-in account, not from
 /// the screen that opened this one (GTAI-11); only a coordinator may add a
-/// resident.
+/// resident or delete one (PRD 9).
 class ResidentProfileScreen extends StatelessWidget {
   const ResidentProfileScreen({super.key, this.residentId});
 
@@ -33,7 +35,10 @@ class ResidentProfileScreen extends StatelessWidget {
     return StaffOnly(
       allowed: id == null ? const {StaffRole.coordinator} : StaffOnly.anyRole,
       child: role != null && role.canEditProfiles
-          ? _ProfileForm(original: resident)
+          // Just deleted: nothing to show while the screen closes.
+          ? id != null && resident == null
+                ? const Scaffold()
+                : _ProfileForm(original: resident)
           : resident == null
           ? const Scaffold()
           : _ProfileView(resident: resident),
@@ -326,6 +331,56 @@ class _ProfileFormState extends State<_ProfileForm> {
     }
   }
 
+  /// Deletes everything about the resident after a question (FR-27, DEL-1).
+  Future<void> _delete() async {
+    final texts = AppLocalizations.of(context);
+    final scope = AppScope.read(context);
+    final by = scope.auth.current;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        content: Text(texts.deleteResidentQuestion(widget.original!.fullName)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(texts.cancel),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: AppColors.help),
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(texts.deleteForever),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted || by == null) return;
+    // The form goes away as soon as the resident does, so these are kept.
+    final navigator = Navigator.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _saving = true);
+    try {
+      await deleteResident(
+        store: scope.store,
+        alerts: scope.alerts,
+        staff: scope.staff,
+        by: by,
+        residentId: _id,
+      );
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(texts.residentDeleted)));
+      navigator.pop();
+    } on StaffNotAllowedException {
+      if (mounted) _show(texts.deleteNotAllowed);
+    } on Object catch (error) {
+      // Whatever was deleted stays deleted; trying again finishes the job.
+      debugPrint('Resident not deleted: ${error.runtimeType}');
+      if (mounted) _show(texts.saveFailed);
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
   Future<bool> _confirm(String question, String action) async =>
       await showDialog<bool>(
         context: context,
@@ -510,6 +565,16 @@ class _ProfileFormState extends State<_ProfileForm> {
                 icon: const Icon(Icons.check_rounded),
                 label: Text(texts.save),
               ),
+              if (widget.original != null)
+                OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.help,
+                    side: const BorderSide(color: AppColors.help),
+                  ),
+                  onPressed: _saving ? null : _delete,
+                  icon: const Icon(Icons.delete_forever_rounded),
+                  label: Text(texts.deleteResident),
+                ),
             ],
           ),
         ),

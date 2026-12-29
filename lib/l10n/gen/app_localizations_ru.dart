@@ -87,6 +87,34 @@ class AppLocalizationsRu extends AppLocalizations {
   String get lastCoordinator => 'Должен остаться хотя бы один координатор';
 
   @override
+  String get deleteResident => 'Удалить жильца';
+
+  @override
+  String deleteResidentQuestion(String name) {
+    return 'Удалить все данные: $name? Профиль, согласие, разговоры и вызовы будут удалены. Отменить это нельзя.';
+  }
+
+  @override
+  String get deleteForever => 'Удалить';
+
+  @override
+  String get residentDeleted => 'Данные жильца удалены';
+
+  @override
+  String get deletionRecord => 'Журнал удалений';
+
+  @override
+  String get noDeletions => 'Удалений пока нет';
+
+  @override
+  String deletionEntry(String name) {
+    return 'Данные жильца удалил(а): $name';
+  }
+
+  @override
+  String get deleteNotAllowed => 'Удалить жильца может только координатор';
+
+  @override
   String get invalidEmail => 'Неверный адрес эл. почты';
 
   @override
