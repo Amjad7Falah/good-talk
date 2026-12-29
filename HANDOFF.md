@@ -26,11 +26,12 @@ there has no ID numbers (see Decisions).
 **Merged (PR #6, GTAI-11):** staff sign-in and roles, demo only. Feature PRD 7:
 [docs/prd/07-staff-sign-in.md](docs/prd/07-staff-sign-in.md). See "Staff login" under How it works.
 
-**In review (branch `staff-management`):** staff management (FR-26), feature PRD 8. GTAI-11 (PR #6)
-is merged into `main`.
+**Merged (PR #7):** staff management (FR-26), demo only. Feature PRD 8:
+[docs/prd/08-staff-management.md](docs/prd/08-staff-management.md).
 
-**In review (branch `resident-deletion`, built on `staff-management`):** deleting a resident's data
-(FR-27), feature PRD 9. See "Deleting a resident" under How it works.
+**Merged (PR #8):** deleting a resident's data (FR-27). Feature PRD 9:
+[docs/prd/09-delete-resident.md](docs/prd/09-delete-resident.md). See "Deleting a resident" under How it
+works.
 
 **Next step:** plan the next sprint. Suggested, not yet approved: the Firebase server, staff login, and
 the volume buttons back on the resident screens (FR-32 is a Must). The PRD stays unchanged in this course.
