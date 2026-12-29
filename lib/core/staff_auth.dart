@@ -31,8 +31,8 @@ class StaffAccount {
   final StaffRole role;
 }
 
-/// Checks an email and password. The demo has [DemoStaffAccounts]; a real
-/// provider (Firebase Authentication) takes its place later.
+/// Checks an email and password. The demo has `StaffDirectory`, saved on the
+/// device; a real provider (Firebase Authentication) takes its place later.
 abstract interface class StaffAccounts {
   /// The account, or null when the email or password is wrong.
   Future<StaffAccount?> check(String email, String password);

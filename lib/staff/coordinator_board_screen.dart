@@ -10,6 +10,7 @@ import 'alert_card.dart';
 import 'door_sign.dart';
 import 'resident_profile_screen.dart';
 import 'staff_access.dart';
+import 'staff_management_screen.dart';
 
 /// S-11 for the coordinator: managing residents and their consent (BOARD-10,
 /// BOARD-13, BOARD-14). Open alerts stay first, as on the staff board.
@@ -17,6 +18,9 @@ class CoordinatorBoardScreen extends StatelessWidget {
   const CoordinatorBoardScreen({super.key});
 
   static const route = '/coordinator';
+
+  static void openStaffUsers(BuildContext context) =>
+      Navigator.of(context).pushNamed(StaffManagementScreen.route);
 
   static void _openProfile(BuildContext context, [String? residentId]) =>
       Navigator.of(context).push(
@@ -57,9 +61,27 @@ class CoordinatorBoardScreen extends StatelessWidget {
             texts.coordinatorBoard,
             style: const TextStyle(color: Colors.white),
           ),
-          actions: const [
-            SignOutButton(color: Colors.white),
-            SizedBox(width: 8),
+          actions: [
+            // On a phone the words don't fit next to "Sign out".
+            if (MediaQuery.sizeOf(context).width < 600)
+              IconButton(
+                color: Colors.white,
+                tooltip: texts.staffUsers,
+                onPressed: () => openStaffUsers(context),
+                icon: const Icon(Icons.manage_accounts_rounded),
+              )
+            else
+              TextButton.icon(
+                style: TextButton.styleFrom(
+                  foregroundColor: Colors.white,
+                  visualDensity: VisualDensity.compact,
+                ),
+                onPressed: () => openStaffUsers(context),
+                icon: const Icon(Icons.manage_accounts_rounded, size: 20),
+                label: Text(texts.staffUsers),
+              ),
+            const SignOutButton(color: Colors.white),
+            const SizedBox(width: 8),
           ],
         ),
         body: Center(

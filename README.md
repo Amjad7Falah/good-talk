@@ -68,7 +68,8 @@ products, so use made-up details only.
 4. Tap **הדגמה** (Demo), choose **כניסת צוות** (Staff sign-in) and sign in as the caregiver. Answer the
    call with **בדרך** (On my way), then tap **יציאה** (Sign out).
 5. Sign in as the coordinator for a separate board, where you can see whose consent is missing, add a
-   resident, or edit a profile and consent.
+   resident, or edit a profile and consent. **Staff users** there adds and removes staff accounts and
+   sets their role.
 
 Demo staff accounts (fictional; password `GoodTalk-Demo-2026` for both):
 
@@ -89,6 +90,7 @@ Real staff accounts need Firebase Authentication and server checks (see `HANDOFF
 | Call a caregiver | Working |
 | Staff board | Working |
 | Staff sign-in and roles (GTAI-11) | Demo only: fictional accounts checked on the device |
+| Staff management (FR-26) | Demo only: staff users saved on the device |
 | Conversation screen | Working in Chrome, with AI replies and voice, or prepared ones without the AI server |
 | Safety check | Working, with word lists and an AI model as a second layer |
 

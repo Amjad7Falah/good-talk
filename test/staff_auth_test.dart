@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:good_talk/core/demo_accounts.dart';
 import 'package:good_talk/core/staff_auth.dart';
+import 'package:good_talk/core/staff_directory.dart';
 import 'package:good_talk/staff/coordinator_board_screen.dart';
 import 'package:good_talk/staff/resident_profile_screen.dart';
 import 'package:good_talk/staff/staff_access.dart';
@@ -15,6 +16,13 @@ class _UnreachableAccounts implements StaffAccounts {
       throw Exception('no connection');
 }
 
+/// Sign-in against the demo accounts, saved in memory.
+Future<AuthService> _demoAuth() async {
+  final staff = StaffDirectory(MemoryStorage());
+  await staff.load();
+  return AuthService(staff);
+}
+
 void main() {
   const caregiver = DemoStaffAccounts.caregiver;
   const coordinator = DemoStaffAccounts.coordinator;
@@ -22,7 +30,7 @@ void main() {
 
   group('AuthService', () {
     test('GTAI-11: each demo account signs in with its own role', () async {
-      final auth = AuthService(const DemoStaffAccounts());
+      final auth = await _demoAuth();
       expect(
         await auth.signIn(caregiver.email, password),
         SignInResult.signedIn,
@@ -37,7 +45,7 @@ void main() {
     });
 
     test('the email is read without case or surrounding spaces', () async {
-      final auth = AuthService(const DemoStaffAccounts());
+      final auth = await _demoAuth();
       final result = await auth.signIn(
         '  ${caregiver.email.toUpperCase()} ',
         password,
@@ -46,7 +54,7 @@ void main() {
     });
 
     test('a wrong password or unknown email signs nobody in', () async {
-      final auth = AuthService(const DemoStaffAccounts());
+      final auth = await _demoAuth();
       var changes = 0;
       auth.addListener(() => changes++);
       expect(
@@ -76,7 +84,7 @@ void main() {
     });
 
     test('signing out clears the session and tells the screens', () async {
-      final auth = AuthService(const DemoStaffAccounts());
+      final auth = await _demoAuth();
       await auth.signIn(coordinator.email, password);
       var changes = 0;
       auth.addListener(() => changes++);

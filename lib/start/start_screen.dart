@@ -42,6 +42,7 @@ class StartScreen extends StatelessWidget {
     try {
       await scope.store.reset();
       await scope.alerts.reset();
+      await scope.staff.reset();
       message = texts.resetDone;
     } on Object {
       message = texts.saveFailed;

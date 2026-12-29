@@ -2,6 +2,27 @@
 
 Newest first. Each entry names the PRD requirements it touches.
 
+## 2026-12-24: Staff management (FR-26)
+
+**Demo only.** Staff users are saved on the device; this is not security.
+
+**Added**
+- S-15 Staff management, for coordinators: a list of staff users with name, email and role; adding a
+  user with a first password; changing another user's role; removing another user after a question
+  (FR-26, STAFF-1 to STAFF-14).
+- `StaffDirectory`: staff users saved on the device. Sign-in now checks passwords against it, and the
+  two demo accounts are its first two users. Passwords are saved as a salted SHA-256 hash.
+- The data layer refuses changes by anyone who isn't a saved coordinator, changes to one's own
+  account, and removing or demoting the last coordinator.
+- "Staff users" on the coordinator board (an icon on phones), and the address `/staff-users`.
+- The `crypto` package (Dart team) for the password hash.
+- Feature PRD 8, `docs/prd/08-staff-management.md`, with its PDF and the S-15 wireframe.
+- `test/staff_management_test.dart`.
+
+**Changed**
+- "Reset demo data" also brings back the two demo accounts.
+- `DemoStaffAccounts` now only holds the demo accounts' details; it no longer checks passwords.
+
 ## 2026-12-24: Staff sign-in and roles (GTAI-11)
 
 **Demo only.** The accounts are fictional and checked on the device, with no authentication provider.

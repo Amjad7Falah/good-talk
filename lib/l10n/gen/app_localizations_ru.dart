@@ -37,6 +37,56 @@ class AppLocalizationsRu extends AppLocalizations {
   String get signOut => 'Выйти';
 
   @override
+  String get staffUsers => 'Сотрудники';
+
+  @override
+  String get addStaffUser => 'Добавить сотрудника';
+
+  @override
+  String get staffName => 'Имя';
+
+  @override
+  String get role => 'Роль';
+
+  @override
+  String get roleCaregiver => 'Работник по уходу';
+
+  @override
+  String get roleCoordinator => 'Координатор';
+
+  @override
+  String get firstPassword => 'Первый пароль';
+
+  @override
+  String get passwordRule => 'Не менее 8 символов';
+
+  @override
+  String get emailTaken => 'Пользователь с этой эл. почтой уже есть';
+
+  @override
+  String get yourAccount => 'Ваша учётная запись';
+
+  @override
+  String get removeUser => 'Удалить';
+
+  @override
+  String removeUserQuestion(String name) {
+    return 'Удалить $name? С этой учётной записью больше нельзя будет войти.';
+  }
+
+  @override
+  String get userAdded => 'Сотрудник добавлен';
+
+  @override
+  String get userRemoved => 'Сотрудник удалён';
+
+  @override
+  String get roleChanged => 'Роль изменена';
+
+  @override
+  String get lastCoordinator => 'Должен остаться хотя бы один координатор';
+
+  @override
   String get invalidEmail => 'Неверный адрес эл. почты';
 
   @override

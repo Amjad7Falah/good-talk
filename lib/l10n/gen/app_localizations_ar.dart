@@ -37,6 +37,56 @@ class AppLocalizationsAr extends AppLocalizations {
   String get signOut => 'خروج';
 
   @override
+  String get staffUsers => 'مستخدمو الطاقم';
+
+  @override
+  String get addStaffUser => 'إضافة عضو طاقم';
+
+  @override
+  String get staffName => 'الاسم';
+
+  @override
+  String get role => 'الدور';
+
+  @override
+  String get roleCaregiver => 'مقدّم رعاية';
+
+  @override
+  String get roleCoordinator => 'منسّق';
+
+  @override
+  String get firstPassword => 'كلمة المرور الأولى';
+
+  @override
+  String get passwordRule => '8 أحرف على الأقل';
+
+  @override
+  String get emailTaken => 'يوجد مستخدم بهذا البريد الإلكتروني';
+
+  @override
+  String get yourAccount => 'حسابك';
+
+  @override
+  String get removeUser => 'إزالة';
+
+  @override
+  String removeUserQuestion(String name) {
+    return 'إزالة $name؟ لن يكون بالإمكان تسجيل الدخول بهذا الحساب.';
+  }
+
+  @override
+  String get userAdded => 'تمت إضافة عضو الطاقم';
+
+  @override
+  String get userRemoved => 'تمت إزالة عضو الطاقم';
+
+  @override
+  String get roleChanged => 'تم تحديث الدور';
+
+  @override
+  String get lastCoordinator => 'يجب أن يبقى منسّق واحد على الأقل';
+
+  @override
   String get invalidEmail => 'عنوان البريد الإلكتروني غير صالح';
 
   @override

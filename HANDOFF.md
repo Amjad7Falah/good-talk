@@ -26,6 +26,9 @@ there has no ID numbers (see Decisions).
 **In progress (branch `GTAI-11-staff-authentication`):** staff sign-in and roles, demo only. Feature PRD 7:
 [docs/prd/07-staff-sign-in.md](docs/prd/07-staff-sign-in.md). See "Staff login" under How it works.
 
+**In review (branch `staff-management`):** staff management (FR-26), feature PRD 8. GTAI-11 (PR #6)
+is merged into `main`.
+
 **Next step:** plan the next sprint. Suggested, not yet approved: the Firebase server, staff login, and
 the volume buttons back on the resident screens (FR-32 is a Must). The PRD stays unchanged in this course.
 
@@ -120,8 +123,9 @@ What this means in practice:
 - [ ] Before any real resident: test the safety check on sentences its authors didn't write, and
       move it to a server with a vendor that doesn't train on our data.
 - [ ] Gemini's free plan allows about 30 spoken sentences a day. A paid plan removes that limit.
-- [ ] Staff login: replace the demo accounts with Firebase Authentication, add the verification code
-      (FR-34), check roles in the security rules, and let the coordinator manage staff users (FR-26).
+- [ ] Staff login: replace the demo accounts and the saved staff users with Firebase Authentication, add
+      the verification code (FR-34), check roles in the security rules, and send invitation emails
+      instead of first passwords. Write staff changes to the AuditLog.
 - [ ] Staff login: limit repeated wrong passwords, and count typing as activity for the 15-minute limit.
       Today an idle sign-out replaces a half-filled profile form with the sign-in screen, and what was
       typed is lost without the PROF-11 question. On an iPad, typing on the screen keyboard doesn't
@@ -216,7 +220,14 @@ What this means in practice:
   memory. It checks credentials through `StaffAccounts`; the demo has `DemoStaffAccounts`, and a
   Firebase version can take its place without changing the screens.
 - Demo accounts (fictional, `.example` addresses): `caregiver@goodtalk.example` and
-  `coordinator@goodtalk.example`, password `GoodTalk-Demo-2026`.
+  `coordinator@goodtalk.example`, password `GoodTalk-Demo-2026`. They are the first two users of
+  `StaffDirectory` and come back with "Reset demo data".
+- **Staff management (S-15, FR-26):** `StaffDirectory` (`lib/core/staff_directory.dart`) saves staff
+  users (name, email, role, salted SHA-256 password hash) under `staffUsers`, and is what sign-in
+  checks. The coordinator adds users, changes roles and removes users on `StaffManagementScreen`
+  (`/staff-users`). The directory itself refuses changes by anyone who isn't a saved coordinator
+  (it goes by the saved role, not the session), changes to one's own account, and leaving no
+  coordinator. A role change applies at the next sign-in; a removed user can't sign in.
 - `StaffOnly` (`lib/staff/staff_access.dart`) wraps every staff screen: the staff board and handled
   alerts (both roles), the coordinator board and the new resident form (coordinator only), and a
   profile (both roles; only a coordinator gets the form). Nobody signed in shows the sign-in screen;
@@ -351,6 +362,7 @@ resident) and `safety.md` (help, staff or chat). There is no memory agent yet.
 | `lib/staff/door_sign.dart` | The room number sign and the small state marks |
 | `lib/core/staff_auth.dart`, `demo_accounts.dart` | Roles, the signed-in session, the fictional demo accounts |
 | `lib/staff/login_screen.dart`, `staff_access.dart` | Sign-in screen; the role guard, sign-out and the idle limit |
+| `lib/core/staff_directory.dart`, `lib/staff/staff_management_screen.dart` | Saved staff users and their rules; S-15 Staff management |
 | `assets/fonts/` | Rubik and its license |
 | `tool/app_icon/` | Draws the app icons from the robot |
 | `lib/start/` | Start screen, choosing a resident, the "Demo" button |
@@ -365,6 +377,18 @@ resident) and `safety.md` (help, staff or chat). There is no memory agent yet.
 | `test/` | Tests named after the user stories and requirements in the PRDs |
 
 ## Testing record
+
+### 2026-12-24: Staff management (FR-26)
+
+| Check | Result |
+| --- | --- |
+| `flutter analyze` | No issues |
+| `flutter test --coverage` | 243 of 243 passed (22 new in `test/staff_management_test.dart`). Lines covered: 89.3% of `lib/`; `staff_directory.dart` 99%, `staff_management_screen.dart` 95% |
+| Phone size (360 x 740) | Fits after "Staff users" became an icon on narrow screens |
+| By hand in Chrome (web build, Hebrew) | Coordinator opens S-15; empty form shows "Required field"; a taken email is refused; a new coordinator is added, switched to caregiver, signs in and gets the caregiver board; `/staff-users` as a caregiver shows "No access"; removal asks first, and the removed user can't sign in |
+
+Not tested: Android and iPad; Arabic and Russian texts reviewed by fluent
+speakers.
 
 ### 2026-12-24: Staff sign-in and roles (GTAI-11)
 

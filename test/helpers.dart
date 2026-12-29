@@ -11,6 +11,7 @@ import 'package:good_talk/core/models.dart';
 import 'package:good_talk/core/speech.dart';
 import 'package:good_talk/core/speech_in.dart';
 import 'package:good_talk/core/staff_auth.dart';
+import 'package:good_talk/core/staff_directory.dart';
 import 'package:good_talk/core/storage.dart';
 import 'package:good_talk/l10n/gen/app_localizations.dart';
 import 'package:good_talk/l10n/gen/app_localizations_ar.dart';
@@ -115,7 +116,8 @@ class TestApp {
   DateTime now = morning;
   late final store = AppStore(storage, clock: () => now);
   late final alerts = AlertService(storage, clock: () => now);
-  final auth = AuthService(const DemoStaffAccounts());
+  late final staff = StaffDirectory(storage);
+  late final auth = AuthService(staff);
 
   Future<void> start(
     WidgetTester tester, {
@@ -132,6 +134,7 @@ class TestApp {
     addTearDown(tester.view.reset);
     await store.load();
     await alerts.load();
+    await staff.load();
     addTearDown(alerts.dispose);
     await tester.pumpWidget(
       GoodTalkApp(
@@ -140,6 +143,7 @@ class TestApp {
         speechOut: speech,
         speechIn: listening,
         auth: auth,
+        staff: staff,
         replySource: replySource,
         locale: locale,
       ),
