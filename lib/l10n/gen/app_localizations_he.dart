@@ -87,6 +87,34 @@ class AppLocalizationsHe extends AppLocalizations {
   String get lastCoordinator => 'צריך להישאר לפחות רכז/ת אחד/ת';
 
   @override
+  String get deleteResident => 'מחיקת הדייר';
+
+  @override
+  String deleteResidentQuestion(String name) {
+    return 'למחוק את כל הנתונים של $name? הפרופיל, ההסכמה, השיחות והקריאות יימחקו. אי אפשר לבטל את המחיקה.';
+  }
+
+  @override
+  String get deleteForever => 'מחיקה';
+
+  @override
+  String get residentDeleted => 'נתוני הדייר נמחקו';
+
+  @override
+  String get deletionRecord => 'יומן מחיקות';
+
+  @override
+  String get noDeletions => 'עדיין לא נמחקו נתונים';
+
+  @override
+  String deletionEntry(String name) {
+    return 'נמחקו נתוני דייר על ידי $name';
+  }
+
+  @override
+  String get deleteNotAllowed => 'רק רכז/ת יכול/ה למחוק דייר';
+
+  @override
   String get invalidEmail => 'כתובת האימייל אינה תקינה';
 
   @override

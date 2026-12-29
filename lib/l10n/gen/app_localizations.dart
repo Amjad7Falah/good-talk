@@ -250,6 +250,54 @@ abstract class AppLocalizations {
   /// **'צריך להישאר לפחות רכז/ת אחד/ת'**
   String get lastCoordinator;
 
+  /// No description provided for @deleteResident.
+  ///
+  /// In he, this message translates to:
+  /// **'מחיקת הדייר'**
+  String get deleteResident;
+
+  /// No description provided for @deleteResidentQuestion.
+  ///
+  /// In he, this message translates to:
+  /// **'למחוק את כל הנתונים של {name}? הפרופיל, ההסכמה, השיחות והקריאות יימחקו. אי אפשר לבטל את המחיקה.'**
+  String deleteResidentQuestion(String name);
+
+  /// No description provided for @deleteForever.
+  ///
+  /// In he, this message translates to:
+  /// **'מחיקה'**
+  String get deleteForever;
+
+  /// No description provided for @residentDeleted.
+  ///
+  /// In he, this message translates to:
+  /// **'נתוני הדייר נמחקו'**
+  String get residentDeleted;
+
+  /// No description provided for @deletionRecord.
+  ///
+  /// In he, this message translates to:
+  /// **'יומן מחיקות'**
+  String get deletionRecord;
+
+  /// No description provided for @noDeletions.
+  ///
+  /// In he, this message translates to:
+  /// **'עדיין לא נמחקו נתונים'**
+  String get noDeletions;
+
+  /// No description provided for @deletionEntry.
+  ///
+  /// In he, this message translates to:
+  /// **'נמחקו נתוני דייר על ידי {name}'**
+  String deletionEntry(String name);
+
+  /// No description provided for @deleteNotAllowed.
+  ///
+  /// In he, this message translates to:
+  /// **'רק רכז/ת יכול/ה למחוק דייר'**
+  String get deleteNotAllowed;
+
   /// No description provided for @invalidEmail.
   ///
   /// In he, this message translates to:

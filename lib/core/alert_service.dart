@@ -88,6 +88,31 @@ class AlertService extends ChangeNotifier {
     return byId(alert.id) ?? alert;
   }
 
+  /// Deletes every alert of the resident, open or handled, with any quote it
+  /// keeps (FR-27, DEL-4). Throws if the deletion couldn't be saved; the alerts
+  /// stay hidden and saving is tried again, like any other change.
+  Future<void> removeForResident(String residentId) async {
+    await _lastSave;
+    // Goes by what is saved too: after a failed save the alerts are already
+    // gone from memory, and trying again must save again at once.
+    if (_alerts.any((alert) => alert.residentId == residentId) ||
+        await _savedFor(residentId)) {
+      _alerts = [
+        for (final alert in _alerts)
+          if (alert.residentId != residentId) alert,
+      ];
+      await _changed();
+    }
+    if (await _savedFor(residentId)) {
+      throw StateError('Alerts were not deleted');
+    }
+  }
+
+  Future<bool> _savedFor(String residentId) async {
+    final saved = jsonDecode(await _storage.read(_alertsKey) ?? '[]') as List;
+    return saved.any((item) => (item as Map)['residentId'] == residentId);
+  }
+
   /// Tells staff that the microphone needs setting up (CALL-12). It is separate
   /// from help alerts and never blocks them.
   Future<void> reportSetupProblem(String residentId) async {

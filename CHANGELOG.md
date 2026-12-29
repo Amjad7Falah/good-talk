@@ -2,6 +2,22 @@
 
 Newest first. Each entry names the PRD requirements it touches.
 
+## 2026-12-29: Deleting a resident's data (FR-27)
+
+**Added**
+- "Delete resident" on the coordinator's profile screen (S-12), with a question that names the
+  resident and says it can't be undone (FR-27, DEL-1).
+- `deleteResident`: deletes the resident's alerts, conversations, and then the profile with its
+  consent. Only a saved coordinator may do it (DEL-2 to DEL-4).
+- The AuditLog: before deleting, a record of the resident's id, who deleted and when, with no name,
+  room or story (NFR-4, DEL-6). "Deletion record" on the coordinator board lists it (DEL-7).
+- Feature PRD 9, `docs/prd/09-delete-resident.md`, with its PDF and wireframe.
+- `test/resident_deletion_test.dart`.
+
+**Changed**
+- "Reset demo data" also clears the deletion record.
+- A resident's alerts are deleted with the resident (was an open question in `HANDOFF.md`).
+
 ## 2026-12-24: Staff management (FR-26)
 
 **Demo only.** Staff users are saved on the device; this is not security.

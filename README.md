@@ -91,6 +91,7 @@ Real staff accounts need Firebase Authentication and server checks (see `HANDOFF
 | Staff board | Working |
 | Staff sign-in and roles (GTAI-11) | Demo only: fictional accounts checked on the device |
 | Staff management (FR-26) | Demo only: staff users saved on the device |
+| Deleting a resident's data (FR-27) | The coordinator deletes everything about a resident; a record of who and when is kept |
 | Conversation screen | Working in Chrome, with AI replies and voice, or prepared ones without the AI server |
 | Safety check | Working, with word lists and an AI model as a second layer |
 

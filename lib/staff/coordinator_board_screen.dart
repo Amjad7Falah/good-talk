@@ -7,6 +7,7 @@ import '../core/staff_auth.dart';
 import '../core/theme.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'alert_card.dart';
+import 'deletion_record_screen.dart';
 import 'door_sign.dart';
 import 'resident_profile_screen.dart';
 import 'staff_access.dart';
@@ -168,17 +169,26 @@ class CoordinatorBoardScreen extends StatelessWidget {
                   },
                 ),
                 const SizedBox(height: 16),
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: TextButton.icon(
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const HandledAlertsScreen(),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    TextButton.icon(
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const HandledAlertsScreen(),
+                        ),
                       ),
+                      icon: const Icon(Icons.history_rounded),
+                      label: Text(texts.handledAlerts),
                     ),
-                    icon: const Icon(Icons.history_rounded),
-                    label: Text(texts.handledAlerts),
-                  ),
+                    TextButton.icon(
+                      onPressed: () =>
+                          Navigator.of(context)
+                              .pushNamed(DeletionRecordScreen.route),
+                      icon: const Icon(Icons.delete_sweep_rounded),
+                      label: Text(texts.deletionRecord),
+                    ),
+                  ],
                 ),
               ],
             ),

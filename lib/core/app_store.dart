@@ -13,7 +13,7 @@ class ConsentRequiredException implements Exception {}
 /// Thrown when a profile that breaks the rules in PRD 4 is saved.
 class InvalidProfileException implements Exception {}
 
-/// Residents and conversations, saved on the device.
+/// Residents, conversations and the AuditLog, saved on the device.
 /// Alerts are in `AlertService`.
 class AppStore extends ChangeNotifier {
   AppStore(this._storage, {DateTime Function()? clock})
@@ -21,15 +21,21 @@ class AppStore extends ChangeNotifier {
 
   static const _residentsKey = 'residents';
   static const _conversationsKey = 'conversations';
+  static const _auditKey = 'auditLog';
 
   final KeyValueStorage _storage;
   final DateTime Function() _clock;
 
   List<Resident> _residents = const [];
   List<Conversation> _conversations = const [];
+  List<AuditEntry> _audit = const [];
 
   List<Resident> get residents => List.unmodifiable(_residents);
   List<Conversation> get conversations => List.unmodifiable(_conversations);
+
+  /// Newest first.
+  List<AuditEntry> get auditLog =>
+      _audit.toList()..sort((a, b) => b.at.compareTo(a.at));
   DateTime now() => _clock();
 
   Future<void> load() async {
@@ -40,13 +46,19 @@ class AppStore extends ChangeNotifier {
       await _storage.read(_conversationsKey) ?? '[]',
       Conversation.fromJson,
     );
+    _audit = _decode(
+      await _storage.read(_auditKey) ?? '[]',
+      AuditEntry.fromJson,
+    );
     notifyListeners();
   }
 
-  /// Returns to the made-up sample residents (PROF-10).
+  /// Returns to the made-up sample residents (PROF-10). The AuditLog is cleared
+  /// too: this starts the demo again from nothing (PRD 9).
   Future<void> reset() async {
     await _setResidents(sampleResidents());
     await _setConversations(const []);
+    await _setAudit(const []);
   }
 
   Resident? residentById(String id) =>
@@ -96,6 +108,53 @@ class AppStore extends ChangeNotifier {
               : conversation,
       ]);
 
+  /// Writes who deleted the resident and when (FR-27, DEL-6). Called before
+  /// anything is deleted, and only once per resident, so a deletion that is
+  /// tried again after a failure leaves one record.
+  Future<void> recordDeletion(
+    String residentId, {
+    required String byUserId,
+    required String byName,
+  }) async {
+    if (residentById(residentId) == null) return;
+    final recorded = _audit.any(
+      (entry) =>
+          entry.action == AuditAction.residentDeleted &&
+          entry.residentId == residentId,
+    );
+    if (recorded) return;
+    await _setAudit([
+      ..._audit,
+      AuditEntry(
+        id: newId(),
+        action: AuditAction.residentDeleted,
+        residentId: residentId,
+        byUserId: byUserId,
+        byName: byName,
+        at: now().toUtc(),
+      ),
+    ]);
+  }
+
+  /// Deletes the resident's conversations, then the profile with its consent
+  /// (DEL-3). The profile goes last, so after a failure the resident is still
+  /// listed and the deletion can be tried again. Use `deleteResident`, which
+  /// also checks who is asking and deletes the alerts.
+  Future<void> removeResidentData(String residentId) async {
+    if (_conversations.any((c) => c.residentId == residentId)) {
+      await _setConversations([
+        for (final conversation in _conversations)
+          if (conversation.residentId != residentId) conversation,
+      ]);
+    }
+    if (residentById(residentId) != null) {
+      await _setResidents([
+        for (final resident in _residents)
+          if (resident.id != residentId) resident,
+      ]);
+    }
+  }
+
   DateTime? lastConversationAt(String residentId) {
     DateTime? latest;
     for (final conversation in _conversations) {
@@ -113,6 +172,15 @@ class AppStore extends ChangeNotifier {
       jsonEncode([for (final resident in residents) resident.toJson()]),
     );
     _residents = residents;
+    notifyListeners();
+  }
+
+  Future<void> _setAudit(List<AuditEntry> entries) async {
+    await _storage.write(
+      _auditKey,
+      jsonEncode([for (final entry in entries) entry.toJson()]),
+    );
+    _audit = entries;
     notifyListeners();
   }
 
