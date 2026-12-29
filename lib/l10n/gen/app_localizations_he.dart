@@ -37,6 +37,56 @@ class AppLocalizationsHe extends AppLocalizations {
   String get signOut => 'יציאה';
 
   @override
+  String get staffUsers => 'משתמשי צוות';
+
+  @override
+  String get addStaffUser => 'הוספת איש צוות';
+
+  @override
+  String get staffName => 'שם';
+
+  @override
+  String get role => 'תפקיד';
+
+  @override
+  String get roleCaregiver => 'מטפל/ת';
+
+  @override
+  String get roleCoordinator => 'רכז/ת';
+
+  @override
+  String get firstPassword => 'סיסמה ראשונה';
+
+  @override
+  String get passwordRule => 'לפחות 8 תווים';
+
+  @override
+  String get emailTaken => 'כבר יש משתמש עם האימייל הזה';
+
+  @override
+  String get yourAccount => 'החשבון שלך';
+
+  @override
+  String get removeUser => 'הסרה';
+
+  @override
+  String removeUserQuestion(String name) {
+    return 'להסיר את $name? לא תהיה אפשרות להתחבר עם החשבון הזה.';
+  }
+
+  @override
+  String get userAdded => 'איש הצוות נוסף';
+
+  @override
+  String get userRemoved => 'איש הצוות הוסר';
+
+  @override
+  String get roleChanged => 'התפקיד עודכן';
+
+  @override
+  String get lastCoordinator => 'צריך להישאר לפחות רכז/ת אחד/ת';
+
+  @override
   String get invalidEmail => 'כתובת האימייל אינה תקינה';
 
   @override

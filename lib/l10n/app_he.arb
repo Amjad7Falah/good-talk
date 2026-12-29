@@ -12,6 +12,29 @@
   "password": "סיסמה",
   "signIn": "כניסה",
   "signOut": "יציאה",
+  "staffUsers": "משתמשי צוות",
+  "addStaffUser": "הוספת איש צוות",
+  "staffName": "שם",
+  "role": "תפקיד",
+  "roleCaregiver": "מטפל/ת",
+  "roleCoordinator": "רכז/ת",
+  "firstPassword": "סיסמה ראשונה",
+  "passwordRule": "לפחות 8 תווים",
+  "emailTaken": "כבר יש משתמש עם האימייל הזה",
+  "yourAccount": "החשבון שלך",
+  "removeUser": "הסרה",
+  "removeUserQuestion": "להסיר את {name}? לא תהיה אפשרות להתחבר עם החשבון הזה.",
+  "@removeUserQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "userAdded": "איש הצוות נוסף",
+  "userRemoved": "איש הצוות הוסר",
+  "roleChanged": "התפקיד עודכן",
+  "lastCoordinator": "צריך להישאר לפחות רכז/ת אחד/ת",
   "invalidEmail": "כתובת האימייל אינה תקינה",
   "wrongCredentials": "האימייל או הסיסמה שגויים",
   "signInFailed": "לא ניתן להתחבר כרגע. נסו שוב.",

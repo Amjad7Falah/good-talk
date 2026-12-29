@@ -154,6 +154,102 @@ abstract class AppLocalizations {
   /// **'יציאה'**
   String get signOut;
 
+  /// No description provided for @staffUsers.
+  ///
+  /// In he, this message translates to:
+  /// **'משתמשי צוות'**
+  String get staffUsers;
+
+  /// No description provided for @addStaffUser.
+  ///
+  /// In he, this message translates to:
+  /// **'הוספת איש צוות'**
+  String get addStaffUser;
+
+  /// No description provided for @staffName.
+  ///
+  /// In he, this message translates to:
+  /// **'שם'**
+  String get staffName;
+
+  /// No description provided for @role.
+  ///
+  /// In he, this message translates to:
+  /// **'תפקיד'**
+  String get role;
+
+  /// No description provided for @roleCaregiver.
+  ///
+  /// In he, this message translates to:
+  /// **'מטפל/ת'**
+  String get roleCaregiver;
+
+  /// No description provided for @roleCoordinator.
+  ///
+  /// In he, this message translates to:
+  /// **'רכז/ת'**
+  String get roleCoordinator;
+
+  /// No description provided for @firstPassword.
+  ///
+  /// In he, this message translates to:
+  /// **'סיסמה ראשונה'**
+  String get firstPassword;
+
+  /// No description provided for @passwordRule.
+  ///
+  /// In he, this message translates to:
+  /// **'לפחות 8 תווים'**
+  String get passwordRule;
+
+  /// No description provided for @emailTaken.
+  ///
+  /// In he, this message translates to:
+  /// **'כבר יש משתמש עם האימייל הזה'**
+  String get emailTaken;
+
+  /// No description provided for @yourAccount.
+  ///
+  /// In he, this message translates to:
+  /// **'החשבון שלך'**
+  String get yourAccount;
+
+  /// No description provided for @removeUser.
+  ///
+  /// In he, this message translates to:
+  /// **'הסרה'**
+  String get removeUser;
+
+  /// No description provided for @removeUserQuestion.
+  ///
+  /// In he, this message translates to:
+  /// **'להסיר את {name}? לא תהיה אפשרות להתחבר עם החשבון הזה.'**
+  String removeUserQuestion(String name);
+
+  /// No description provided for @userAdded.
+  ///
+  /// In he, this message translates to:
+  /// **'איש הצוות נוסף'**
+  String get userAdded;
+
+  /// No description provided for @userRemoved.
+  ///
+  /// In he, this message translates to:
+  /// **'איש הצוות הוסר'**
+  String get userRemoved;
+
+  /// No description provided for @roleChanged.
+  ///
+  /// In he, this message translates to:
+  /// **'התפקיד עודכן'**
+  String get roleChanged;
+
+  /// No description provided for @lastCoordinator.
+  ///
+  /// In he, this message translates to:
+  /// **'צריך להישאר לפחות רכז/ת אחד/ת'**
+  String get lastCoordinator;
+
   /// No description provided for @invalidEmail.
   ///
   /// In he, this message translates to:

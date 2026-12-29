@@ -7,10 +7,12 @@ import 'core/conversation/reply_source.dart';
 import 'core/speech.dart';
 import 'core/speech_in.dart';
 import 'core/staff_auth.dart';
+import 'core/staff_directory.dart';
 import 'core/theme.dart';
 import 'l10n/gen/app_localizations.dart';
 import 'staff/coordinator_board_screen.dart';
 import 'staff/staff_access.dart';
+import 'staff/staff_management_screen.dart';
 import 'start/start_screen.dart';
 
 /// Root widget. The start and staff screens use [locale]; a resident's screens
@@ -26,6 +28,7 @@ class GoodTalkApp extends StatelessWidget {
     required this.speechOut,
     required this.speechIn,
     required this.auth,
+    required this.staff,
     this.replySource,
     this.locale = const Locale('he'),
   });
@@ -35,6 +38,7 @@ class GoodTalkApp extends StatelessWidget {
   final SpeechOut speechOut;
   final SpeechIn speechIn;
   final AuthService auth;
+  final StaffDirectory staff;
   final ReplySource? replySource;
   final Locale locale;
 
@@ -45,6 +49,7 @@ class GoodTalkApp extends StatelessWidget {
     speechOut: speechOut,
     speechIn: speechIn,
     auth: auth,
+    staff: staff,
     replySource: replySource,
     child: IdleSignOut(
       auth: auth,
@@ -59,6 +64,7 @@ class GoodTalkApp extends StatelessWidget {
           '/': (_) => const StartScreen(),
           StaffHomeScreen.route: (_) => const StaffHomeScreen(),
           CoordinatorBoardScreen.route: (_) => const CoordinatorBoardScreen(),
+          StaffManagementScreen.route: (_) => const StaffManagementScreen(),
         },
         // An unknown address leads to the start screen, not to an error.
         onUnknownRoute: (_) =>
